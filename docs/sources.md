@@ -1,0 +1,81 @@
+# Sources
+
+External sources cited across this repository, extracted from the reports and docs. Inclusion means the source was cited as evidence or as a claim to be graded — not that its claims are endorsed. Vendor and forum claims are graded in the reports that cite them.
+
+- <https://UnlockTool.me/pricing> — cited in reports/01-web-sweep-entering-brom.md
+- <https://cheetah-tool.com/buy_license> — cited in reports/01-web-sweep-entering-brom.md
+- <https://cheetah-tool.com/forum/thread/200/CHEETAH-TOOL-PRO-V202612181070-NEW-2026-UNISOC-EXPLOIT-EXPANDED-DEVICE-SUPPORT-961> — cited in reports/01-web-sweep-entering-brom.md
+- <https://droidwin.com/unlock-bootloader-on-xiaomi-via-exploit-no-account-168-hours-wait/> — cited in reports/07-full-free-unbrick-research.md
+- <https://forum.gsmhosting.com/vbb/f1065/xiaomi-poco-m3-pro-5g-m2103k19pg-frp-remove-hydra-tool-done-3415389/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://forum.gsmhosting.com/vbb/f1119/tfm-tool-pro-added-4-0-0-mtk-v5-v6-xiaomi-infinix-tecno-oppo-realme-many-models-free-3458123/> — cited in reports/07-full-free-unbrick-research.md
+- <https://forum.gsmhosting.com/vbb/f970/07-09-24-umtv2-umtpro-ultimatemtk2-v1-5-infinix-2024-preloader-exploit-more-3334882-print/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://forum.infinity-box.com/viewtopic.php?t=26&start=435&sid=b2d2b5c32232107aa08c9c155ff301f5&view=print> — cited in reports/01-web-sweep-entering-brom.md
+- <https://git.kaerulabs.com/mediatek-stuff/proprietary_bootable_bootloader_preloader_mt6592/raw/branch/master/src/security/sec_util.c> — cited in reports/05-force-brom-gates.md
+- <https://git.kaerulabs.com/shomy/penumbra/blame/commit/b8b515babec6229afc24f24730d45ce5fd5970a0/tui/src/cli/commands/device/bootpl.rs> — cited in reports/01-web-sweep-entering-brom.md
+- <https://github.com/ELF-RC/mtk_logo_toolkit> — cited in reports/02-cve-and-bug-sweep.md
+- <https://github.com/R0rt1z2/fenrir> — cited in reports/02-cve-and-bug-sweep.md
+- <https://github.com/R0rt1z2/kaeru> — cited in reports/02-cve-and-bug-sweep.md
+- <https://github.com/bkerler/mtkclient> — cited in reports/01-web-sweep-entering-brom.md, reports/07-full-free-unbrick-research.md
+- <https://github.com/bkerler/mtkclient/blob/HEAD/README-USAGE.md> — cited in reports/05-force-brom-gates.md
+- <https://github.com/bkerler/mtkclient/releases> — cited in reports/01-web-sweep-entering-brom.md
+- <https://github.com/progzone122/umbrage-repo> — cited in reports/07-full-free-unbrick-research.md
+- <https://github.com/pstrabed-dot/aio-p661n-rescue> — cited in README.md
+- <https://github.com/shomykohai/penumbra> — cited in reports/01-web-sweep-entering-brom.md
+- <https://github.com/shomykohai/penumbra/issues/180> — cited in reports/01-web-sweep-entering-brom.md
+- <https://github.com/shomykohai/penumbra/releases> — cited in reports/01-web-sweep-entering-brom.md, reports/07-full-free-unbrick-research.md
+- <https://gsmmeta.com/news/umt-mtk-v32-released-03-03-2026-download-link> — cited in reports/01-web-sweep-entering-brom.md
+- <https://infinity-Box.biz/?r=42> — cited in reports/01-web-sweep-entering-brom.md
+- <https://isptestpoint.com/how-to-remove-anti-crack-metamode-on-transsion-mtk-spd-devices> — cited in reports/01-web-sweep-entering-brom.md
+- <https://mobilforum.uz/threads/tsm-pro-edition-2026-12-14-major-update.9911/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://nvd.nist.gov/vuln/detail/CVE-2026-68669> — cited in reports/02-cve-and-bug-sweep.md
+- <https://os.unplugged.com/werunplugged/unplugged-kernel/raw/commit/d30235b04cd3197d935dd42181b0730359fa010c/arch/arm64/boot/dts/mediatek/k79v1_64_emmc.dts> — cited in reports/04-force-brom-key1-identity.md
+- <https://penumbra.itssho.my/Mediatek/Exploits/Carbonara> — cited in reports/02-cve-and-bug-sweep.md
+- <https://penumbra.itssho.my/Mediatek/Exploits/Heapbait> — cited in reports/02-cve-and-bug-sweep.md, reports/07-full-free-unbrick-research.md
+- <https://penumbra.itssho.my/Penumbra/FAQ> — cited in reports/01-web-sweep-entering-brom.md
+- <https://raw.githubusercontent.com/ChalesYu/mtkclient/main/README.md> — cited in reports/01-web-sweep-entering-brom.md
+- <https://support.gsmxbook.com/file/tecno-infinix-mt6833-sec-2024-patch-bin-376> — cited in reports/07-full-free-unbrick-research.md
+- <https://t.me/s/InfinityBox?before=640> — cited in reports/01-web-sweep-entering-brom.md
+- <https://t.me/s/PhoenixServiceToolUpdates?before=2007> — cited in reports/01-web-sweep-entering-brom.md
+- <https://t.me/s/unlocktruenews> — cited in reports/01-web-sweep-entering-brom.md
+- <https://telegram.me/s/umtdongle> — cited in reports/01-web-sweep-entering-brom.md
+- <https://tfmtool.com/downloads> — cited in reports/02-cve-and-bug-sweep.md, reports/07-full-free-unbrick-research.md
+- <https://tsmtool.ru/en/updates/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.borneoschematics.in/daily-updates/borneo-schematics-daily-update-october-18-2026> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.clangsm.com.br/topic/154251-unlocktool-202403180-released-update/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.cve.org/CVERecord?id=CVE-2026-68669> — cited in reports/02-cve-and-bug-sweep.md
+- <https://www.facebook.com/groups/1442778705795443/permalink/35872944762352064/> — cited in reports/07-full-free-unbrick-research.md
+- <https://www.facebook.com/groups/779967843500098/permalink/1315563119940565/> — cited in reports/07-full-free-unbrick-research.md
+- <https://www.facebook.com/groups/799507236218166/permalink/1157498517085701/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.facebook.com/groups/amtofficial/permalink/27336711119345693/> — cited in reports/07-full-free-unbrick-research.md
+- <https://www.facebook.com/reel/4492516891019700/> — cited in reports/07-full-free-unbrick-research.md
+- <https://www.hovatek.com/blog/how-to-force-a-mediatek-device-into-brom-mode/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.hovatek.com/forum/thread-45526.html> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.hovatek.com/forum/thread-46669.html> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.hovatek.com/forum/thread-47375.html> — cited in reports/07-full-free-unbrick-research.md
+- <https://www.hovatek.com/forum/thread-48005.html> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.hovatek.com/forum/thread-48043.html> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.hovatek.com/forum/thread-49411-page-6.html> — cited in reports/07-full-free-unbrick-research.md
+- <https://www.hovatek.com/forum/thread-50420.html> — cited in reports/07-full-free-unbrick-research.md
+- <https://www.martview-forum.com/threads/03-03-26-umtv2-umtpro-ultimatemtk-v3-2-new-brom-exploit-for-mt6877-and-mt6833.179788/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.martview-forum.com/threads/07-09-24-umtv2-umtpro-ultimatemtk2-v1-5-infinix-2024-preloader-exploit-and-more.118930/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.martview-forum.com/threads/infinix-smart-6-frp-reset-done.91703/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.martview-forum.com/threads/octoplus-frp-tool-v-3-0-0-unlock-bootloader-xiaomi-17series-and-reset-frp-meizu-tcl.184872/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.martview-forum.com/threads/tecno-p55-5g-p661n-imei-repair-successfully-done-by-android-utility-v168-00-6688.132280/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.martview-forum.com/threads/unlocktool-2025-01-20-0-tecno-infinix-mtk-v6-add-new-chips.129875/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.mediatek.com/product-security-bulletin/August-2025> — cited in reports/02-cve-and-bug-sweep.md
+- <https://www.mediatek.com/product-security-bulletin/February-2025> — cited in reports/02-cve-and-bug-sweep.md
+- <https://www.mediatek.com/product-security-bulletin/March-2022> — cited in reports/02-cve-and-bug-sweep.md
+- <https://www.mediatek.com/product-security-bulletin/March-2024> — cited in reports/02-cve-and-bug-sweep.md
+- <https://www.mediatek.com/product-security-bulletin/March-2025> — cited in reports/02-cve-and-bug-sweep.md
+- <https://www.mediatek.com/product-security-bulletin/March-2026> — cited in reports/02-cve-and-bug-sweep.md
+- <https://www.mediatek.com/product-security-bulletin/May-2023> — cited in reports/02-cve-and-bug-sweep.md
+- <https://www.mediatek.com/product-security-bulletin/May-2024> — cited in reports/02-cve-and-bug-sweep.md
+- <https://www.mediatek.com/product-security-bulletin/april-2025> — cited in reports/02-cve-and-bug-sweep.md
+- <https://www.mediatek.com/product-security-bulletin/december-2026> — cited in reports/02-cve-and-bug-sweep.md
+- <https://www.mediatek.com/product-security-bulletin/january-2025> — cited in reports/02-cve-and-bug-sweep.md
+- <https://www.mediatek.com/product-security-bulletin/november-2025> — cited in reports/02-cve-and-bug-sweep.md
+- <https://www.mobilerdx.com/tsm-tool-pro/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://xdaforums.com/t/bricked-infinix-note-30-5g-after-flashing-twrp-and-gsi-cant-install-mtk-drivers.4718286/> — cited in reports/01-web-sweep-entering-brom.md, reports/07-full-free-unbrick-research.md
+- <https://xdaforums.com/t/it-is-my-phone-brick-after-relock-bootloader.4694239/post-89728075> — cited in reports/07-full-free-unbrick-research.md
+- <https://xdaforums.com/t/it-is-my-phone-brick-after-relock-bootloader.4694239/post-89728238> — cited in reports/01-web-sweep-entering-brom.md
+- <https://xdaforums.com/t/solved-no-recovery-no-fastboot-is-there-a-way-back.4506697/> — cited in reports/01-web-sweep-entering-brom.md, reports/07-full-free-unbrick-research.md
