@@ -1,0 +1,87 @@
+=== load_sig str xref: around body 0x48948 (VA 0x249948) ===
+    0x249930: sub        sp, #0x24
+    0x249932: mov        r6, r2
+    0x249934: mov        r4, r1
+    0x249936: mov        sb, r3
+    0x249938: mov        sl, r0
+    0x24993a: bl         #0x23ce28
+    0x24993e: ldr        r5, [pc, #0xfc]
+    0x249940: add        r5, pc
+    0x249942: mov        r1, r5
+    0x249944: mov        r7, r0
+    0x249946: ldr        r0, [pc, #0xf8]
+>>> 0x249948: add        r0, pc
+    0x24994a: bl         #0x23a57c
+    0x24994e: cmp        r6, #1
+    0x249950: bne        #0x249972
+    0x249952: ldr        r0, [pc, #0xf0]
+    0x249954: mov        r1, r5
+    0x249956: mov        r2, r4
+    0x249958: movs       r3, #0x3c
+    0x24995a: add        r0, pc
+
+=== pubk_not_init xref: around body 0x48bfe (VA 0x249bfe) ===
+
+=== hdr_type xref A: around body 0x48d32 (VA 0x249d32) ===
+    0x249d1a: nop        
+    0x249d1c: asrs       r0, r0, #0x20
+    0x249d1e: movs       r0, r2
+    0x249d20: push       {r4, lr}
+    0x249d22: mov        r4, r0
+    0x249d24: bl         #0x23ce34
+    0x249d28: ldr        r2, [r4]
+    0x249d2a: cmp        r2, #1
+    0x249d2c: beq        #0x249d3c
+    0x249d2e: ldr        r0, [pc, #0x34]
+    0x249d30: ldr        r1, [pc, #0x34]
+>>> 0x249d32: add        r0, pc
+    0x249d34: add        r1, pc
+    0x249d36: bl         #0x23a57c
+    0x249d3a: b          #0x249d56
+    0x249d3c: ldr        r3, [r4, #0xc]
+    0x249d3e: cmp.w      r3, #0x2000000
+    0x249d42: bne        #0x249d56
+    0x249d44: ldr        r3, [r4, #0x24]
+
+=== cert_verify xref: around body 0x491e0 (VA 0x24a1e0) ===
+    0x24a1c8: adds       r0, #0x24
+    0x24a1ca: bl         #0x24aff0
+    0x24a1ce: ldr        r3, [pc, #0x38]
+    0x24a1d0: cmp        r0, #0
+    0x24a1d2: it         ne
+    0x24a1d4: movne      r7, r3
+    0x24a1d6: b          #0x24a1da
+    0x24a1d8: ldr        r7, [pc, #0x30]
+    0x24a1da: ldr        r0, [pc, #0x50]
+    0x24a1dc: mov        r2, sl
+    0x24a1de: ldr        r1, [pc, #0x50]
+>>> 0x24a1e0: add        r0, pc
+    0x24a1e2: ldr        r3, [sp, #0x14]
+    0x24a1e4: add        r1, pc
+    0x24a1e6: bl         #0x23a57c
+    0x24a1ea: cbz        r7, #0x24a1f8
+    0x24a1ec: ldr        r0, [pc, #0x44]
+    0x24a1ee: mov        r1, r7
+    0x24a1f0: add        r0, pc
+
+=== img_auth_fail xref: around body 0x49284 (VA 0x24a284) ===
+    0x24a26c: ldr        r0, [pc, #0x38]
+    0x24a26e: mov        r1, r6
+    0x24a270: mov        r2, r5
+    0x24a272: add        r0, pc
+    0x24a274: ldr        r0, [r0]
+    0x24a276: bl         #0x24aff0
+    0x24a27a: cbz        r0, #0x24a28e
+    0x24a27c: ldr        r4, [pc, #0x20]
+    0x24a27e: ldr        r0, [pc, #0x2c]
+    0x24a280: mov        r2, r4
+    0x24a282: ldr        r1, [pc, #0x2c]
+>>> 0x24a284: add        r0, pc
+    0x24a286: add        r1, pc
+    0x24a288: bl         #0x23a57c
+    0x24a28c: b          #0x24a29a
+    0x24a28e: ldr        r0, [pc, #0x24]
+    0x24a290: ldr        r1, [pc, #0x24]
+    0x24a292: add        r0, pc
+    0x24a294: add        r1, pc
+

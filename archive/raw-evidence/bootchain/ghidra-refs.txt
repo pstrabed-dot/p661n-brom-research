@@ -1,0 +1,86 @@
+IMAGE_BASE=0x0
+FUNCTION_COUNT=1340
+INSTRUCTION_COUNT=105491
+STR ghidra=0004fa71 fileoff=0x50a71 :: usbdl_vfy_da:disabled 
+  XREF from 00007d42 fileoff=0x8d42 type=PARAM func=FUN_00007a20@00007a20
+STR ghidra=0004fa88 fileoff=0x50a88 :: %s usbdl_verify_da: da_len (0x%x) is less than sig_len (0x%x) 
+  XREF from 00007d66 fileoff=0x8d66 type=PARAM func=FUN_00007a20@00007a20
+STR ghidra=0004fac7 fileoff=0x50ac7 :: %s usbdl_send_da: clean invalid da 
+  XREF from 00007daa fileoff=0x8daa type=PARAM func=FUN_00007a20@00007a20
+STR ghidra=0004faeb fileoff=0x50aeb :: %s usbdl_jump_da: %x 
+  XREF from 00007e0e fileoff=0x8e0e type=PARAM func=FUN_00007a20@00007a20
+STR ghidra=000524ce fileoff=0x534ce :: [%s] gz seclib_get_pubk_hash fail, ret=%d 
+  XREF from 00026610 fileoff=0x27610 type=PARAM func=FUN_000264d0@000264d0
+STR ghidra=00054403 fileoff=0x55403 :: seclib_brom_meta_mode
+  XREF from 0002a2ae fileoff=0x2b2ae type=PARAM func=FUN_0002a008@0002a008
+STR ghidra=00056a2a fileoff=0x57a2a :: [%s] img_auth_required = %x 
+  XREF from 00033cae fileoff=0x34cae type=PARAM func=FUN_00033c44@00033c44
+STR ghidra=00056b4c fileoff=0x57b4c :: [%s] part: %s img: %s cert vfy(%d ms) 
+  XREF from 00033d62 fileoff=0x34d62 type=PARAM func=FUN_00033c44@00033c44
+STR ghidra=0005a27a fileoff=0x5b27a :: [SEC_POLICY] sboot_state = 0x%x 
+  XREF from 0003bc10 fileoff=0x3cc10 type=PARAM func=FUN_0003bbd0@0003bbd0
+STR ghidra=0005a29b fileoff=0x5b29b :: [SEC_POLICY] lock_state = 0x%x 
+  XREF from 0003bc1a fileoff=0x3cc1a type=PARAM func=FUN_0003bbd0@0003bbd0
+STR ghidra=0005a2bb fileoff=0x5b2bb :: [SEC_POLICY] lock_state(default) = 0x%x 
+  XREF from 0003bc20 fileoff=0x3cc20 type=PARAM func=FUN_0003bbd0@0003bbd0
+STR ghidra=0005a2e4 fileoff=0x5b2e4 :: [SEC_POLICY] part_name invalid, use default policy 
+  XREF from 0003bc74 fileoff=0x3cc74 type=PARAM func=FUN_0003bc6c@0003bc6c
+STR ghidra=0005a318 fileoff=0x5b318 :: [SEC_POLICY] reached the end, use default policy 
+  XREF from 0003bcc8 fileoff=0x3ccc8 type=PARAM func=FUN_0003bc6c@0003bc6c
+STR ghidra=0005de61 fileoff=0x5ee61 :: usbdl_flush timeout 
+  XREF from 00044656 fileoff=0x45656 type=PARAM func=FUN_00044740@00044740
+STR ghidra=00060590 fileoff=0x61590 :: [%s] invalid susbdl config '0x%x' 
+  XREF from 0004873a fileoff=0x4973a type=PARAM func=FUN_00048710@00048710
+  XREF from 0001dba2 fileoff=0x1eba2 type=PARAM func=FUN_0001dd24@0001dd24
+  XREF from 0001d8e6 fileoff=0x1e8e6 type=PARAM func=FUN_0001dd24@0001dd24
+STR ghidra=000605b3 fileoff=0x615b3 :: /worktmp/cas_personal/mtk25267/alps-mp-s0.mp1--2023_02_14_02_00/s0.mp1/merged/vendor/mediatek/proprietary/bootable/bootloader/preloader/platform/mt6833/src/secure_lib/src/core/sboot_state.c
+  XREF from 00048748 fileoff=0x49748 type=PARAM func=FUN_00048710@00048710
+  XREF from 00048792 fileoff=0x49792 type=PARAM func=FUN_00048768@00048768
+STR ghidra=000606f2 fileoff=0x616f2 :: [%s] seclib_img_auth_load_sig 
+  XREF from 00048948 fileoff=0x49948 type=PARAM func=FUN_0004892c@0004892c
+STR ghidra=00060733 fileoff=0x61733 :: [%s] SEC CFG read size not enough '0x%x'  
+  XREF from 0004896a fileoff=0x4996a type=PARAM func=FUN_0004892c@0004892c
+STR ghidra=0006075e fileoff=0x6175e :: [%s] SEC CFG doesn't exist 
+  XREF from 0004899a fileoff=0x4999a type=PARAM func=FUN_0004892c@0004892c
+STR ghidra=00060780 fileoff=0x61780 :: [%s] SEC CFG 'v%d' exists 
+  XREF from 000489c0 fileoff=0x499c0 type=PARAM func=FUN_0004892c@0004892c
+STR ghidra=0006079b fileoff=0x6179b :: [%s] SEC CFG is valid. Lock state is %d  
+  XREF from 00048a06 fileoff=0x49a06 type=PARAM func=FUN_0004892c@0004892c
+STR ghidra=00060839 fileoff=0x61839 :: [%s] pubk not initialized 
+  XREF from 00048bfe fileoff=0x49bfe type=PARAM func=FUN_00048ba8@00048ba8
+STR ghidra=00060858 fileoff=0x61858 :: [%s] Verification Pass 
+  XREF from 00048c94 fileoff=0x49c94 type=PARAM func=FUN_00048ba8@00048ba8
+STR ghidra=00060870 fileoff=0x61870 :: [%s] Verification Fail(0x%x) 
+  XREF from 00048cb2 fileoff=0x49cb2 type=PARAM func=FUN_00048ba8@00048ba8
+STR ghidra=0006088e fileoff=0x6188e :: [%s] cert img_hdr_type = 0x%x 
+  XREF from 00048d32 fileoff=0x49d32 type=PARAM func=FUN_00048d20@00048d20
+  XREF from 00048d7e fileoff=0x49d7e type=PARAM func=FUN_00048d6c@00048d6c
+STR ghidra=000608ad fileoff=0x618ad :: [%s] cert verify, part = %s, img = %s...
+  XREF from 000491e0 fileoff=0x4a1e0 type=PARAM func=FUN_00048f7c@00048f7c
+STR ghidra=000608ec fileoff=0x618ec :: [%s] img auth fail(0x%x) 
+  XREF from 00049284 fileoff=0x4a284 type=PARAM func=FUN_0004923c@0004923c
+STR ghidra=00060906 fileoff=0x61906 :: [%s] img auth ok 
+  XREF from 00049292 fileoff=0x4a292 type=PARAM func=FUN_0004923c@0004923c
+STR ghidra=0006093c fileoff=0x6193c :: sbc_en = %d 
+  XREF from 000494c0 fileoff=0x4a4c0 type=PARAM func=FUN_000494b0@000494b0
+STR ghidra=00060949 fileoff=0x61949 :: sbc_en = 1 
+  XREF from 000494ce fileoff=0x4a4ce type=PARAM func=FUN_000494b0@000494b0
+STR ghidra=00060955 fileoff=0x61955 :: pubk auth fail 
+  XREF from 0004950e fileoff=0x4a50e type=PARAM func=FUN_000494b0@000494b0
+DECOMPILED 00007a20 -> (local research notes)
+DECOMPILED 000264d0 -> (local research notes)
+DECOMPILED 0002a008 -> (local research notes)
+DECOMPILED 00033c44 -> (local research notes)
+DECOMPILED 0003bbd0 -> (local research notes)
+DECOMPILED 0003bc6c -> (local research notes)
+DECOMPILED 00044740 -> (local research notes)
+DECOMPILED 00048710 -> (local research notes)
+DECOMPILED 0001dd24 -> (local research notes)
+DECOMPILED 00048768 -> (local research notes)
+DECOMPILED 0004892c -> (local research notes)
+DECOMPILED 00048ba8 -> (local research notes)
+DECOMPILED 00048d20 -> (local research notes)
+DECOMPILED 00048d6c -> (local research notes)
+DECOMPILED 00048f7c -> (local research notes)
+DECOMPILED 0004923c -> (local research notes)
+DECOMPILED 000494b0 -> (local research notes)

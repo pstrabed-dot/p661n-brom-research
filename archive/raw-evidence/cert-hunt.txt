@@ -1,0 +1,221 @@
+Program: preloader_b_143_8ysh.img base=00000000 lang=ARM:LE:32:Cortex
+STR 002533de :: [%s] gz seclib_get_pubk_hash fail, ret=%d 
+STR 00255313 :: seclib_brom_meta_mode
+STR 0025793a :: [%s] img_auth_required = %x 
+STR 00257971 :: [%s] cert chain vfy fail... 
+STR 00257a5c :: [%s] part: %s img: %s cert vfy(%d ms) 
+STR 0025ada0 :: /work/buildsrv-ci/workspace/unified_version_build/gerrit.transsion.com/code_vendor/vendor/mediatek/proprietary/bootable/bootloader/preloader/platform/common/sboot.c
+STR 0025b00f :: /work/buildsrv-ci/workspace/unified_version_build/gerrit.transsion.com/code_vendor/vendor/mediatek/proprietary/bootable/bootloader/preloader/platform/mt6833/src/security/auth/sec_auth.c
+STR 0025b18a :: [SEC_POLICY] sboot_state = 0x%x 
+  XREF from 0023cb20 type=PARAM func=FUN_0023cae0@0023cae0
+STR 002614c3 :: /worktmp/cas_personal/mtk25267/alps-mp-s0.mp1--2023_02_14_02_00/s0.mp1/merged/vendor/mediatek/proprietary/bootable/bootloader/preloader/platform/mt6833/src/secure_lib/src/core/sboot_state.c
+  XREF from 00249658 type=PARAM func=FUN_00249620@00249620
+  XREF from 002496a2 type=PARAM func=FUN_00249678@00249678
+STR 0026159c :: [%s] invalid sboot config '0x%x' 
+  XREF from 00249694 type=PARAM func=FUN_00249678@00249678
+STR 00261602 :: [%s] seclib_img_auth_load_sig 
+STR 0026179e :: [%s] cert img_hdr_type = 0x%x 
+STR 002617bd :: [%s] cert verify, part = %s, img = %s...
+=== DECOMPILE xref functions (3) ===
+
+----- FUN_0023cae0 @ 0023cae0 size=134 -----
+
+undefined1 FUN_0023cae0(int param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  bool bVar1;
+  undefined1 uVar2;
+  int iVar3;
+  int local_18;
+  int local_14;
+  undefined4 uStack_10;
+  
+  local_18 = 0;
+  local_14 = 0;
+  uStack_10 = param_3;
+  iVar3 = FUN_00249704(&local_18);
+  if (iVar3 != 0) {
+    local_18 = 1;
+  }
+  iVar3 = FUN_0024971c(&local_14);
+  if (iVar3 != 0) {
+    local_14 = 1;
+  }
+  if (local_14 - 1U < 2) {
+    bVar1 = true;
+    local_14 = 4;
+  }
+  else {
+    bVar1 = false;
+    if (1 < local_14 - 3U) {
+      local_14 = 4;
+    }
+  }
+  FUN_0023a48c(DAT_0023cb68 + 0x23cb24,local_18);
+  if (bVar1) {
+    iVar3 = DAT_0023cb70 + 0x23cb34;
+  }
+  else {
+    iVar3 = DAT_0023cb6c + 0x23cb2e;
+  }
+  FUN_0023a48c(iVar3,local_14);
+  if (local_18 == 0) {
+    uVar2 = *(undefined1 *)(param_1 * 0x1c + *(int *)(DAT_0023cb74 + 0x23cb44) + 0x14);
+  }
+  else if (local_18 == 1) {
+    uVar2 = *(undefined1 *)(param_1 * 0x1c + *(int *)(DAT_0023cb78 + 0x23cb58) + 0x16);
+  }
+  else {
+    uVar2 = 0;
+  }
+  return uVar2;
+}
+
+
+
+----- FUN_00249620 @ 00249620 size=68 -----
+
+bool FUN_00249620(void)
+
+{
+  int iVar1;
+  undefined4 in_r3;
+  
+  iVar1 = *(int *)**(undefined4 **)(DAT_00249664 + 0x249628);
+  if (iVar1 != 0x11) {
+    if (iVar1 == 0x22) {
+      iVar1 = FUN_0024da94();
+      return iVar1 == 1;
+    }
+    if (iVar1 == 0) {
+      return false;
+    }
+    FUN_0023a48c(DAT_00249668 + 0x24964e,DAT_0024966c + 0x249650,iVar1,
+                 (int *)**(undefined4 **)(DAT_00249664 + 0x249628),in_r3);
+    FUN_0023604c(DAT_00249670 + 0x24965c,0x4a,DAT_00249674 + 0x24965e);
+  }
+  return true;
+}
+
+
+
+----- FUN_00249678 @ 00249678 size=104 -----
+
+undefined4 FUN_00249678(int param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = *(int *)(**(int **)(DAT_002496e0 + 0x249680) + 4);
+  if (iVar1 == 0x11) {
+    return 1;
+  }
+  if (iVar1 == 0x22) {
+    iVar1 = FUN_0024da94();
+    if (iVar1 == 1) {
+      if (param_1 == 1) {
+        FUN_0023a48c(DAT_002496f4 + 0x2496c0,DAT_002496f8 + 0x2496c2);
+        return 1;
+      }
+      return 1;
+    }
+    if (param_1 == 1) {
+      FUN_0023a48c(DAT_002496fc + 0x2496d2,DAT_00249700 + 0x2496d4);
+    }
+  }
+  else if (iVar1 != 0) {
+    FUN_0023a48c(DAT_002496e4 + 0x249698,DAT_002496e8 + 0x24969a);
+    FUN_0023604c(DAT_002496ec + 0x2496a6,99,DAT_002496f0 + 0x2496a8);
+    return 1;
+  }
+  return 0;
+}
+
+
+
+----- FUN_0024971c @ 0024971c size=30 -----
+
+undefined4 FUN_0024971c(undefined4 *param_1)
+
+{
+  undefined4 uVar1;
+  
+  if (**(int **)(FUN_0024971c + DAT_0024973c + 6) == 0) {
+    uVar1 = 1;
+  }
+  else {
+    uVar1 = *(undefined4 *)(**(int **)(DAT_00249740 + 0x24972c) + 0xc);
+  }
+  *param_1 = uVar1;
+  return 0;
+}
+
+
+
+----- FUN_0023a48c @ 0023a48c size=26 -----
+
+void FUN_0023a48c(undefined4 param_1)
+
+{
+  FUN_0023a37c(param_1);
+  return;
+}
+
+
+
+----- FUN_00249704 @ 00249704 size=22 -----
+
+undefined4 FUN_00249704(uint *param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = FUN_00249678(1);
+  *param_1 = (uint)(iVar1 == 1);
+  return 0;
+}
+
+
+
+----- FUN_0023604c @ 0023604c size=102 -----
+
+void FUN_0023604c(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  
+  FUN_0023a48c(DAT_0023606c + 0x23605e,param_1,param_2,param_3);
+  FUN_00236038();
+  iVar1 = FUN_0023a22c();
+  if (iVar1 == 0) {
+    FUN_00240d5c(0,0xe1000);
+    FUN_0023a304(1);
+  }
+  iVar1 = 3;
+  FUN_0023a48c(DAT_00235e1c + 0x235df2);
+  FUN_0023cd80();
+  FUN_0023a48c(DAT_00235e20 + 0x235dfe);
+  do {
+    iVar2 = FUN_00229188(8);
+    if (iVar2 == 0) break;
+    thunk_FUN_00245970();
+    thunk_FUN_0023e22c(5000);
+    iVar1 = iVar1 + -1;
+  } while (iVar1 != 0);
+  do {
+                    /* WARNING: Do nothing block with infinite loop */
+  } while( true );
+}
+
+
+
+----- FUN_0024da94 @ 0024da94 size=10 -----
+
+uint FUN_0024da94(void)
+
+{
+  return (*DAT_0024daa0 & 3) >> 1;
+}
+
+

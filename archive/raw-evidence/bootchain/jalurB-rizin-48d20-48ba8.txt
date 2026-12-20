@@ -1,0 +1,85 @@
+            0x00249d20      push  {r4, lr}
+            0x00249d22      mov   r4, r0
+            0x00249d24      bl    0x23ce34
+            0x00249d28      ldr   r2, [r4]
+            0x00249d2a      cmp   r2, 1                                ; 1
+        ,=< 0x00249d2c      beq   0x249d3c
+        |   0x00249d2e      ldr   r0, [0x00249d64]                     ; [0x249d64:4]=0x17b58
+        |   0x00249d30      ldr   r1, [0x00249d68]                     ; [0x249d68:4]=0x17b1c
+        |   0x00249d32      add   r0, pc
+        |   0x00249d34      add   r1, pc
+        |   0x00249d36      bl    0x23a57c
+       ,==< 0x00249d3a      b     0x249d56
+       |`-> 0x00249d3c      ldr   r3, [r4, 0xc]
+       |    0x00249d3e      cmp.w r3, 0x2000000
+       |,=< 0x00249d42      bne   0x249d56
+       ||   0x00249d44      ldr   r3, [r4, 0x24]
+       ||   0x00249d46      ldr   r2, [r4, 4]
+       ||   0x00249d48      add   r2, r3
+       ||   0x00249d4a      ldr   r3, [0x00249d5c]                     ; [0x249d5c:4]=0x100001
+       ||   0x00249d4c      cmp   r0, r2
+       ||   0x00249d4e      ite   lo
+       ||   0x00249d50      movlo r0, r3
+       ||   0x00249d52      movhs r0, 0
+       ||   0x00249d54      pop   {r4, pc}
+---48BA8-siglen---
+  0x00249ba8      push.w {r4, r5, r6, r7, sb, sl, fp, lr}
+  0x00249bac      sub.w sp, sp, 0x240
+  0x00249bb0      add.w sl, sp, 0x20
+  0x00249bb4      mov.w sb, 0x20
+  0x00249bb8      add   r6, sp, 0x40
+  0x00249bba      str   r0, [sp, 0x14]
+  0x00249bbc      str   r2, [sp, 0x10]
+  0x00249bbe      mov   fp, r1
+  0x00249bc0      mov   r2, sb
+  0x00249bc2      movs  r1, 0
+  0x00249bc4      mov   r0, sl
+  0x00249bc6      add   r5, sp, 0x140
+  0x00249bc8      mov   r4, r3
+  0x00249bca      add   r7, sp, 0x1c
+  0x00249bcc      bl    0x23e09c
+  0x00249bd0      movs  r1, 0
+  0x00249bd2      mov.w r2, 0x100
+  0x00249bd6      mov   r0, r6
+  0x00249bd8      bl    0x23e09c
+  0x00249bdc      mov   r0, r5
+  0x00249bde      movs  r1, 0
+  0x00249be0      mov.w r2, 0x100
+  0x00249be4      bl    0x23e09c
+  0x00249be8      movs  r3, 0
+  0x00249bea      str   r3, [r7]
+  0x00249bec      ldr   r3, [0x00249ce0]                               ; [0x249ce0:4]=0x20142
+  0x00249bee      ldr.w ip, [sp, 0x14]
+  0x00249bf2      add   r3, pc
+  0x00249bf4      ldr   r3, [r3]
+  0x00249bf6      ldrb  r3, [r3]
+  0x00249bf8      cbnz  r3, 0x249c0a
+  0x00249bfa      ldr   r0, [0x00249ce4]                               ; [0x249ce4:4]=0x17c37
+  0x00249bfc      ldr   r1, [0x00249ce8]                               ; [0x249ce8:4]=0x17c50
+  0x00249bfe      add   r0, pc
+  0x00249c00      add   r1, pc
+  0x00249c02      bl    0x23a57c
+  0x00249c06      ldr   r0, [0x00249ccc]                               ; [0x249ccc:4]=0x10100c
+  0x00249c08      b     0x249cc4
+  0x00249c0a      mov   r1, fp
+  0x00249c0c      mov   r0, ip
+  0x00249c0e      mov   r2, sl
+  0x00249c10      bl    0x24ba8a
+  0x00249c14      mov   fp, r0
+  0x00249c16      cmp   r0, 0
+  0x00249c18      bne   0x249cbe
+  0x00249c1a      cmp.w r4, 0x100                                      ; 256
+  0x00249c1e      bne   0x249cc2
+  0x00249c20      mov   r2, r4
+  0x00249c22      ldr   r1, [sp, 0x10]
+  0x00249c24      mov   r0, r6
+  0x00249c26      bl    0x23e0ac
+  0x00249c2a      mov   r0, fp
+  0x00249c2c      bl    0x23e298
+  0x00249c30      ldr.w fp, [0x00249cec]                               ; [0x249cec:4]=0x200f2
+  0x00249c34      mov   r1, r4
+  0x00249c36      str   r0, [sp, 0x10]
+  0x00249c38      mov   r0, r6
+  0x00249c3a      bl    0x24b0c6
+  0x00249c3e      add   fp, pc
+  0x00249c40      ldr.w fp, [fp]

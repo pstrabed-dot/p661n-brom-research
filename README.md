@@ -78,6 +78,9 @@ Tools that do flash this phone today (AMT, Phoenix and similar) do **not** pass 
 | [reports/05-force-brom-gates.md](reports/05-force-brom-gates.md) | Force-BROM gate-by-gate analysis and risk verdict (21 Dec 2026) |
 | [reports/06-cert2-hash-data-and-emulation.md](reports/06-cert2-hash-data-and-emulation.md) | Cert2 data-hash stage mapping + Unicorn emulation of real preloader code (21 Dec 2026) |
 | [reports/07-full-free-unbrick-research.md](reports/07-full-free-unbrick-research.md) | Full-free unbrick research, two independent paths / eight angles (19 Dec 2026) |
+| [docs/completeness-index.md](docs/completeness-index.md) | Audit of what is in this repo, what is linked from the AIO repo, and what is genuinely missing |
+| [archive/](archive/) | Everything earlier, translated in full: research waves 2–6, total audits, DA dissections, tool RE (Penumbra/mtkclient/vendor/AUP), bootchain bug hunt rounds 1–2, preloader verification log, test protocols/results, raw evidence dumps |
+| [HANDOFF-PROMPT.md](HANDOFF-PROMPT.md) | Ready-to-paste prompt to continue this research with another AI without repeating dead ends |
 
 Related project: [AIO P661N Rescue](https://github.com/pstrabed-dot/aio-p661n-rescue) — the free, open-source rescue app and PC tool built on top of this research.
 

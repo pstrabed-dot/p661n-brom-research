@@ -1,0 +1,166 @@
+SITE 24a04c in ?
+SITE 24a0ca in ?
+SITE 24a0da in ?
+STR 0024f628 :: Fail rollback to %s 
+STR 0024f6f4 :: rollback to %s 
+STR 0024fe1b :: rollback_slot fail, slot: 0x%x 
+STR 0024fe3b :: rollback_slot fail, ret: 0x%x 
+STR 0025082e :: [DEVAPC]TINYSYS master DOM_REMAP to infra 0:0x%x, to emi 0:0x%x 
+STR 0025086f :: [DEVAPC]TINYSYS/MD slave DOM_REMAP 0:0x%x, 1:0x%x 
+STR 002536f0 :: [%s] %s part. ATF load fail 
+STR 0025383a :: [%s] %s part. load fail 
+STR 00255117 :: %s %s part. ATF load fail 
+STR 00255196 :: %s %s part. TEE load fail 
+STR 002553d9 :: %s SSPM part. load fail 
+STR 0025552d :: MCUPM-reserved
+STR 0025554c :: %s MCUPM part. load fail 
+STR 00255566 :: %s MCUPM start with %s boot 
+STR 00255583 :: %s MCUPM part. load & reset finished 
+STR 002555a9 :: %s Second Bootloader Load Failed 
+STR 00257880 :: %s: Incorrect range: part: %s total: 0x%llx size: %zu 
+  XREF from 00234990 type=PARAM func=FUN_0023493c @ 0023493c
+STR 002578b7 :: [%s] Image with header, name: %s, addr: %xh, mode: %xh, size:%d, magic:%xh 
+STR 0025793a :: [%s] img_auth_required = %x 
+STR 00257971 :: [%s] cert chain vfy fail... 
+STR 00257a5c :: [%s] part: %s img: %s cert vfy(%d ms) 
+STR 00257a99 :: [%s] load speed: %dKB/s, %d bytes, %dms 
+STR 00257ace :: [%s] part: %s img: %s vfy(%d ms) 
+STR 0025869f :: [ANTI_ROLLBACK] old_da_ver=0x%x new_da_ver=0x%x 
+STR 0025ae96 :: [%s] seccfg load fail 
+STR 0025bda5 :: [ANTI_ROLLBACK] tran_read_partition err =%d  
+STR 0025bdd3 :: [ANTI_ROLLBACK] illegal da_ver, da_info = 0x%x0x%x 
+STR 0025be07 :: [ANTI_ROLLBACK] invalid da_ver_updatable[0] = 0x%x 
+STR 0025be3b :: [ANTI_ROLLBACK] set da otp ver[0x%x] to part 
+STR 0025be69 :: [ANTI_ROLLBACK] set da antirollback ver[0x%x] to part 
+STR 0025c13b :: [ANTI_ROLLBACK] tran_anti_rollback_data error, code = 0x%x 
+STR 0025c177 :: [ANTI_ROLLBACK] tran_devctrl.magic = 0x%x 
+STR 0025c1a2 :: [ANTI_ROLLBACK] get_img_ver ret = %d , img_ver=%d 
+STR 0025c1d5 :: [ANTI_ROLLBACK] tran_get_efuse_img_ver66 ret = %d , efuse_img_ver1=%d 
+STR 0025c21c :: [ANTI_ROLLBACK] tran_get_efuse_da_ver ret = %d , da_ver=%d 
+STR 0025fd88 :: [PICACHU]part_load fail %s %d 
+STR 0025fda7 :: part_load fail %s %d 
+STR 002617bd :: [%s] cert verify, part = %s, img = %s...
+STR 002617fc :: [%s] img auth fail(0x%x) 
+STR 00261816 :: [%s] img auth ok 
+STR 0026184c :: sbc_en = %d 
+  XREF from 0024a3d0 type=PARAM func=FUN_0024a3c0 @ 0024a3c0
+STR 00261859 :: sbc_en = 1 
+  XREF from 0024a3de type=PARAM func=FUN_0024a3c0 @ 0024a3c0
+STR 00261d63 :: [ver]ver:(verk,verc,otp)=(%d, %d, %d) 
+
+----- FUN_0023493c @ 0023493c size=156 [string xref] -----
+callers: 
+  FUN_002349e4 @ 002349e4
+  FUN_00234a60 @ 00234a60
+callees: 
+  FUN_002347a8 @ 002347a8
+  FUN_0023de2c @ 0023de2c
+  FUN_0023a48c @ 0023a48c
+  FUN_00226448 @ 00226448
+  FUN_0023de64 @ 0023de64
+  FUN_0023dee0 @ 0023dee0
+
+undefined4
+FUN_0023493c(int param_1,undefined4 param_2,uint param_3,int param_4,undefined4 param_5,uint param_6
+            )
+
+{
+  longlong lVar1;
+  uint *puVar2;
+  int iVar3;
+  undefined4 uVar4;
+  bool bVar5;
+  uint uVar6;
+  uint local_24;
+  
+  local_24 = 0;
+  uVar4 = param_2;
+  uVar6 = param_3;
+  puVar2 = (uint *)FUN_002347a8(param_2);
+  if (puVar2 == (uint *)0x0) {
+    iVar3 = 0x200000;
+  }
+  else {
+    iVar3 = FUN_0023de2c(&local_24);
+    if (iVar3 == 0) {
+      iVar3 = param_4 + (uint)CARRY4(param_3,param_6);
+      bVar5 = iVar3 == 0;
+      if (iVar3 == 0) {
+        bVar5 = param_3 + param_6 <= puVar2[1] * local_24;
+      }
+      if (!bVar5) {
+        FUN_0023a48c(DAT_002349dc + 0x234994,DAT_002349e0 + 0x234996,param_2,puVar2[1] * local_24,
+                     param_6,uVar4);
+        return 0xffffffff;
+      }
+      lVar1 = (ulonglong)*puVar2 * (ulonglong)local_24 + CONCAT44(param_4,param_3);
+      if (param_1 == 0) {
+        uVar4 = FUN_0023de64(3);
+        return uVar4;
+      }
+      if (param_1 == 1) {
+        uVar4 = FUN_0023dee0(3,iVar3,(int)lVar1,(int)((ulonglong)lVar1 >> 0x20),param_5,param_6,
+                             uVar6);
+        return uVar4;
+      }
+      iVar3 = DAT_002349d8;
+    }
+  }
+  FUN_00226448(iVar3);
+  return 0xffffffff;
+}
+
+
+
+----- FUN_0024a3c0 @ 0024a3c0 size=136 [string xref] -----
+callers: 
+  FUN_0024aa34 @ 0024aa34
+callees: 
+  FUN_0024da94 @ 0024da94
+  FUN_0023a48c @ 0023a48c
+  FUN_0024af00 @ 0024af00
+  FUN_0024daa4 @ 0024daa4
+  thunk_FUN_0024cac0 @ 0024b99a
+
+int FUN_0024a3c0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  int iVar4;
+  
+  uVar1 = FUN_0024da94();
+  iVar4 = DAT_0024a44c + 0x24a3ce;
+  FUN_0023a48c(DAT_0024a450 + 0x24a3d4,uVar1);
+  iVar2 = FUN_0024da94();
+  if (iVar2 == 0) {
+    iVar2 = *(int *)(iVar4 + DAT_0024a46c);
+    iVar2 = FUN_0024af00(*(undefined4 *)(iVar4 + DAT_0024a468),iVar2,*(undefined4 *)(iVar2 + 0x100),
+                         iVar2,*(undefined4 *)(iVar4 + DAT_0024a468),iVar2,param_3);
+    if (iVar2 != 0) {
+      return DAT_0024a448;
+    }
+  }
+  else {
+    FUN_0023a48c(DAT_0024a454 + 0x24a3e2);
+    uVar1 = *(undefined4 *)(iVar4 + DAT_0024a45c);
+    iVar2 = thunk_FUN_0024cac0(*(undefined4 *)(iVar4 + DAT_0024a458),param_1,uVar1);
+    if (iVar2 != 0) {
+      return iVar2;
+    }
+    uVar3 = *(undefined4 *)(iVar4 + DAT_0024a460);
+    iVar2 = FUN_0024daa4(uVar3,0x20);
+    if (iVar2 != 0) {
+      return iVar2;
+    }
+    iVar2 = FUN_0024af00(uVar1,uVar3,0x20);
+    if (iVar2 != 0) {
+      FUN_0023a48c(DAT_0024a464 + 0x24a422);
+      return DAT_0024a448;
+    }
+  }
+  return 0;
+}
+
+

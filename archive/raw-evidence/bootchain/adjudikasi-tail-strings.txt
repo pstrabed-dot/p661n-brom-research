@@ -1,0 +1,4 @@
+ldr@0x24a1ec literal@0x24a234 val=0x176e2 -> string VA 0x2618d6: b'fail, ret = 0x%x\n'
+ldr@0x24a1f8 literal@0x24a238 val=0x176ea -> string VA 0x2618ea: b'\n'
+memcmp-differ error code word @ 0x24a208 = 0x101003
+alloc-fail error code word @ 0x24a20c = 0x100006

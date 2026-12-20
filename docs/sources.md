@@ -1,68 +1,231 @@
 # Sources
 
-External sources cited across this repository, extracted from the reports and docs. Inclusion means the source was cited as evidence or as a claim to be graded — not that its claims are endorsed. Vendor and forum claims are graded in the reports that cite them.
+External sources cited across this repository, extracted from the reports, docs and archive. Inclusion means the source was cited as evidence or as a claim to be graded — not that its claims are endorsed. Vendor and forum claims are graded in the reports that cite them.
 
+- <http://gfs270n486.userstorage.mega.co.nz/dl/…> — cited in archive/early-research/wave6-remaining-web.md
+- <http://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-ELF-RC-MTK_DTBO_TOOLKIT> — cited in archive/preloader-verification-research-log.md
+- <https://4pda.to/forum/index.php?showtopic=1083563> — cited in archive/early-research/research-wave-3-outside-telegram.md
+- <https://4pda.to/forum/index.php?showtopic=1083565> — cited in archive/early-research/research-wave-3-outside-telegram.md
 - <https://UnlockTool.me/pricing> — cited in reports/01-web-sweep-entering-brom.md
+- <https://android.googleapis.com/checkin> — cited in archive/early-research/research-wave-4.md
+- <https://android.googleapis.com/packages/ota> — cited in archive/early-research/research-wave-4.md
+- <https://android.googleapis.com/packages/ota-api/package/1c63a9fb501835d393276e5068c18bfe9d3b7ce1.zip> — cited in archive/early-research/research-wave-4.md
+- <https://android.googleapis.com/packages/ota-api/package/1ecbbe96c3e3711427da5b7a6073fc80d00658ab.zip> — cited in archive/early-research/research-wave-4.md
+- <https://android.googleapis.com/packages/ota-api/package/1f8fc268d788bdb2e775d9eea446a55d1eb37aeb.zip> — cited in archive/early-research/research-wave-4.md
+- <https://android.googleapis.com/packages/ota-api/package/27495b27e7716e9ace3f7faea7eb19863cd53c91.zip> — cited in archive/early-research/research-wave-4.md
+- <https://android.googleapis.com/packages/ota-api/package/3ae804af055157b660d37725998f4c1e820282a9.zip> — cited in archive/early-research/research-wave-4.md
+- <https://android.googleapis.com/packages/ota-api/package/932b93e90904411a018d5ba20e0dbb5ea4b79c5f.zip> — cited in archive/early-research/research-wave-4.md
+- <https://androidangel.com/api/sprd-blu> — cited in archive/tool-re/aup-v165-re-full.md
+- <https://androidmtk.com/category/files> — cited in archive/early-research/research-wave-3-outside-telegram.md
+- <https://androidroottool.com/functions/mediatek/> — cited in archive/preloader-verification-research-log.md
+- <https://app.opencve.io/cve/CVE-2023-20696> — cited in archive/preloader-verification-research-log.md
+- <https://archive.diablosat.cc/firmwares/amt-dumps/> — cited in archive/early-research/da-diablosat-other-paths.md, archive/early-research/da-diablosat.md
+- <https://archive.diablosat.cc/firmwares/amt-dumps/Infinix_Tool_DA/> — cited in archive/early-research/da-diablosat.md
+- <https://archive.diablosat.cc/firmwares/amt-dumps/Infinix_Tool_DA/MT6789_0.bin> — cited in archive/early-research/da-diablosat.md
+- <https://archive.diablosat.cc/firmwares/amt-dumps/Infinix_Tool_DA/MT6789_3.bin> — cited in archive/early-research/da-diablosat.md
+- <https://archive.org/details/poc-cve-collection-cve-2025-20730> — cited in archive/preloader-verification-research-log.md
+- <https://aur.archlinux.org/packages/antumbra-git> — cited in archive/preloader-verification-research-log.md
+- <https://awesome.ecosyste.ms/projects/github.com%2Fbkerler%2Fmtkclient> — cited in archive/mtk-brom-readonly-rescue-2026-12-02.md
+- <https://baylibre.pages.baylibre.com/mediatek/rita/device/mediatek/mtk-android-14/docs/bootloader/secure-boot.html> — cited in archive/preloader-verification-research-log.md
+- <https://blog.r0rt1z2.com/posts/exploiting-mediatek-datwo/> — cited in archive/full-free-short-report-2026-12-19.md, archive/mtk-brom-readonly-rescue-2026-12-02.md
+- <https://carlcare.com/gh/tips-detail/how-to-flash-itel-phone/> — cited in archive/early-research/research-wave-3-outside-telegram.md
 - <https://cheetah-tool.com/buy_license> — cited in reports/01-web-sweep-entering-brom.md
 - <https://cheetah-tool.com/forum/thread/200/CHEETAH-TOOL-PRO-V202612181070-NEW-2026-UNISOC-EXPLOIT-EXPANDED-DEVICE-SUPPORT-961> — cited in reports/01-web-sweep-entering-brom.md
-- <https://droidwin.com/unlock-bootloader-on-xiaomi-via-exploit-no-account-168-hours-wait/> — cited in reports/07-full-free-unbrick-research.md
+- <https://cheetah-tool.com/updates/10/377> — cited in archive/preloader-verification-research-log.md
+- <https://chimeratool.com/en/docs/mediatek-bootrom-mode> — cited in archive/mtk-brom-readonly-rescue-2026-12-02.md
+- <https://chimeratool.com/en/download/details/48.55.1157> — cited in archive/preloader-verification-research-log.md
+- <https://cve-explore.com/cve/CVE-2025-20730> — cited in archive/preloader-verification-research-log.md
+- <https://cve-security.com/cve/cve-2026-68669> — cited in archive/preloader-verification-research-log.md
+- <https://cve.asprova.eu/cve/CVE-2026-68669> — cited in archive/preloader-verification-research-log.md
+- <https://cve.now/CVE-2026-68669> — cited in archive/preloader-verification-research-log.md
+- <https://cve.socradar.io/cve/CVE-2026-68669> — cited in archive/preloader-verification-research-log.md
+- <https://cveledger.app/cve/CVE-2026-68669> — cited in archive/preloader-verification-research-log.md
+- <https://cybersecuritynews.com/nothing-phone-code-execution-vulnerability/amp/> — cited in archive/full-free-short-report-2026-12-19.md
+- <https://deepwiki.com/bkerler/mtkclient/2.2-configuration-system> — cited in archive/preloader-verification-research-log.md
+- <https://deepwiki.com/bkerler/mtkclient/4.2-internationalization> — cited in archive/mtk-brom-readonly-rescue-2026-12-02.md
+- <https://deepwiki.com/mt6572-mainline/da-boot/2.1-cli-and-device-detection> — cited in archive/mtk-brom-readonly-rescue-2026-12-02.md
+- <https://developer.seco.com/clea-os/scarthgap_2-06-00/security/secure-boot/mtk_secure-boot/> — cited in archive/preloader-verification-research-log.md
+- <https://droidwin.com/disable-dm-verity-without-twrp/> — cited in archive/preloader-verification-research-log.md
+- <https://droidwin.com/how-to-patch-bootloader-lk-image-of-an-mtk-device/> — cited in archive/preloader-verification-research-log.md
+- <https://droidwin.com/how-to-remove-red-and-orange-state-warning-in-mediatek-devices/> — cited in archive/preloader-verification-research-log.md
+- <https://droidwin.com/unlock-bootloader-on-xiaomi-via-exploit-no-account-168-hours-wait/> — cited in archive/preloader-verification-research-log.md, reports/07-full-free-unbrick-research.md
+- <https://echelongraph.io/pulse/CVE-2025-20730> — cited in archive/full-free-short-report-2026-12-19.md
+- <https://feedly.com/cve/CVE-2026-68669> — cited in archive/preloader-verification-research-log.md
+- <https://flashguidehub.com/error-codes/> — cited in archive/preloader-verification-research-log.md
 - <https://forum.gsmhosting.com/vbb/f1065/xiaomi-poco-m3-pro-5g-m2103k19pg-frp-remove-hydra-tool-done-3415389/> — cited in reports/01-web-sweep-entering-brom.md
-- <https://forum.gsmhosting.com/vbb/f1119/tfm-tool-pro-added-4-0-0-mtk-v5-v6-xiaomi-infinix-tecno-oppo-realme-many-models-free-3458123/> — cited in reports/07-full-free-unbrick-research.md
+- <https://forum.gsmhosting.com/vbb/f1119/tfm-tool-pro-added-4-0-0-mtk-v5-v6-xiaomi-infinix-tecno-oppo-realme-many-models-free-3458123/> — cited in archive/full-free-short-report-2026-12-19.md, archive/preloader-verification-research-log.md, reports/07-full-free-unbrick-research.md
 - <https://forum.gsmhosting.com/vbb/f970/07-09-24-umtv2-umtpro-ultimatemtk2-v1-5-infinix-2024-preloader-exploit-more-3334882-print/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://forum.gsmtutors.com/viewtopic.php?t=973> — cited in archive/early-research/research-wave-3-outside-telegram.md
 - <https://forum.infinity-box.com/viewtopic.php?t=26&start=435&sid=b2d2b5c32232107aa08c9c155ff301f5&view=print> — cited in reports/01-web-sweep-entering-brom.md
+- <https://frpb.in/blog/mediatek-brom-mode-drivers-flash-tool> — cited in archive/mtk-brom-readonly-rescue-2026-12-02.md
+- <https://g.api.mega.co.nz/cs> — cited in archive/early-research/wave6-remaining-web.md
+- <https://genio.mediatek.com/doc/iot-yocto/release/v25.0/sw/yocto/secure-boot.html> — cited in archive/preloader-verification-research-log.md
+- <https://gist.github.com/lopestom/ce250f5de64a2764ee85092a2c01939e> — cited in archive/preloader-verification-research-log.md
 - <https://git.kaerulabs.com/mediatek-stuff/proprietary_bootable_bootloader_preloader_mt6592/raw/branch/master/src/security/sec_util.c> — cited in reports/05-force-brom-gates.md
+- <https://git.kaerulabs.com/shomy/penumbra> — cited in archive/full-free-short-report-2026-12-19.md
 - <https://git.kaerulabs.com/shomy/penumbra/blame/commit/b8b515babec6229afc24f24730d45ce5fd5970a0/tui/src/cli/commands/device/bootpl.rs> — cited in reports/01-web-sweep-entering-brom.md
-- <https://github.com/ELF-RC/mtk_logo_toolkit> — cited in reports/02-cve-and-bug-sweep.md
+- <https://git.kaerulabs.com/shomy/penumbra/commits/commit/afa0ac563dec748208e8f69f25fef6b1153e1071/core/src> — cited in archive/mtk-brom-readonly-rescue-2026-12-02.md
+- <https://git.kaerulabs.com/shomy/penumbra/src/commit/d5b1ec1d07d1adf76302108595bfe54a67a1e3e7/README.md> — cited in archive/preloader-verification-research-log.md
+- <https://git.kaerulabs.com/shomy/penumbra/src/commit/d79ace6c4dead81f07b6448f1ca1b74fa72f58d5/README.md> — cited in archive/preloader-verification-research-log.md
+- <https://git.kaerulabs.com/shomy/penumbra/src/commit/e479541015b9f02dd1210a14eed01af4e3f56354/README.md> — cited in archive/preloader-verification-research-log.md
+- <https://github.com/ELF-RC/mtk_logo_toolkit> — cited in archive/preloader-verification-research-log.md, reports/02-cve-and-bug-sweep.md
+- <https://github.com/PotatoRecomp/RE4Wii-Android> — cited in archive/preloader-verification-research-log.md
 - <https://github.com/R0rt1z2/fenrir> — cited in reports/02-cve-and-bug-sweep.md
 - <https://github.com/R0rt1z2/kaeru> — cited in reports/02-cve-and-bug-sweep.md
+- <https://github.com/Redminote11tech/honor-mtk-unlocker> — cited in archive/preloader-verification-research-log.md
+- <https://github.com/Skorpion96/MTKClient-Root-Menu> — cited in archive/preloader-verification-research-log.md
+- <https://github.com/Star-caorui/lineageos-gold> — cited in archive/preloader-verification-research-log.md
+- <https://github.com/WUNELEZI1/mtkclient-rs> — cited in archive/preloader-verification-research-log.md
+- <https://github.com/Zenofex/SoC-BootROMs> — cited in archive/preloader-verification-research-log.md
 - <https://github.com/bkerler/mtkclient> — cited in reports/01-web-sweep-entering-brom.md, reports/07-full-free-unbrick-research.md
 - <https://github.com/bkerler/mtkclient/blob/HEAD/README-USAGE.md> — cited in reports/05-force-brom-gates.md
+- <https://github.com/bkerler/mtkclient/discussions/1001> — cited in archive/early-research/research-wave-3-outside-telegram.md, archive/early-research/wave5-b-linecode-dossier.md
 - <https://github.com/bkerler/mtkclient/releases> — cited in reports/01-web-sweep-entering-brom.md
-- <https://github.com/progzone122/umbrage-repo> — cited in reports/07-full-free-unbrick-research.md
-- <https://github.com/pstrabed-dot/aio-p661n-rescue> — cited in README.md
+- <https://github.com/itz-termux-dev/MTKClient-NoRoot-Termux> — cited in archive/mtk-brom-readonly-rescue-2026-12-02.md
+- <https://github.com/jz8root/xiaomi-hyperos-bootloader-unlock/blob/HEAD/README.md> — cited in archive/full-free-short-report-2026-12-19.md
+- <https://github.com/metaredteam/external-disclosures/security/advisories/GHSA-hwpx-69hh-6g59> — cited in archive/preloader-verification-research-log.md
+- <https://github.com/progzone122/umbrage> — cited in archive/preloader-verification-research-log.md
+- <https://github.com/progzone122/umbrage-repo> — cited in archive/preloader-verification-research-log.md, reports/07-full-free-unbrick-research.md
+- <https://github.com/pstrabed-dot/aio-p661n-rescue> — cited in HANDOFF-PROMPT.md, README.md, docs/completeness-index.md
+- <https://github.com/pstrabed-dot/aio-p661n-rescue/blob/main/referensi/PENUMBRA-YOUTUBE.md> — cited in docs/completeness-index.md
+- <https://github.com/pstrabed-dot/aio-p661n-rescue/blob/main/referensi/RE-PENUMBRA-RINGKAS.md> — cited in docs/completeness-index.md
+- <https://github.com/pstrabed-dot/aio-p661n-rescue/blob/main/referensi/SPEC-LINECODE-IMPLEMENTASI.md> — cited in archive/early-research/research-wave-6-full-release.md, docs/completeness-index.md
+- <https://github.com/pstrabed-dot/aio-p661n-rescue/blob/main/referensi/gel5-A-brom-testpoint.md> — cited in archive/early-research/research-wave-5-brick.md, docs/completeness-index.md
+- <https://github.com/pstrabed-dot/p661n-brom-research> — cited in HANDOFF-PROMPT.md
+- <https://github.com/ramabondanp/transsion-ota-prober-old> — cited in archive/early-research/research-wave-3-outside-telegram.md, archive/early-research/research-wave-4.md
+- <https://github.com/ramabondanp/transsion-ota-prober-old/releases?q=P661N> — cited in archive/early-research/wave6-remaining-web.md
+- <https://github.com/ramabondanp/transsion-ota-prober/releases> — cited in archive/early-research/wave6-remaining-web.md
+- <https://github.com/saidanimelek26/DA_mtk_FirehoseLoaders> — cited in archive/early-research/da-diablosat-other-paths.md
 - <https://github.com/shomykohai/penumbra> — cited in reports/01-web-sweep-entering-brom.md
-- <https://github.com/shomykohai/penumbra/issues/180> — cited in reports/01-web-sweep-entering-brom.md
+- <https://github.com/shomykohai/penumbra/issues/179> — cited in archive/preloader-verification-research-log.md
+- <https://github.com/shomykohai/penumbra/issues/180> — cited in archive/preloader-verification-research-log.md, reports/01-web-sweep-entering-brom.md
+- <https://github.com/shomykohai/penumbra/issues/181> — cited in archive/preloader-verification-research-log.md
 - <https://github.com/shomykohai/penumbra/releases> — cited in reports/01-web-sweep-entering-brom.md, reports/07-full-free-unbrick-research.md
+- <https://github.com/zenfyrdev/bootloader-unlock-wall-of-shame> — cited in archive/full-free-short-report-2026-12-19.md
+- <https://gramnews.org/ru/channels/mtkvestg99> — cited in archive/preloader-verification-research-log.md
 - <https://gsmmeta.com/news/umt-mtk-v32-released-03-03-2026-download-link> — cited in reports/01-web-sweep-entering-brom.md
+- <https://gsmserver.es/updates/octoplus-frp-tool-v-3-0-0-is-out/> — cited in archive/early-research/research-wave-3-outside-telegram.md
+- <https://hacktricks.cxrk.gq/hardware-physical-access/firmware-analysis/android-mediatek-secure-boot-bl2_ext-bypass-el3.html> — cited in archive/preloader-verification-research-log.md
 - <https://infinity-Box.biz/?r=42> — cited in reports/01-web-sweep-entering-brom.md
+- <https://infinity-Box.biz/news/?120m> — cited in archive/preloader-verification-research-log.md
+- <https://infinity-box.com/news/> — cited in archive/preloader-verification-research-log.md
 - <https://isptestpoint.com/how-to-remove-anti-crack-metamode-on-transsion-mtk-spd-devices> — cited in reports/01-web-sweep-entering-brom.md
-- <https://mobilforum.uz/threads/tsm-pro-edition-2026-12-14-major-update.9911/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://kuntool.info/blog/amt-v1-3-6-7-update-oppo-realme-oneplus-mt6877-mt6833> — cited in archive/preloader-verification-research-log.md
+- <https://lists.infradead.org/pipermail/linux-arm-kernel/2022-July/762178.html> — cited in archive/preloader-verification-research-log.md
+- <https://lkml.indiana.edu/2611.1/20413.html> — cited in archive/preloader-verification-research-log.md
+- <https://lkml.indiana.edu/2611.1/20912.html> — cited in archive/preloader-verification-research-log.md
+- <https://lkml.indiana.edu/hypermail/linux/kernel/2112.1/03581.html> — cited in archive/preloader-verification-research-log.md
+- <https://lkml.indiana.edu/hypermail/linux/kernel/2207.3/04721.html> — cited in archive/preloader-verification-research-log.md
+- <https://lkml.iu.edu/hypermail/linux/kernel/2611.0/21349.html> — cited in archive/preloader-verification-research-log.md
+- <https://logicflashtool.com/download/> — cited in archive/preloader-verification-research-log.md
+- <https://mallory.ai/stories/01a0194a-61e0-7fbc-95ec-afcb5007b5c1?utm_source=feedly> — cited in archive/preloader-verification-research-log.md
+- <https://mallory.ai/vulnerabilities/CVE-2023-20696> — cited in archive/preloader-verification-research-log.md
+- <https://mallory.ai/vulnerabilities/CVE-2025-20730> — cited in archive/preloader-verification-research-log.md
+- <https://mega.nz/file/BspWSS4C#HEINknZ_0M...mbT_jsCLFY> — cited in archive/early-research/wave6-remaining-web.md
+- <https://mega.nz/file/BspWSS4C#HEINknZ_0Mik8AIeOru4PykMOYscoXgChmbT_jsCLFY> — cited in archive/early-research/wave6-remaining-web.md
+- <https://mega.nz/file/F9p2VYbZ#G0RVdK9-jalpi7dgUsSYiHvYqiQVw9m6yeCwcwDdqcI> — cited in archive/early-research/findings-2026-12-05-evening.md
+- <https://mobilforum.uz/threads/cheetah-tool-pro-official-release.9942/> — cited in archive/preloader-verification-research-log.md
+- <https://mobilforum.uz/threads/tmt-pro-tool-v3-0-1-5.9890/> — cited in archive/preloader-verification-research-log.md
+- <https://mobilforum.uz/threads/tsm-pro-edition-2026-12-14-major-update.9911/> — cited in archive/preloader-verification-research-log.md, reports/01-web-sweep-entering-brom.md
+- <https://mobilforum.uz/threads/umtv2-umt-pro-innovative-and-intelligent.9887/> — cited in archive/preloader-verification-research-log.md
+- <https://nanoreview.net/ru/benchmark-entry?type=antutu&id=37560> — cited in archive/preloader-verification-research-log.md
+- <https://news.halabtech.com/itel-p55-5g-auth-p661n-en-2026-02/> — cited in archive/full-free-short-report-2026-12-19.md
 - <https://nvd.nist.gov/vuln/detail/CVE-2026-68669> — cited in reports/02-cve-and-bug-sweep.md
+- <https://ofd.unlock-rent.ru/rent/en/blog-da-sla-auth-file-mediatek-error/> — cited in archive/preloader-verification-research-log.md
 - <https://os.unplugged.com/werunplugged/unplugged-kernel/raw/commit/d30235b04cd3197d935dd42181b0730359fa010c/arch/arm64/boot/dts/mediatek/k79v1_64_emmc.dts> — cited in reports/04-force-brom-key1-identity.md
-- <https://penumbra.itssho.my/Mediatek/Exploits/Carbonara> — cited in reports/02-cve-and-bug-sweep.md
-- <https://penumbra.itssho.my/Mediatek/Exploits/Heapbait> — cited in reports/02-cve-and-bug-sweep.md, reports/07-full-free-unbrick-research.md
-- <https://penumbra.itssho.my/Penumbra/FAQ> — cited in reports/01-web-sweep-entering-brom.md
+- <https://otachecker.com/ota/14193> — cited in archive/preloader-verification-research-log.md
+- <https://otachecker.com/ota/14195> — cited in archive/preloader-verification-research-log.md
+- <https://otachecker.com/ota/14198> — cited in archive/preloader-verification-research-log.md
+- <https://otachecker.com/ota/14201> — cited in archive/preloader-verification-research-log.md
+- <https://otachecker.com/ota/9773> — cited in archive/preloader-verification-research-log.md
+- <https://otachecker.com/ota/9775> — cited in archive/preloader-verification-research-log.md
+- <https://p3ta-tricks.com/page/hacktricks/hardware-physical-access/firmware-analysis/android-mediatek-secure-boot-bl2_ext-bypass-el3> — cited in archive/preloader-verification-research-log.md
+- <https://penumbra.itssho.my/Mediatek/Common/DA/Download-Agent> — cited in archive/mtk-brom-readonly-rescue-2026-12-02.md
+- <https://penumbra.itssho.my/Mediatek/Common/DA/XML-DA-Protocol> — cited in archive/mtk-brom-readonly-rescue-2026-12-02.md
+- <https://penumbra.itssho.my/Mediatek/Exploits/Carbonara> — cited in archive/full-free-short-report-2026-12-19.md, reports/02-cve-and-bug-sweep.md
+- <https://penumbra.itssho.my/Mediatek/Exploits/Heapbait> — cited in archive/full-free-short-report-2026-12-19.md, archive/mtk-brom-readonly-rescue-2026-12-02.md, archive/preloader-verification-research-log.md, reports/02-cve-and-bug-sweep.md, reports/07-full-free-unbrick-research.md
+- <https://penumbra.itssho.my/Mediatek/Exploits/Kamakiri> — cited in archive/mtk-brom-readonly-rescue-2026-12-02.md
+- <https://penumbra.itssho.my/Penumbra/FAQ> — cited in archive/full-free-short-report-2026-12-19.md, reports/01-web-sweep-entering-brom.md
+- <https://phcorner.org/threads/2196565/> — cited in archive/early-research/wave5-d-eng-brick-classes.md
+- <https://pulse.kalir.io/en/cves/CVE-2026-68669> — cited in archive/preloader-verification-research-log.md
 - <https://raw.githubusercontent.com/ChalesYu/mtkclient/main/README.md> — cited in reports/01-web-sweep-entering-brom.md
+- <https://raw.githubusercontent.com/bkerler/mtkclient/main/mtk.py> — cited in archive/mtk-brom-readonly-rescue-2026-12-02.md
+- <https://repairmymobile.co/page/386/?attachment_id=lfccobspruvtooje> — cited in archive/full-free-short-report-2026-12-19.md
+- <https://romprovider.com/firmware/itel/P661N/> — cited in archive/early-research/wave5-d-eng-brick-classes.md
+- <https://source.android.com/docs/core/ota/dynamic_partitions/implement> — cited in archive/preloader-verification-research-log.md
+- <https://source.android.com/docs/security/bulletin/2025-12-01> — cited in archive/preloader-verification-research-log.md
+- <https://source.android.com/docs/security/features/verifiedboot/verified-boot> — cited in archive/preloader-verification-research-log.md
+- <https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-ELF-RC-MTK_DTBO_TOOLKIT> — cited in archive/preloader-verification-research-log.md
+- <https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-ELF-RC-MTK_LOGO_TOOLKIT> — cited in archive/preloader-verification-research-log.md
 - <https://support.gsmxbook.com/file/tecno-infinix-mt6833-sec-2024-patch-bin-376> — cited in reports/07-full-free-unbrick-research.md
+- <https://support.halabtech.com/index.php?a=downloads&b=file&id=1010510> — cited in archive/early-research/wave5-d-eng-brick-classes.md
+- <https://support.halabtech.com/index.php?a=downloads&b=file&id=847520> — cited in archive/early-research/wave5-d-eng-brick-classes.md
+- <https://support.hiunlock.com/index.php?a=downloads&b=file&id=16266> — cited in archive/early-research/wave5-d-eng-brick-classes.md
 - <https://t.me/s/InfinityBox?before=640> — cited in reports/01-web-sweep-entering-brom.md
 - <https://t.me/s/PhoenixServiceToolUpdates?before=2007> — cited in reports/01-web-sweep-entering-brom.md
+- <https://t.me/s/itelp555gcustomrom> — cited in archive/early-research/wave6-remaining-web.md
 - <https://t.me/s/unlocktruenews> — cited in reports/01-web-sweep-entering-brom.md
+- <https://tecnonaman.in/infinix-note-30-series-android-14-and-xos-14-update/> — cited in archive/preloader-verification-research-log.md
+- <https://telegra.ph/Custom-ROM-Flashing-Instruction-for-itel-P55-5G-P661N-04-06> — cited in archive/early-research/research-wave-2-2026-11-27.md
 - <https://telegram.me/s/umtdongle> — cited in reports/01-web-sweep-entering-brom.md
 - <https://tfmtool.com/downloads> — cited in reports/02-cve-and-bug-sweep.md, reports/07-full-free-unbrick-research.md
+- <https://trendshift.io/repositories/184042> — cited in archive/preloader-verification-research-log.md
+- <https://trendshift.io/repositories/337424> — cited in archive/preloader-verification-research-log.md
 - <https://tsmtool.ru/en/updates/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://twrp.me/tecno/tecnopova5pro.html> — cited in archive/preloader-verification-research-log.md
+- <https://tzroms.tzlabs.in/articles/dynamic-partitions-super-img-vbmeta-ab-rollback-explained.html> — cited in archive/preloader-verification-research-log.md
+- <https://unrom.com/devices/itel/itel-P661N> — cited in archive/preloader-verification-research-log.md
+- <https://vuln.mlab.sh/cve/CVE-2026-68669> — cited in archive/preloader-verification-research-log.md
+- <https://vulners.com/search/tags/Preloader> — cited in archive/preloader-verification-research-log.md
+- <https://wiki.nura.eco/wiki/MediaTek_Helio_P65_(MT6768> — cited in archive/mtk-brom-readonly-rescue-2026-12-02.md
+- <https://www.androidauthority.com/mediatek-chip-vulnerability-3648555/> — cited in archive/mtk-brom-readonly-rescue-2026-12-02.md
+- <https://www.androidmultitool.org/supported-models/itel> — cited in archive/full-free-short-report-2026-12-19.md
 - <https://www.borneoschematics.in/daily-updates/borneo-schematics-daily-update-october-18-2026> — cited in reports/01-web-sweep-entering-brom.md
 - <https://www.clangsm.com.br/topic/154251-unlocktool-202403180-released-update/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.cloudspress.com/verified-boot-is-enabled-error-in-sp-flash-tool-how-to-fix-it-safely/> — cited in archive/preloader-verification-research-log.md
 - <https://www.cve.org/CVERecord?id=CVE-2026-68669> — cited in reports/02-cve-and-bug-sweep.md
+- <https://www.daarvi.tech/2026/12/android-multi-tool-v1367-bl-unlock-rpmb.html> — cited in archive/preloader-verification-research-log.md
+- <https://www.daarvi.tech/2026/12/mn-tool-pro-v2218-beta-latest-version.html> — cited in archive/preloader-verification-research-log.md
 - <https://www.facebook.com/groups/1442778705795443/permalink/35872944762352064/> — cited in reports/07-full-free-unbrick-research.md
-- <https://www.facebook.com/groups/779967843500098/permalink/1315563119940565/> — cited in reports/07-full-free-unbrick-research.md
+- <https://www.facebook.com/groups/779967843500098/permalink/1315563119940565/> — cited in archive/full-free-short-report-2026-12-19.md, reports/07-full-free-unbrick-research.md
 - <https://www.facebook.com/groups/799507236218166/permalink/1157498517085701/> — cited in reports/01-web-sweep-entering-brom.md
 - <https://www.facebook.com/groups/amtofficial/permalink/27336711119345693/> — cited in reports/07-full-free-unbrick-research.md
 - <https://www.facebook.com/reel/4492516891019700/> — cited in reports/07-full-free-unbrick-research.md
+- <https://www.getdroidtips.com/orange-yellow-red-state-warnings-mediatek/> — cited in archive/early-research/wave5-d-eng-brick-classes.md, archive/preloader-verification-research-log.md
+- <https://www.gsm6.com/mtk-auth-da-file-download-agent-matching/> — cited in archive/preloader-verification-research-log.md
+- <https://www.gsmsoftwarehub.com/2026/11/chimera-tool-48561352-free-download.html> — cited in archive/preloader-verification-research-log.md
+- <https://www.gsmzone.com/post/8606> — cited in archive/preloader-verification-research-log.md
 - <https://www.hovatek.com/blog/how-to-force-a-mediatek-device-into-brom-mode/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.hovatek.com/forum/thread-116.html> — cited in archive/early-research/wave5-d-eng-brick-classes.md
+- <https://www.hovatek.com/forum/thread-23243.html> — cited in archive/early-research/research-wave-3-outside-telegram.md
+- <https://www.hovatek.com/forum/thread-286-post-592.html> — cited in archive/early-research/wave5-d-eng-brick-classes.md
+- <https://www.hovatek.com/forum/thread-31664.html> — cited in archive/early-research/wave5-d-eng-brick-classes.md
 - <https://www.hovatek.com/forum/thread-45526.html> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.hovatek.com/forum/thread-46669-post-241437.html> — cited in archive/early-research/wave5-d-eng-brick-classes.md
 - <https://www.hovatek.com/forum/thread-46669.html> — cited in reports/01-web-sweep-entering-brom.md
 - <https://www.hovatek.com/forum/thread-47375.html> — cited in reports/07-full-free-unbrick-research.md
-- <https://www.hovatek.com/forum/thread-48005.html> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.hovatek.com/forum/thread-47392-post-243986.html> — cited in archive/early-research/research-wave-3-outside-telegram.md
+- <https://www.hovatek.com/forum/thread-48005.html> — cited in archive/full-free-short-report-2026-12-19.md, reports/01-web-sweep-entering-brom.md
 - <https://www.hovatek.com/forum/thread-48043.html> — cited in reports/01-web-sweep-entering-brom.md
 - <https://www.hovatek.com/forum/thread-49411-page-6.html> — cited in reports/07-full-free-unbrick-research.md
+- <https://www.hovatek.com/forum/thread-49411.html> — cited in archive/early-research/wave5-d-eng-brick-classes.md
+- <https://www.hovatek.com/forum/thread-49811.html> — cited in archive/early-research/research-wave-3-outside-telegram.md, archive/early-research/wave5-d-eng-brick-classes.md, archive/early-research/wave6-remaining-web.md
 - <https://www.hovatek.com/forum/thread-50420.html> — cited in reports/07-full-free-unbrick-research.md
+- <https://www.hovatek.com/forum/thread-50507.html> — cited in archive/preloader-verification-research-log.md
+- <https://www.intro3.com/2026/11/tecno-pova-5-pro-5g-lh8n-firmware.html> — cited in archive/preloader-verification-research-log.md
+- <https://www.issuewire.com/mr-gsm-mtk-tool-a-free-mediatek-flashing-frp-and-micloud-tool-for-android-repair-1883832846463244> — cited in archive/preloader-verification-research-log.md
+- <https://www.it-sb.ch/en/cve.php?id=CVE-2026-68669> — cited in archive/preloader-verification-research-log.md
+- <https://www.ledger.com/blog-is-your-smartphones-hardware-safe> — cited in archive/mtk-brom-readonly-rescue-2026-12-02.md
 - <https://www.martview-forum.com/threads/03-03-26-umtv2-umtpro-ultimatemtk-v3-2-new-brom-exploit-for-mt6877-and-mt6833.179788/> — cited in reports/01-web-sweep-entering-brom.md
 - <https://www.martview-forum.com/threads/07-09-24-umtv2-umtpro-ultimatemtk2-v1-5-infinix-2024-preloader-exploit-and-more.118930/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.martview-forum.com/threads/avengers-box-umt-pro-mtk-preloader-module-v2-5-released-13-12-2-26.200635/> — cited in archive/preloader-verification-research-log.md
 - <https://www.martview-forum.com/threads/infinix-smart-6-frp-reset-done.91703/> — cited in reports/01-web-sweep-entering-brom.md
 - <https://www.martview-forum.com/threads/octoplus-frp-tool-v-3-0-0-unlock-bootloader-xiaomi-17series-and-reset-frp-meizu-tcl.184872/> — cited in reports/01-web-sweep-entering-brom.md
-- <https://www.martview-forum.com/threads/tecno-p55-5g-p661n-imei-repair-successfully-done-by-android-utility-v168-00-6688.132280/> — cited in reports/01-web-sweep-entering-brom.md
+- <https://www.martview-forum.com/threads/tecno-p55-5g-p661n-imei-repair-successfully-done-by-android-utility-v168-00-6688.132280/> — cited in archive/early-research/research-wave-3-outside-telegram.md, reports/01-web-sweep-entering-brom.md
+- <https://www.martview-forum.com/threads/tecno-p55-5g-p661n-imei-repair-successfully-done-by-android-utility-v168-00.6688.132280/> — cited in archive/early-research/wave5-d-eng-brick-classes.md
 - <https://www.martview-forum.com/threads/unlocktool-2025-01-20-0-tecno-infinix-mtk-v6-add-new-chips.129875/> — cited in reports/01-web-sweep-entering-brom.md
 - <https://www.mediatek.com/product-security-bulletin/August-2025> — cited in reports/02-cve-and-bug-sweep.md
+- <https://www.mediatek.com/product-security-bulletin/December-2026> — cited in archive/preloader-verification-research-log.md
 - <https://www.mediatek.com/product-security-bulletin/February-2025> — cited in reports/02-cve-and-bug-sweep.md
 - <https://www.mediatek.com/product-security-bulletin/March-2022> — cited in reports/02-cve-and-bug-sweep.md
 - <https://www.mediatek.com/product-security-bulletin/March-2024> — cited in reports/02-cve-and-bug-sweep.md
@@ -70,12 +233,31 @@ External sources cited across this repository, extracted from the reports and do
 - <https://www.mediatek.com/product-security-bulletin/March-2026> — cited in reports/02-cve-and-bug-sweep.md
 - <https://www.mediatek.com/product-security-bulletin/May-2023> — cited in reports/02-cve-and-bug-sweep.md
 - <https://www.mediatek.com/product-security-bulletin/May-2024> — cited in reports/02-cve-and-bug-sweep.md
-- <https://www.mediatek.com/product-security-bulletin/april-2025> — cited in reports/02-cve-and-bug-sweep.md
+- <https://www.mediatek.com/product-security-bulletin/april-2025> — cited in archive/full-free-short-report-2026-12-19.md, reports/02-cve-and-bug-sweep.md
 - <https://www.mediatek.com/product-security-bulletin/december-2026> — cited in reports/02-cve-and-bug-sweep.md
 - <https://www.mediatek.com/product-security-bulletin/january-2025> — cited in reports/02-cve-and-bug-sweep.md
-- <https://www.mediatek.com/product-security-bulletin/november-2025> — cited in reports/02-cve-and-bug-sweep.md
+- <https://www.mediatek.com/product-security-bulletin/november-2025> — cited in archive/preloader-verification-research-log.md, reports/02-cve-and-bug-sweep.md
 - <https://www.mobilerdx.com/tsm-tool-pro/> — cited in reports/01-web-sweep-entering-brom.md
-- <https://xdaforums.com/t/bricked-infinix-note-30-5g-after-flashing-twrp-and-gsi-cant-install-mtk-drivers.4718286/> — cited in reports/01-web-sweep-entering-brom.md, reports/07-full-free-unbrick-research.md
+- <https://www.opencve.io/cve/CVE-2025-20730> — cited in archive/preloader-verification-research-log.md
+- <https://www.techeia.com/blog/download-mtk-usb-vcom-driver-windows-11> — cited in archive/mtk-brom-readonly-rescue-2026-12-02.md
+- <https://www.tenable.com/cve/CVE-2026-68669> — cited in archive/preloader-verification-research-log.md
+- <https://www.youtube.com/watch?v=30EEi376j24> — cited in archive/early-research/wave5-d-eng-brick-classes.md
+- <https://www.youtube.com/watch?v=QzV53hDwYDY> — cited in archive/early-research/wave5-d-eng-brick-classes.md
+- <https://www.youtube.com/watch?v=XERILBvWf9w> — cited in archive/early-research/research-wave-2-2026-11-27.md
+- <https://www.youtube.com/watch?v=fqzWlIcMi1w> — cited in archive/early-research/research-wave-2-2026-11-27.md
+- <https://www.youtube.com/watch?v=oEpQ-_CAm8Y> — cited in archive/early-research/research-wave-2-2026-11-27.md
+- <https://www.youtube.com/watch?v=udbR-kZXrAs> — cited in archive/early-research/wave5-d-eng-brick-classes.md
+- <https://xdaforums.com/t/bricked-infinix-note-30-5g-after-flashing-twrp-and-gsi-cant-install-mtk-drivers.4718286/> — cited in archive/full-free-short-report-2026-12-19.md, reports/01-web-sweep-entering-brom.md, reports/07-full-free-unbrick-research.md
+- <https://xdaforums.com/t/gsi-flashing-complete-guide-for-realme-11-pro-plus-with-gsi-rom.4685829/> — cited in archive/preloader-verification-research-log.md
+- <https://xdaforums.com/t/guide-bootloader-unlock-cubot-kingkong-11-kk11-mt6855-android-15-no-token-no-waiting-unfused-da-exploit.4812587/#post-90857535> — cited in archive/preloader-verification-research-log.md
+- <https://xdaforums.com/t/how-to-reflash-from-preloader.4812101/#post-90852781> — cited in archive/preloader-verification-research-log.md
+- <https://xdaforums.com/t/i-want-a-vbmeta-img-and-boot-img-for-itel-p55-5g.4737042/> — cited in archive/preloader-verification-research-log.md
+- <https://xdaforums.com/t/it-is-my-phone-brick-after-relock-bootloader.4694239/> — cited in archive/early-research/wave6-remaining-web.md
 - <https://xdaforums.com/t/it-is-my-phone-brick-after-relock-bootloader.4694239/post-89728075> — cited in reports/07-full-free-unbrick-research.md
-- <https://xdaforums.com/t/it-is-my-phone-brick-after-relock-bootloader.4694239/post-89728238> — cited in reports/01-web-sweep-entering-brom.md
+- <https://xdaforums.com/t/it-is-my-phone-brick-after-relock-bootloader.4694239/post-89728233> — cited in archive/early-research/wave5-d-eng-brick-classes.md, archive/preloader-verification-research-log.md
+- <https://xdaforums.com/t/it-is-my-phone-brick-after-relock-bootloader.4694239/post-89728238> — cited in archive/full-free-short-report-2026-12-19.md, reports/01-web-sweep-entering-brom.md
+- <https://xdaforums.com/t/it-is-my-phone-brick-after-relock-bootloader.4694239/post-89728326> — cited in archive/preloader-verification-research-log.md
+- <https://xdaforums.com/t/my-phone-is-brick-after-relocking-the-bootloader.4665438/> — cited in archive/early-research/wave6-remaining-web.md
 - <https://xdaforums.com/t/solved-no-recovery-no-fastboot-is-there-a-way-back.4506697/> — cited in reports/01-web-sweep-entering-brom.md, reports/07-full-free-unbrick-research.md
+- <https://xdaforums.com/tags/red-state/> — cited in archive/early-research/wave6-remaining-web.md
+- <https://xiaomifirmware.com/downloads/download-sp-flash-tool-5-1648-00-000/> — cited in archive/mtk-brom-readonly-rescue-2026-12-02.md

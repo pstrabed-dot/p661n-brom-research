@@ -1,0 +1,1 @@
+b', img = %s...\x00fail, ret = 0x%x\n\x00ok\n\x00[%s] img auth fail(0x%x)\n\x00[%s] img auth o'

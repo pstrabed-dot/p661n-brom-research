@@ -1,0 +1,2 @@
+literal @VA 0x249a40 value 0x17da6
+add-pc result: 0x249948+4 + 0x17da6 = 0x2616f2 target string VA 0x2616f2 -> match: True

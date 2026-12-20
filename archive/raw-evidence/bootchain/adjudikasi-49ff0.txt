@@ -1,0 +1,106 @@
+===== FUN_00049ff0 (alleged memcmp) body 0x49ff0 VA 0x24aff0 =====
+0x24aff0: movs       r3, #0
+0x24aff2: push       {r4, r5, lr}
+0x24aff4: cmp        r3, r2
+0x24aff6: beq        #0x24b00c
+0x24aff8: ldrb       r5, [r0, r3]
+0x24affa: ldrb       r4, [r1, r3]
+0x24affc: cmp        r5, r4
+0x24affe: beq        #0x24b008
+0x24b000: bhi        #0x24b010
+0x24b002: mov.w      r0, #-1
+0x24b006: pop        {r4, r5, pc}
+0x24b008: adds       r3, #1
+0x24b00a: b          #0x24aff4
+0x24b00c: movs       r0, #0
+0x24b00e: pop        {r4, r5, pc}
+0x24b010: movs       r0, #1
+0x24b012: pop        {r4, r5, pc}
+0x24b014: cbz        r0, #0x24b02a
+0x24b016: subs       r2, r0, #1
+0x24b018: movs       r1, #0xa
+0x24b01a: movs       r0, #0
+0x24b01c: ldrb       r3, [r2, #1]!
+0x24b020: cbz        r3, #0x24b02a
+0x24b022: subs       r3, #0x30
+0x24b024: mla        r0, r1, r0, r3
+0x24b028: b          #0x24b01c
+0x24b02a: bx         lr
+0x24b02c: push       {r3, r4, r5, r6, r7, lr}
+0x24b02e: mov        r6, r1
+===== FUN_00048f7c tail: cert2 verify + 49ff0 call + exit block body 0x49160 VA 0x24a160 =====
+0x24a160: add        sp, #0
+0x24a162: mov        r1, r5
+0x24a164: adds       r6, r6, r3
+0x24a166: ldrd       r2, r3, [sp, #8]
+0x24a16a: adc        r7, r7, #0
+0x24a16e: adds       r2, r2, r6
+0x24a170: adcs       r3, r7
+0x24a172: strd       r2, r3, [sp, #8]
+0x24a176: bl         #0x23ce4e
+0x24a17a: cmp        r0, #0
+0x24a17c: bne        #0x24a202
+0x24a17e: mov        r0, r5
+0x24a180: mov        r1, fp
+0x24a182: mov        r2, r4
+0x24a184: bl         #0x22904c
+0x24a188: mov        r7, r0
+0x24a18a: cbnz       r0, #0x24a1da
+0x24a18c: mov        r0, r4
+0x24a18e: bl         #0x249d6c
+0x24a192: mov        r7, r0
+0x24a194: cbnz       r0, #0x24a1da
+0x24a196: ldr        r2, [r4, #0x24]
+0x24a198: mov        r0, sl
+0x24a19a: ldr        r3, [r4, #4]
+0x24a19c: mov        r1, r5
+0x24a19e: add        r3, r2
+0x24a1a0: str        r3, [sp]
+0x24a1a2: ldrd       r2, r3, [sp, #8]
+0x24a1a6: bl         #0x23ce4e
+0x24a1aa: mov        r7, r0
+0x24a1ac: cbnz       r0, #0x24a1da
+0x24a1ae: ldr        r3, [r4, #4]
+0x24a1b0: mov        r0, r5
+0x24a1b2: ldr        r1, [r4, #0x24]
+0x24a1b4: mov        r2, sb
+0x24a1b6: add        r1, r3
+0x24a1b8: ldr        r3, [sp, #0x1c]
+0x24a1ba: bl         #0x24ae40
+0x24a1be: mov        r7, r0
+0x24a1c0: cbnz       r0, #0x24a1da
+0x24a1c2: ldr        r0, [sp, #0x1c]
+0x24a1c4: movs       r2, #0x20
+0x24a1c6: ldr        r1, [sp, #0x18]
+0x24a1c8: adds       r0, #0x24
+0x24a1ca: bl         #0x24aff0
+0x24a1ce: ldr        r3, [pc, #0x38]
+0x24a1d0: cmp        r0, #0
+0x24a1d2: it         ne
+0x24a1d4: movne      r7, r3
+0x24a1d6: b          #0x24a1da
+0x24a1d8: ldr        r7, [pc, #0x30]
+0x24a1da: ldr        r0, [pc, #0x50]
+0x24a1dc: mov        r2, sl
+0x24a1de: ldr        r1, [pc, #0x50]
+0x24a1e0: add        r0, pc
+0x24a1e2: ldr        r3, [sp, #0x14]
+0x24a1e4: add        r1, pc
+0x24a1e6: bl         #0x23a57c
+0x24a1ea: cbz        r7, #0x24a1f8
+0x24a1ec: ldr        r0, [pc, #0x44]
+0x24a1ee: mov        r1, r7
+0x24a1f0: add        r0, pc
+0x24a1f2: bl         #0x23a57c
+0x24a1f6: b          #0x24a200
+0x24a1f8: ldr        r0, [pc, #0x3c]
+0x24a1fa: add        r0, pc
+0x24a1fc: bl         #0x23a57c
+0x24a200: mov        r0, r7
+0x24a202: add        sp, #0x48
+0x24a204: pop.w      {r4, r5, r6, r7, sb, sl, fp, pc}
+0x24a208: asrs       r3, r0, #0x20
+0x24a20a: movs       r0, r2
+0x24a20c: movs       r6, r0
+0x24a20e: movs       r0, r2
+0x24a210: cdp2       p0, #2, c0, c2, c1, #0

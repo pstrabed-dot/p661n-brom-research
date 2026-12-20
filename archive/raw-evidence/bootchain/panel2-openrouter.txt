@@ -1,0 +1,80 @@
+**Verdicts**
+
+| # | Question | Verdict |
+|---|----------|---------|
+| 1 | Missing/insufficient bounds or length checks | **exploitable** |
+| 2 | Verification failure that does not stop boot (fail-open) | **exploitable** |
+| 3 | cert1/cert2 multi-header size accounting soundness (incl. integer overflow) | **exploitable** |
+
+---
+
+### 1. Missing / insufficient bounds checks — **exploitable**
+
+**First header (the “cert0” parsed into `piVar6`) has no size validation at all.**  
+The orchestrator (`FUN_00048f7c`) reads 0x800-byte chunks into a 0x1000-byte buffer `uVar3`, then parses a header into `piVar6` (0x8c bytes). It only checks `*piVar6 == 1` (type) and an identifier match. **No check** is made that `piVar6[1]` (field[1], used as a length) is ≤ the 0x800 bytes actually present in `uVar3`.
+
+Immediately after the loop, the code calls:
+```c
+iVar4 = FUN_00048dbc(uVar3, piVar6[1], 0, auStack_40, 0x20);
+```
+`FUN_00048dbc` hashes `piVar6[1]` bytes from `uVar3`. If `piVar6[1] > 0x800` (or > 0x1000), this reads past the valid data in `uVar3` — a **buffer over-read / hash over-read**. The 32-bit `piVar6[1]` is fully attacker-controlled.
+
+**cert1/cert2 header checks (`FUN_00048d20` / `FUN_00048d6c`) validate `field[1] + field[9] ≤ 0x1000` but only with a 32-bit unsigned add+compare:**
+```asm
+ldr r2,[r4,#4]        ; field[1]
+ldr r3,[r4,#0x24]     ; field[9]
+add r2,r3             ; 32-bit wrap
+cmp r0,r2             ; r0 = 0x1000
+ite lo; movlo r0,err; movhs r0,#0
+```
+If `field[1] + field[9]` overflows 32 bits (e.g., 0xFFFF0000 + 0x20000 = 0x1000), the wrapped result passes the check. The downstream consumers (`FUN_0003be4e` read size, `FUN_00049b24`/`FUN_00049e40` body processors) receive the **wrapped 32-bit value**, while the orchestrator’s 64-bit offset accounting (`local_60`/`iStack_5c`) correctly adds the carry (see `CARRY4` usage). This **32/64-bit size mismatch** lets an attacker make the parser skip arbitrary amounts of the image (via 64-bit offset advance) while only reading/processing a small wrapped chunk.
+
+---
+
+### 2. Fail-open path — **exploitable**
+
+The final verification in the orchestrator inverts the success/failure sense of `FUN_00049ff0`:
+
+```c
+// FUN_00049ff0 returns 0 on SUCCESS (see FUN_0004923c: if (iVar1 == 0) { log ok; return 0; })
+iVar7 = FUN_00049ff0(iVar10 + 0x24, auStack_40, 0x20);
+// Orchestrator checks:
+... && (iVar7 != 0)   // <-- requires NON-ZERO (i.e. FAILURE) to enter success block
+{
+    iVar4 = DAT_00049208;   // special code
+}
+```
+- If `FUN_00049ff0` returns **0 (verification PASSED)**: `iVar7 == 0`, condition false, `iVar4` remains **0** (from prior successful `FUN_00049e40`), falls to `LAB_000491da` and **returns 0 (success)**.
+- If `FUN_00049ff0` returns **non-zero (verification FAILED)**: `iVar7 != 0`, condition true, `iVar4 = DAT_00049208`.
+
+**If `DAT_00049208 == 0`**, a verification **failure** returns 0 → **fail-open**.  
+**If `DAT_00049208 != 0`**, a verification **failure** returns non-zero (correct), but a **pass** also returns 0 (via the fall-through). The logic is inverted; the constant’s value decides whether the bug is a clean fail-open or a “success returns success but via the error path.” Either way, the control flow is **broken and exploitable**.
+
+---
+
+### 3. cert1/cert2 multi-header size accounting — **exploitable**
+
+**Integer overflow in header validation** (shown above): the check `(field[1] + field[9]) ≤ 0x1000` uses 32-bit wrap. An attacker can set `field[1] + field[9] = 0x100000000 + 0x1000`; wrapped sum = 0x1000 (passes), but the true size is 4 GiB + 4 KiB.
+
+**Orchestrator’s 64-bit offset accounting tracks the carry correctly:**
+```c
+uVar5 = piVar6[1] + piVar6[9];                    // 32-bit add
+bVar13 = CARRY4(local_60, uVar5);
+local_60 = local_60 + uVar5;
+iStack_5c = iStack_5c + (uint)CARRY4(piVar6[1],piVar6[9]) + (uint)bVar13;
+```
+So the **file offset advances by the true 64-bit size** (including the overflow carry).
+
+**But the read size passed to the I/O function is the wrapped 32-bit value:**
+```c
+FUN_0003be4e(param_1, uVar3, local_60, iStack_5c,
+             *(int *)(iVar7 + 4) + *(int *)(iVar7 + 0x24));  // 32-bit add → wrapped
+```
+The parser **seeks to the 64-bit offset** (huge) but **reads only the low 32 bits** (small). Subsequent headers are parsed from that tiny read, while the logical position in the image has jumped by gigabytes. This **32/64-bit size inconsistency** allows:
+- Skipping/overwriting arbitrary regions of the signed image
+- Parsing attacker-controlled data as cert1/cert2 bodies
+- Bypassing hash coverage (the hash in `FUN_00048dbc`/`FUN_00049b24` only covers the wrapped size)
+
+**First header (`piVar6`) has no validation whatsoever** — its `field[1]`/`field[9]` feed directly into the 64-bit offset and the unbounded hash call (`FUN_00048dbc(uVar3, piVar6[1], ...)`).
+
+**Conclusion**: The size accounting is **unsound and exploitable** due to (a) 32-bit wrap in header checks, (b) 32/64-bit mismatch between offset advance and read size, (c) completely unvalidated first header.

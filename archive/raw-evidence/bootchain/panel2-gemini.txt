@@ -1,0 +1,42 @@
+Based on the provided raw evidence and assembly/decompiled code from the MediaTek MT6833 preloader secure-library certificate parser, here is the assessment for each question:
+
+---
+
+### (1) Missing or Insufficient Bounds/Length Check in the Certificate Parsing Chain?
+* **Verdict:** **WEAK**
+* **Reasoning:** 
+  - In `FUN_00048d20` (cert1) and `FUN_00048d6c` (cert2), the validator checks that the sum of two header fields does not exceed the scratch buffer size: `(uint)(param_1[1] + param_1[9]) <= uVar1` (where `uVar1` is returned by `FUN_0003be34` returning `0x1000`). 
+  - However, **`param_1[1]` and `param_1[9]` are signed 32-bit integers** read directly from the untrusted certificate header (`int *param_1`). 
+  - Because the addition `param_1[1] + param_1[9]` is performed using a standard 32-bit integer add (`add r2,r3`) **without prior overflow or negative range validation**, a crafted certificate containing negative numbers or values that wrap around can bypass the `<=` bounds check while appearing deceptively small or positive to downstream consumers.
+
+---
+
+### (2) Path Where Verification Failure Does NOT Stop the Boot (Fail-Open)?
+* **Verdict:** **SOUND**
+* **Reasoning:** 
+  - The orchestrator `FUN_00048f7c` initializes `iVar4` to an error code or captures non-zero return values at every step of the parsing and verification chain (e.g., `if (iVar4 != 0) return iVar4;`). 
+  - The final exit block (`LAB_000491da`) checks `if (iVar4 == 0)`. If `iVar4 == 0`, it prints success ("img auth ok"); otherwise, it routes to an error logger printing `iVar4` and returns the non-zero error code. 
+  - There is no code path in the provided orchestrator or sub-functions where a failing check (`iVar4 != 0`) is ignored or proceeds to boot the image.
+
+---
+
+### (3) Soundness of Cert1/Cert2 Multi-Header Size Accounting & Integer Overflow Possibilities
+* **Verdict:** **EXPLOITABLE**
+* **Reasoning:**
+  - In the orchestrator loop (`FUN_00048f7c`), offset accumulation uses explicit carry tracking for the base offset:
+    ```c
+    uVar5 = piVar6[1] + piVar6[9];
+    bVar13 = CARRY4(local_60, uVar5);
+    local_60 = local_60 + uVar5;
+    iStack_5c = iStack_5c + (uint)CARRY4(piVar6[1], piVar6[9]) + (uint)bVar13;
+    ```
+  - However, when handling `cert1` and `cert2` sizes for subsequent block reads and buffer allocations, the code blindly adds `param_7[4]` (`field[1]`) and `param_7[0x24]` (`field[9]`) **without carry or overflow checks**:
+    ```c
+    uVar5 = *(uint *)(iVar7 + 4) + *(uint *)(iVar7 + 0x24);
+    ```
+    This value is directly passed as a length argument into `FUN_0003be4e` (image read) and `FUN_00049b24` / `FUN_00049e40` (parsing/copying routines). 
+  - Furthermore, in the final check of `cert2`:
+    ```c
+    && (iVar7 = FUN_00049ff0(iVar10 + 0x24, auStack_40, 0x20), iVar7 != 0)
+    ```
+    The logic inverts the return value convention: `FUN_00049ff0` is expected to return `0` on success (matching all other hash/verification helpers in `FUN_0004923c` and `FUN_00048ba8`), but here the condition requires `iVar7 != 0` to set `iVar4 = DAT_00049208` (success). If `FUN_00049ff0` returns `0` (hash mismatch/failure), this branch is skipped, leaving `iVar4` as a previous error state—or worse, introducing an inconsistency in error handling semantics across certificate stages.

@@ -1,0 +1,108 @@
+**Short answer**
+
+| # | Verdict | Why |
+|---|----------|-----|
+| 1 | **exploitable** – the parser does not protect against 32‑bit overflow when it adds the two length fields of a certificate header. |
+| 2 | **exploitable** – a failure in the final hash‑comparison after the second certificate can leave the error code at 0, causing the orchestrator to treat the image as “auth ok” and continue booting. |
+| 3 | **weak** – the multi‑header size accounting uses the right carry‑propagation for the *running* totals, but the per‑certificate bound check (`field[1] + field[9] <= 0x1000`) is performed with a plain 32‑bit add that can wrap, so an attacker can craft headers that bypass the size limit. No integer‑overflow checks are present elsewhere. |
+
+Below is the detailed reasoning that leads to those conclusions, tied to the exact instructions / decompiled statements that are present in the dump.
+
+---
+
+## 1.  Missing / insufficient bounds checks in the certificate‑parsing chain  
+
+### Code that performs the check  
+
+```c
+uVar1 = FUN_0003be34();          // returns constant 0x1000
+...
+if ((uint)(param_1[1] + param_1[9]) <= uVar1) {
+    uVar2 = 0;                    // success
+}
+```
+
+*Assembly (FUN_00048d20, VA 0x249d20)*  
+
+```
+ldr r2, [r4]                // r2 = param_1[0]
+cmp r2, #1
+...
+ldr r3, [r4,#0xc]           // param_1[3]
+cmp.w r3, #0x2000000
+...
+ldr r3, [r4,#0x24]          // param_1[9]
+ldr r2, [r4,#4]             // param_1[1]
+add r2, r3                  // 32‑bit unsigned add, wrap‑around on overflow
+ldr r3, [pc,#0x10]          // error constant 0x100001
+cmp r0, r2                  // r0 = 0x1000 from FUN_0003be34()
+ite lo
+    movlo r0, r3            // error if 0x1000 < sum
+    movhs r0, #0            // success otherwise
+```
+
+### What is *not* checked  
+
+* The addition `param_1[1] + param_1[9]` is performed with a plain 32‑bit `ADD`.  
+  If either field is close to `0xFFFFFFFF`, the sum can wrap to a small value that is **≤ 0x1000** even though the real combined size is far larger.  
+* No separate test that each field individually fits inside the 0x1000 scratch buffer.  
+
+### Consequence  
+
+An attacker that can influence the certificate header (for example by modifying the image on the eMMC before the preloader runs) can set:
+
+```
+param_1[1] = 0xFFFFFFF0
+param_1[9] = 0x20
+```
+
+The 32‑bit sum wraps to `0x10`, the comparison succeeds, and the code later treats the header as valid while the data it points to lives far outside the allocated 0x1000‑byte buffer. This can lead to out‑of‑bounds reads/writes later in the RSA‑verification routine.
+
+Hence the bounds checking is **exploitable**.
+
+---
+
+## 2.  Is there any path where a verification failure does **not** stop the boot? (fail‑open)
+
+### The “happy‑path” success assignment
+
+In `FUN_00048f7c` (the orchestrator) the final success value is only written when **all** of the following nested conditions are true:
+
+```c
+if (iVar4 == 0) {                                 // previous checks succeeded
+    iVar4 = FUN_00048d6c(iVar7);                  // cert2 header check
+    if (iVar4 == 0) {
+        iVar4 = FUN_0003be4e(...);                // hash of cert2 payload
+        if (iVar4 == 0) {
+            iVar4 = FUN_00049e40(...);            // RSA signature verification of cert2
+            if (iVar4 == 0) {
+                iVar7 = FUN_00049ff0(iVar10+0x24, auStack_40, 0x20); // **final hash compare**
+                if (iVar7 != 0) {                // <‑‑ note the “!= 0” test
+                    iVar4 = DAT_00049208;       // ← success code
+                }
+            }
+        }
+    }
+}
+```
+
+`FUN_00049ff0` returns **0** on a hash mismatch (the usual convention in this binary – see the earlier `FUN_0004923c` wrapper).  
+If the hash does **not** match, the condition `iVar7 != 0` is false, the block that writes `DAT_00049208` is skipped, and **`iVar4` remains 0** (the value from the previous successful checks).
+
+### What happens after the block
+
+Later, right before returning, the code does:
+
+```c
+FUN_0003957c(..., iVar4);        // generic “auth fail” log with the error code
+if (iVar4 == 0) {
+    FUN_0003957c(...);           // prints “img auth ok”
+}
+return iVar4;
+```
+
+Because `iVar4` is still **0**, the preloader treats the image as authenticated and continues boot, even though the *final* integrity check (the hash comparison after cert2) has failed.
+
+### Result
+
+There is a **fail‑open** path: a crafted image that passes all earlier checks but contains a wrong hash for the

@@ -1,0 +1,276 @@
+You are reviewing raw evidence from round 2 of a static analysis of a MediaTek MT6833 preloader (Itel P55 5G P661N, build 2025-01-06, ARM32 Thumb, load base VA 0x201000; Ghidra addresses below = body offsets, real VA = Ghidra + 0x201000). Round 1 established from runtime logs that the preloader verifies every boot image including LK (img_auth_required=1 even when unlocked). This round disassembled the secure-library certificate parser. Assess ONLY from the raw code below: (1) Is there any missing or insufficient bounds/length check in this certificate parsing chain? (2) Is there any path where a verification failure does NOT stop the boot (fail-open)? (3) Is the cert1/cert2 multi-header size accounting sound, including integer overflow possibilities, given how the fields are consumed downstream? Give a verdict per question (sound / weak / exploitable) with reasoning tied to specific instructions or decompiled lines. Do not invent addresses not given.
+
+FACTS ABOUT THE CODE LAYOUT (from analysis):
+- String references in this binary are PC-relative: 'ldr rX,[pc,#imm]' loads a 32-bit OFFSET, then 'add rX,pc' computes the string address. Example verified numerically: literal 0x17da6 at VA 0x249a40, add-pc at 0x249948 -> 0x24994c + 0x17da6 = 0x2616f2 = string "[%s] seclib_img_auth_load_sig".
+- Function map (Ghidra body offsets): FUN_00048f7c = top cert-verify loop (reads image in 0x800 chunks into a 0x1000-byte scratch buffer, parses two cert headers, calls the checks below); FUN_00048d20 / FUN_00048d6c = per-header check for cert1 / cert2; FUN_00048ba8 = RSA signature verify; FUN_0004923c = img_auth wrapper (hash + verify, prints "img auth ok" only on success); FUN_0004892c = SEC CFG loader (prints "seclib_img_auth_load_sig" as its log tag; reads exactly 0x3c bytes, requires input size > 0x3b else error "SEC CFG read size not enough", checks magic 0x4d4d4d4d, compares a 0x20-byte hash).
+- FUN_0003be34 is: 'mov.w r0, #0x1000; bx lr' (returns constant 0x1000).
+
+RAW INSTRUCTIONS, FUN_00048d20 (cert1 header check), VA 0x249d20:
+  push {r4,lr}; mov r4,r0; bl 0x23ce34 (r0=0x1000)
+  ldr r2,[r4]; cmp r2,#1; beq 0x249d3c        ; header field[0] must == 1, else print "cert img_hdr_type" and return error const at 0x249d56
+  ldr r3,[r4,#0xc]; cmp.w r3,#0x2000000; bne 0x249d56  ; field[3] must == 0x2000000, else error
+  ldr r3,[r4,#0x24]; ldr r2,[r4,#4]; add r2,r3   ; r2 = field[9] + field[1] (32-bit add)
+  ldr r3,[pc,#0x10]  (=0x100001, an error code)
+  cmp r0,r2; ite lo; movlo r0,r3; movhs r0,#0    ; return 0 iff 0x1000 >= field[1]+field[9], else error 0x100001
+  pop {r4,pc}
+FUN_00048d6c (cert2) is identical in structure; its field[3] magic is loaded from a literal (=0x02000002).
+
+RAW INSTRUCTIONS, FUN_00048ba8 (RSA verify), key excerpts VA 0x249ba8:
+  stack buffers: 0x20-byte hash buf, two 0x100-byte bufs; all memset with fixed sizes 0x20/0x100/0x100
+  ldrb r3,[pubk_flag]; cbnz r3,0x249c0a          ; if pubk flag byte == 0: print "pubk not initialized", ldr r0,[pc] (=0x10100c, nonzero), return
+  bl hash(param_1,param_2,hashbuf_0x20); cmp r0,#0; bne 0x249cbe (return error const 0x102004)
+  cmp.w r4,#0x100; bne 0x249cc2                  ; signature length param MUST equal 0x100 exactly, else return error const
+  ... RSA public op into 0x100 buf, compare via FUN_0004a71a(hash,0x20,rsa_out,0x100,0x20,0x800,&flag)
+  return 0 only if that returns 0 AND flag==1 (prints "Verification Pass"); all other exits return nonzero constants (0x10100c / 0x102004 / 0x102005 / 0x102006 / 0x101007)
+
+DECOMPILED CODE (Ghidra) FOLLOWS VERBATIM.
+===== decomp FUN_00048d20 =====
+
+undefined4 FUN_00048d20(int *param_1)
+
+{
+  uint uVar1;
+  undefined4 uVar2;
+  
+  uVar1 = FUN_0003be34();
+  if (*param_1 == 1) {
+    if (param_1[3] == 0x2000000) {
+      uVar2 = DAT_00048d5c;
+      if ((uint)(param_1[1] + param_1[9]) <= uVar1) {
+        uVar2 = 0;
+      }
+      return uVar2;
+    }
+  }
+  else {
+    FUN_0003957c(DAT_00048d64 + 0x48d36,DAT_00048d68 + 0x48d38);
+  }
+  return DAT_00048d60;
+}
+
+
+===== decomp FUN_00048d6c =====
+
+undefined4 FUN_00048d6c(int *param_1)
+
+{
+  uint uVar1;
+  undefined4 uVar2;
+  
+  uVar1 = FUN_0003be34();
+  if (*param_1 == 1) {
+    if (param_1[3] == DAT_00048da8) {
+      uVar2 = DAT_00048dac;
+      if ((uint)(param_1[1] + param_1[9]) <= uVar1) {
+        uVar2 = 0;
+      }
+      return uVar2;
+    }
+  }
+  else {
+    FUN_0003957c(DAT_00048db4 + 0x48d82,DAT_00048db8 + 0x48d84);
+  }
+  return DAT_00048db0;
+}
+
+
+===== decomp FUN_00048ba8 =====
+
+undefined4 FUN_00048ba8(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  int local_244;
+  undefined1 auStack_240 [32];
+  undefined1 auStack_220 [256];
+  undefined1 auStack_120 [256];
+  
+  FUN_0003d09c(auStack_240,0,0x20);
+  FUN_0003d09c(auStack_220,0,0x100);
+  FUN_0003d09c(auStack_120,0,0x100);
+  local_244 = 0;
+  if (**(char **)(DAT_00048ce0 + 0x48bf6) == '\0') {
+    FUN_0003957c(DAT_00048ce4 + 0x48c02,DAT_00048ce8 + 0x48c04);
+    return DAT_00048ccc;
+  }
+  iVar1 = thunk_FUN_0004bbb0(param_1,param_2,auStack_240);
+  if (iVar1 != 0) {
+    return DAT_00048cd8;
+  }
+  if (param_4 != 0x100) {
+    return DAT_00048cdc;
+  }
+  FUN_0003d0ac(auStack_220,param_3,0x100);
+  uVar2 = FUN_0003d298(0);
+  iVar1 = DAT_00048cec;
+  FUN_0004a0c6(auStack_220,0x100);
+  uVar3 = *(undefined4 *)(iVar1 + 0x48c42);
+  FUN_0004a0c6(uVar3,0x100);
+  thunk_FUN_0004bbd8(auStack_220,uVar3,auStack_120);
+  FUN_0004a0c6(auStack_120,0x100);
+  FUN_0003d298(uVar2);
+  iVar1 = FUN_0004a71a(auStack_240,0x20,auStack_120,0x100,0x20,0x800,&local_244);
+  if (iVar1 == 0) {
+    if (local_244 == 1) {
+      FUN_0004a0c6(uVar3,0x100);
+      FUN_0003957c(DAT_00048cf0 + 0x48c98,DAT_00048cf4 + 0x48c9a);
+      return 0;
+    }
+    uVar2 = DAT_00048cd4;
+  }
+  else {
+    uVar2 = DAT_00048cd0;
+  }
+  FUN_0004a0c6(uVar3,0x100);
+  FUN_0003957c(DAT_00048cf8 + 0x48cb6,DAT_00048cfc + 0x48cb8,uVar2);
+  return uVar2;
+}
+
+
+===== decomp FUN_0004923c =====
+
+int FUN_0004923c(undefined4 param_1,int param_2)
+
+{
+  int iVar1;
+  undefined1 auStack_38 [36];
+  
+  FUN_0003d09c(auStack_38,0,0x20);
+  iVar1 = FUN_00048dbc(param_1,param_2,*(int *)(*(int *)(DAT_000492a4 + 0x4925c) + 0x24) - param_2,
+                       auStack_38,0x20);
+  if (iVar1 == 0) {
+    iVar1 = FUN_00049ff0(*(undefined4 *)(DAT_000492a8 + 0x49276),auStack_38,0x20);
+    if (iVar1 == 0) {
+      FUN_0003957c(DAT_000492b4 + 0x49296,DAT_000492b8 + 0x49298);
+      return 0;
+    }
+    iVar1 = DAT_000492a0;
+  }
+  FUN_0003957c(DAT_000492ac + 0x49288,DAT_000492b0 + 0x4928a,iVar1);
+  return iVar1;
+}
+
+
+===== decomp FUN_00048f7c (orchestrator) =====
+
+int FUN_00048f7c(undefined4 param_1,undefined4 param_2)
+
+{
+  bool bVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  int iVar4;
+  uint uVar5;
+  int *piVar6;
+  int iVar7;
+  int *piVar8;
+  int iVar9;
+  int iVar10;
+  int iVar11;
+  int iVar12;
+  bool bVar13;
+  uint local_60;
+  int iStack_5c;
+  undefined1 auStack_40 [32];
+  
+  uVar2 = FUN_0003be34();
+  iVar12 = DAT_00049210 + 0x48f9e;
+  FUN_0003d09c(auStack_40,0,0x20);
+  **(int **)(iVar12 + DAT_00049214) = **(int **)(iVar12 + DAT_00049214) + 1;
+  piVar6 = *(int **)(iVar12 + DAT_00049218);
+  FUN_0003d09c(piVar6,0,0x8c);
+  iVar7 = *(int *)(iVar12 + DAT_0004921c);
+  FUN_0003d09c(iVar7,0,0x8c);
+  iVar11 = *(int *)(iVar12 + DAT_00049220);
+  FUN_0003d09c(iVar11,0,0x244);
+  *(undefined4 *)(iVar11 + 0x100) = 0x100;
+  *(undefined4 *)(iVar11 + 0x204) = 0x100;
+  iVar4 = DAT_00049224;
+  *(undefined4 *)(iVar11 + 0x228) = 0x20;
+  *(undefined4 *)(iVar11 + 0x230) = 4;
+  iVar10 = *(int *)(iVar12 + iVar4);
+  FUN_0003d09c(iVar10,0,0x58);
+  *(undefined4 *)(iVar10 + 0x20) = 0x20;
+  *(undefined4 *)(iVar10 + 0x44) = 0x20;
+  *(undefined4 *)(iVar10 + 0x4c) = 4;
+  *(undefined4 *)(iVar10 + 0x54) = 4;
+  uVar3 = FUN_0003be1c();
+  FUN_0003d09c(uVar3,0,uVar2);
+  iVar4 = FUN_00048ae4(0x200);
+  piVar8 = *(int **)(iVar12 + DAT_00049228);
+  *piVar8 = iVar4;
+  if (iVar4 == 0) {
+    iVar4 = DAT_0004920c;
+  }
+  else {
+    local_60 = 0;
+    iStack_5c = 0;
+    do {
+      do {
+        iVar4 = FUN_0003be4e(param_1,uVar3,local_60,iStack_5c,0x800);
+        if (iVar4 != 0) {
+          return iVar4;
+        }
+        iVar4 = FUN_0002804c(uVar3,0x800,piVar6);
+        if (iVar4 != 0) goto LAB_000491da;
+      } while (*piVar6 != 1);
+      iVar4 = FUN_0003d04c(piVar6 + 0x1b);
+      iVar12 = FUN_0003d04c(param_2);
+      bVar1 = false;
+      if (iVar4 == iVar12) {
+        iVar4 = FUN_0003d0c2(piVar6 + 0x1b,param_2);
+        bVar1 = iVar4 == 0;
+      }
+      uVar5 = piVar6[1] + piVar6[9];
+      bVar13 = CARRY4(local_60,uVar5);
+      local_60 = local_60 + uVar5;
+      iStack_5c = iStack_5c + (uint)CARRY4(piVar6[1],piVar6[9]) + (uint)bVar13;
+    } while (!bVar1);
+    FUN_0003d0ac(*piVar8,uVar3,0x200);
+    iVar4 = FUN_00048dbc(uVar3,piVar6[1],0,auStack_40,0x20);
+    if (iVar4 == 0) {
+      iVar4 = FUN_0003be4e(param_1,uVar3,local_60,iStack_5c,0x800);
+      if (iVar4 != 0) {
+        return iVar4;
+      }
+      iVar4 = FUN_0002804c(uVar3,0x800,iVar7);
+      if ((((iVar4 == 0) && (iVar4 = FUN_00048d20(iVar7), iVar4 == 0)) &&
+          (iVar4 = FUN_0003be4e(param_1,uVar3,local_60,iStack_5c,
+                                *(int *)(iVar7 + 4) + *(int *)(iVar7 + 0x24)), iVar4 == 0)) &&
+         ((iVar4 = FUN_00049b24(uVar3,*(int *)(iVar7 + 0x24) + *(int *)(iVar7 + 4),iVar11),
+          iVar4 == 0 && (iVar4 = FUN_00048d00(*(undefined4 *)(iVar11 + 0x22c),param_1), iVar4 == 0))
+         )) {
+        uVar5 = *(uint *)(iVar7 + 4) + *(uint *)(iVar7 + 0x24);
+        iVar12 = local_60 + uVar5;
+        iVar9 = iStack_5c + (uint)CARRY4(*(uint *)(iVar7 + 4),*(uint *)(iVar7 + 0x24)) +
+                (uint)CARRY4(local_60,uVar5);
+        iVar4 = FUN_0003be4e(param_1,uVar3,iVar12,iVar9,0x800);
+        if (iVar4 != 0) {
+          return iVar4;
+        }
+        iVar4 = FUN_0002804c(uVar3,0x800,iVar7);
+        if (((iVar4 == 0) && (iVar4 = FUN_00048d6c(iVar7), iVar4 == 0)) &&
+           ((iVar4 = FUN_0003be4e(param_1,uVar3,iVar12,iVar9,
+                                  *(int *)(iVar7 + 4) + *(int *)(iVar7 + 0x24)), iVar4 == 0 &&
+            ((iVar4 = FUN_00049e40(uVar3,*(int *)(iVar7 + 0x24) + *(int *)(iVar7 + 4),iVar11,iVar10)
+             , iVar4 == 0 && (iVar7 = FUN_00049ff0(iVar10 + 0x24,auStack_40,0x20), iVar7 != 0))))))
+        {
+          iVar4 = DAT_00049208;
+        }
+      }
+    }
+  }
+LAB_000491da:
+  FUN_0003957c(DAT_0004922c + 0x491e4,DAT_00049230 + 0x491e8,param_1,param_2);
+  if (iVar4 == 0) {
+    FUN_0003957c(DAT_00049238 + 0x491fe);
+  }
+  else {
+    FUN_0003957c(DAT_00049234 + 0x491f4,iVar4);
+  }
+  return iVar4;
+}
+
+
