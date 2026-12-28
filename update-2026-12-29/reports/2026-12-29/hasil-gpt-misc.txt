@@ -1,0 +1,81 @@
+logical block size (inferred): 4096
+GPT header offset: 0x1000 rev=0x10000 header_size=92 my_lba=1 alt_lba=31240191
+first_usable=34 last_usable=31240183
+partition entries: lba=2 count=128 entry_size=128
+header crc stored=0x27a488c6 calc=0x27a488c6 match=True
+entries crc stored=0x06f0f170 calc=0x06f0f170 match=True
+
+  # name                            first_lba     last_lba   size_MiB attrs
+  0 boot_para                               8         6663      26.00 0x0
+  1 proinfo                              6664         7431       3.00 0x0
+  2 misc                                 7432         7559       0.50 0x0
+  3 para                                 7560         7687       0.50 0x0
+  4 expdb                                7688        17927      40.00 0x0
+  5 frp                                 17928        18183       1.00 0x0
+  6 nvcfg                               18184        26375      32.00 0x0
+  7 nvdata                              26376        42759      64.00 0x0
+  8 vbmeta_a                            42760        44807       8.00 0x0
+  9 vbmeta_system_a                     44808        46855       8.00 0x0
+ 10 vbmeta_vendor_a                     46856        48903       8.00 0x0
+ 11 vbmeta_b                            48904        50951       8.00 0x0
+ 12 vbmeta_system_b                     50952        52999       8.00 0x0
+ 13 vbmeta_vendor_b                     53000        55047       8.00 0x0
+ 14 metadata                            55048        63239      32.00 0x0
+ 15 persist                             63240        75775      48.97 0x0
+ 16 protect1                            75776        77823       8.00 0x0
+ 17 protect2                            77824        79871       8.00 0x0
+ 18 seccfg                              79872        81919       8.00 0x0
+ 19 otp                                 81920        94207      48.00 0x0
+ 20 md1img_a                            94208       145407     200.00 0x0
+ 21 spmfw_a                            145408       145663       1.00 0x0
+ 22 pi_img_a                           145664       145919       1.00 0x0
+ 23 dpm_a                              145920       146943       4.00 0x0
+ 24 scp_a                              146944       148479       6.00 0x0
+ 25 sspm_a                             148480       148735       1.00 0x0
+ 26 mcupm_a                            148736       148991       1.00 0x0
+ 27 gz_a                               148992       157183      32.00 0x0
+ 28 lk_a                               157184       157695       2.00 0x0
+ 29 logo_a                             157696       159743       8.00 0x0
+ 30 boot_a                             159744       169983      40.00 0x0
+ 31 vendor_boot_a                      169984       186367      64.00 0x0
+ 32 init_boot_a                        186368       188415       8.00 0x0
+ 33 dtbo_a                             188416       190463       8.00 0x0
+ 34 tee_a                              190464       191743       5.00 0x0
+ 35 sec1                               191744       192255       2.00 0x0
+ 36 nvram                              192256       208895      65.00 0x0
+ 37 md1img_b                           208896       260095     200.00 0x0
+ 38 spmfw_b                            260096       260351       1.00 0x0
+ 39 pi_img_b                           260352       260607       1.00 0x0
+ 40 dpm_b                              260608       261631       4.00 0x0
+ 41 scp_b                              261632       263167       6.00 0x0
+ 42 sspm_b                             263168       263423       1.00 0x0
+ 43 mcupm_b                            263424       263679       1.00 0x0
+ 44 gz_b                               263680       271871      32.00 0x0
+ 45 lk_b                               271872       272383       2.00 0x0
+ 46 logo_b                             272384       274431       8.00 0x0
+ 47 boot_b                             274432       284671      40.00 0x0
+ 48 vendor_boot_b                      284672       301055      64.00 0x0
+ 49 init_boot_b                        301056       303103       8.00 0x0
+ 50 dtbo_b                             303104       305151       8.00 0x0
+ 51 tee_b                              305152       307199       8.00 0x0
+ 52 super                              307200      2570351    8840.44 0x0
+ 53 tkv_a                             2570352      2570607       1.00 0x0
+ 54 tkv_b                             2570608      2570863       1.00 0x0
+ 55 tranfs                            2570864      2648063     301.56 0x0
+ 56 userdata                          2648064     31236087  111671.97 0x0
+ 57 flashinfo                        31236088     31240183      16.00 0x0
+
+total named entries: 58
+entry 'preloader': TIDAK ADA
+entry 'preloader_a': TIDAK ADA
+entry 'preloader_b': TIDAK ADA
+entry 'preloader_raw_a': TIDAK ADA
+entry 'misc': ADA
+entry 'expdb': ADA
+
+=== misc metadata AB (offset 0x800, 0x20 byte) ===
+hex: 5f 62 00 00 42 43 41 42 01 02 00 00 9e 00 9f 00 00 00 00 00 00 00 00 00 00 00 00 00 cd 53 f1 45
+magic +4: 0x42414342 (expect 0x42414342) match=True
+byte +0xc (slot0?): 0x9e  byte +0xe (slot1?): 0x9f
+crc +0x1c: 0x45f153cd
+misc first 64 byte hex: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00

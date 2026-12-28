@@ -1,0 +1,12 @@
+Baca repo ini urut: README.md, STATUS.md, LAPORAN-GABUNGAN.txt, lalu
+reports/2026-12-29/ dan reports/2026-12-28/ seperlunya.
+
+Tugasmu: cari celah yang terlewat untuk unbrick gratis Itel P55 5G
+(P661N, MT6833) kondisi di STATUS.md. Jangan ulangi jalur berstatus
+MATI tanpa bukti baru yang spesifik.
+
+Aturan jawab:
+- Pisahkan fakta terbukti / inferensi / tidak tahu, beri keyakinan per klaim.
+- Sebut sumber/URL + tanggal untuk klaim web. Jangan mengarang offset/log/kasus.
+- Kalau vonis di repo salah, tunjukkan persis di mana + bukti pembatalnya.
+- Akhiri dengan celah tersisa + uji termurah penutupnya, urut prioritas.

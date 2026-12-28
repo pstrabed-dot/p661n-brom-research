@@ -1,0 +1,149 @@
+
+=== memset 0x200550 VA 0x200550 ===
+0x00200550  movs       r0, r0
+0x00200552  b          #0x200bfa
+0x00200554  vrhadd.u16 d0, d14, d31
+0x00200558  .byte 0x00
+0x00200559  adr        r0, #0x300
+0x0020055b  adds       r0, #0xe1
+0x0020055d  strh       r0, [r0, r0]
+0x0020055f  asrs       r3, r4, #3
+0x00200561  movs       r0, r0
+0x00200563  vsra.u32   d0, d0, #6
+0x00200567  lsls       r2, r4, #7
+0x00200569  strh       r4, [r2, #8]
+0x0020056b  lsls       r1, r4, #7
+0x0020056d  strh       r0, [r3, #8]
+0x0020056f  lsrs       r1, r4, #0x1f
+0x00200571  asrs       r0, r0, #0x20
+0x00200573  asrs       r3, r4, #3
+0x00200575  movs       r0, r0
+0x00200577  adds       r0, #0x1a
+0x00200579  cmp        r5, #0
+0x0020057b  lsls       r1, r5, #7
+0x0020057d  adr        r0, #0xc0
+0x0020057f  lsls       r1, r4, #7
+0x00200581  adr        r0, #0x100
+0x00200583  lsls       r1, r4, #7
+0x00200585  adr        r0, #0x140
+0x00200587  movs       r0, #0xe1
+0x00200589  tst        r0, r4
+0x0020058b  subs       r2, #0xe2
+0x0020058d  adr        r0, #0
+0x0020058f  movs       r0, #0xe8
+0x00200591  strh       r0, [r4, r0]
+0x00200593  subs       r2, #0xe2
+0x00200595  adr        r0, #0
+0x00200597  .byte 0xe8
+0x00200598  .byte 0xfb
+0x00200599  .byte 0xff
+0x0020059a  add        r2, sp, #0x3fc
+0x0020059c  movs       r0, r6
+0x0020059e  pop.w      {r5, sp}
+0x002005a2  b          #0x200aca
+0x002005a4  movs       r2, r0
+0x002005a6  lsrs       r0, r0, #8
+0x002005a8  movs       r0, #1
+0x002005aa  b          #0x200a52
+0x002005ac  asrs       r1, r0, #0x20
+0x002005ae  b          #0x1fff32
+0x002005b0  .byte 0xfc
+0x002005b1  .byte 0xff
+0x002005b2  ldm        r2, {r0, r1, r2, r3, r4, r5, r6, r7}
+0x002005b4  movs       r4, r1
+0x002005b6  b          #0x2008fa
+0x002005b8  vrhadd.u16 d14, d14, d31
+0x002005bc  subs       r6, #0
+0x002005be  b          #0x200902
+0x002005c0  adds       r0, #0
+0x002005c2  b          #0x200a8c
+0x002005c4  .byte 0x03
+0x002005c5  cmp        r0, #0xf0
+0x002005c7  lsls       r1, r4, #7
+0x002005c9  stm        r0!, {r4}
+0x002005cb  sxtb       r4, r4
+0x002005cd  stm        r0!, {r4}
+0x002005cf  .byte 0x20
+literal 0x233e1c = 0x0023a178
+literal 0x233e20 = 0x0024c9ba
+literal 0x233e24 = 0x30c30c31
+literal 0x233e28 = 0x0023b78b
+literal 0x233e2c = 0x0024c9e8
+literal 0x233e30 = 0x0024caf8
+literal 0x233e34 = 0x0024ca01
+literal 0x233e38 = 0x0024ca1a
+literal 0x233e3c = 0xc0070005
+literal 0x233e40 = 0xc0040050
+parser max ptr 0x23a178 value-in-image 30
+
+=== dram init entry 0x230870 VA 0x230870 ===
+0x00230870  push       {r4, lr}
+0x00230872  bl         #0x22fed8
+0x00230876  bl         #0x23035c
+0x0023087a  ldr        r3, [pc, #0x38]
+0x0023087c  ldr        r4, [pc, #0x38]
+0x0023087e  ldr        r3, [r3]
+0x00230880  cmp        r3, #1
+0x00230882  bne        #0x230894
+0x00230884  ldr        r3, [pc, #0x34]
+0x00230886  ldr        r3, [r3]
+0x00230888  cbnz       r3, #0x230894
+0x0023088a  ldr        r0, [r4]
+0x0023088c  and        r0, r0, #0xf
+0x00230890  bl         #0x22e948
+0x00230894  ldr        r0, [r4]
+0x00230896  movs       r2, #0
+0x00230898  ldrb.w     r1, [r4, #0x40]
+0x0023089c  movs       r3, #1
+0x0023089e  and        r0, r0, #0xf
+0x002308a2  bl         #0x22f0b4
+0x002308a6  bl         #0x230058
+0x002308aa  pop.w      {r4, lr}
+0x002308ae  b.w        #0x22fd98
+0x002308b2  nop        
+0x002308b4  strb       r4, [r2, #8]
+0x002308b6  movs       r7, r4
+0x002308b8  adr        r1, #0x200
+0x002308ba  movs       r3, r4
+0x002308bc  strb       r4, [r3, #8]
+0x002308be  movs       r7, r4
+0x002308c0  movs       r0, #0
+0x002308c2  bx         lr
+0x002308c4  mov.w      r2, #0x100
+0x002308c8  ldr        r1, [pc, #4]
+0x002308ca  mov        r3, r2
+0x002308cc  b.w        #0x23445c
+string off 0x3c69d VA 0x23c69d: emi id= %s , emi_count: %d
+string off 0x3c6b9 VA 0x23c6b9: emi_num(%d), bl_info_len(0x%x)
+string off 0x46099 VA 0x246099: read INFRA_MCU2EMI_SLICE_CTRL: 0x%x
+string off 0x460be VA 0x2460be: write done, INFRA_MCU2EMI_SLICE_CTRL: 0x%x
+string off 0x460ea VA 0x2460ea: read INFRA_MCU2EMI_SLICE_M0: 0x%x
+string off 0x4610d VA 0x24610d: write done, INFRA_MCU2EMI_SLICE_M0: 0x%x
+string off 0x46137 VA 0x246137: read INFRA_MCU2EMI_SLICE_M1: 0x%x
+string off 0x4615a VA 0x24615a: write done, INFRA_MCU2EMI_SLICE_M1: 0x%x
+string off 0x46448 VA 0x246448: [RGU] EMI_DCS_SUCCESS %d
+string off 0x46f45 VA 0x246f45: WARN: tr->DQ_AAMCK_DIV= %2d, Because of DQ_SEMI_OPEN, It's don't care.
+string off 0x4ae35 VA 0x24ae35: For DDR800semi WA, CA_PI clock CG free-run, 0x04EC[12], 0x04EC[10], 0x0500[22]
+string off 0x4b3f3 VA 0x24b3f3: Before_Init_DRAM_While_Reserve_Mode_fail
+string off 0x4b927 VA 0x24b927: DQ_SEMI_OPEN               = %1d
+string off 0x4b949 VA 0x24b949: CA_SEMI_OPEN               = %1d
+string off 0x4ba15 VA 0x24ba15: SEMI_OPEN_CA_PICK_MCK_RATIO= %1d
+string off 0x4bb03 VA 0x24bb03: MCKIO_SEMI                 = %1d
+string off 0x4bcfc VA 0x24bcfc: EMI_CONA=%x
+string off 0x4bd09 VA 0x24bd09: EMI_CONH=%x
+string off 0x4bf06 VA 0x24bf06: [DDR reserve] EMI CEN CONA: %x
+string off 0x4bf26 VA 0x24bf26: [DDR reserve] EMI CHN CONA: %x
+string off 0x4c0e8 VA 0x24c0e8: [DRAMC] decode_emi_info err %d
+string off 0x4c108 VA 0x24c108: [DRAMC] update_emi_setting err %d
+string off 0x4c820 VA 0x24c820: [EMI] ch1_rank0_size==0 set ch1_rank0_size=0x%llx
+string off 0x4c853 VA 0x24c853: [EMI] ch1_rank1_size==0 set ch1_rank1_size=0x%llx
+string off 0x4c8b6 VA 0x24c8b6: [EMI] ch%d, rk%d, dram addr: %x
+string off 0x4c8d7 VA 0x24c8d7: [EMI] bk%x, row%x, col%x
+string off 0x4c8f1 VA 0x24c8f1: [EMI] %s(0x%x),%s(0x%x),%s(0x%x),%s(0x%x),%s(0x%x)
+string off 0x4c952 VA 0x24c952: Use default EMI.
+string off 0x4c964 VA 0x24c964: EMI_TAG_Version == 52, Using preloader tag
+string off 0x4c990 VA 0x24c990: num_of_emi_records = %d
+string off 0x4c9a9 VA 0x24c9a9: EMI Setting OK.
+string off 0x4c9ba VA 0x24c9ba: emi_num(%d) has exceed max allowed number %d!
+string off 0x4ca01 VA 0x24ca01: emi_setting_version: %d
+string off 0x4f8f6 VA 0x24f8f6: cmd_init_dram

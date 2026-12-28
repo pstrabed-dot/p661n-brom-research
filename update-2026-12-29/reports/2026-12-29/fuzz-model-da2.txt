@@ -1,0 +1,14 @@
+transport cases=576 write>cap violations=0 (type field ignored in all)
+handler effective len always <= alloc cap; on recv fail eff=cap over zeroed buffer
+rsa: max(maxout-len)=189 at len=1; lens where chunk read exceeds 2MB alloc=0
+rsa maxout>len only len<190: [1, 2, 3, 4, 5] ... 299
+0xc0010003 latch False
+0xc0010004 latch False
+0xc0010001 latch True
+0xc0010005 latch True
+0xc0010006 latch True
+0xc002004a latch True
+0xc0020004 latch True
+0xc0020042 latch True
+0x0 latch False
+state fuzz trials=200000 post-SLA handler reached without sla=0

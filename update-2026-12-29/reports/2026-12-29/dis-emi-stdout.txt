@@ -1,0 +1,160 @@
+literal 0x202840 = 0x00273dc0
+literal 0x202844 = 0x0023c009
+literal 0x202848 = 0x0024f8f6
+literal 0x20284c = 0x0023c68b
+literal 0x202850 = 0x0023b7a0
+literal 0x202854 = 0x0023c680
+literal 0x202858 = 0x0023c69d
+literal 0x20285c = 0x00238f70
+literal 0x202860 = 0x0023c6b9
+literal 0x202864 = 0x00271140
+literal 0x202868 = 0x0023c6d9
+literal 0x20286c = 0x0023c6e9
+literal 0x202870 = 0x0023c6f8
+literal 0x202874 = 0x2304b573
+
+=== cmd_init_dram VA 0x202744 off 0x2744 len 0x100 ===
+0x00202744  push       {r4, r5, r6, r7, lr}
+0x00202746  movs       r3, #0
+0x00202748  sub        sp, #0x1c
+0x0020274a  mov        r7, lr
+0x0020274c  mov        r6, r0
+0x0020274e  str        r3, [sp, #0xc]
+0x00202750  movs       r3, #4
+0x00202752  str        r3, [sp, #0x10]
+0x00202754  bl         #0x201d68
+0x00202758  cmp        r0, #2
+0x0020275a  bhi        #0x20276c
+0x0020275c  ldr        r3, [pc, #0xe0]
+0x0020275e  ldr        r0, [pc, #0xe4]
+0x00202760  ldr        r1, [r3]
+0x00202762  adds       r2, r1, #1
+0x00202764  str        r2, [r3]
+0x00202766  ldr        r2, [pc, #0xe0]
+0x00202768  bl         #0x209594
+0x0020276c  ldr        r3, [r6]
+0x0020276e  add        r1, sp, #0x10
+0x00202770  add        r0, sp, #0x14
+0x00202772  blx        r3
+0x00202774  ldr        r5, [sp, #0x14]
+0x00202776  mov        r0, r5
+0x00202778  bl         #0x2097b4
+0x0020277c  mov        r4, r0
+0x0020277e  cbnz       r0, #0x202794
+0x00202780  ldr        r3, [pc, #0xc8]
+0x00202782  mov        r0, r7
+0x00202784  ldr        r1, [pc, #0xc8]
+0x00202786  ldr        r2, [pc, #0xcc]
+0x00202788  str        r3, [sp]
+0x0020278a  movw       r3, #0x335
+0x0020278e  bl         #0x2095e4
+0x00202792  b          #0x202792
+0x00202794  mov        r2, r5
+0x00202796  movs       r1, #0
+
+=== malloc FUN_002097b4 VA 0x2097b4 off 0x97b4 len 0x120 ===
+0x002097b4  movs       r1, #0
+0x002097b6  b.w        #0x20967c
+0x002097ba  mov        r3, r0
+0x002097bc  mov        r0, r1
+0x002097be  mov        r1, r3
+0x002097c0  b.w        #0x20967c
+0x002097c4  push       {r3, r4, r5, lr}
+0x002097c6  mul        r4, r1, r0
+0x002097ca  movs       r1, #0
+0x002097cc  mov        r0, r4
+0x002097ce  bl         #0x20967c
+0x002097d2  mov        r5, r0
+0x002097d4  cbz        r0, #0x2097de
+0x002097d6  movs       r1, #0
+0x002097d8  mov        r2, r4
+
+vtable ptr literal 0x20285c -> 0x238f70
+vtable[0] @ 0x238f70 = 0x00233d69
+vtable[1] @ 0x238f74 = 0x00233e45
+vtable[2] @ 0x238f78 = 0x00233e65
+vtable[3] @ 0x238f7c = 0x00234171
+vtable[4] @ 0x238f80 = 0x00233fa5
+vtable[5] @ 0x238f84 = 0x00204ba1
+
+=== EMI parser FUN_00233d68 VA 0x233d68 off 0x33d68 len 0x220 ===
+0x00233d68  push       {r3, r4, r5, r6, r7, lr}
+0x00233d6a  mov        r7, r0
+0x00233d6c  ldr        r5, [pc, #0xac]
+0x00233d6e  mov        r4, r1
+0x00233d70  mov        r6, r2
+0x00233d72  ldr        r3, [r5]
+0x00233d74  cmp        r1, r3
+0x00233d76  bhi        #0x233d80
+0x00233d78  movs       r5, #0x54
+0x00233d7a  movs       r4, #0
+0x00233d7c  muls       r5, r1, r5
+0x00233d7e  b          #0x233db8
+0x00233d80  bl         #0x201d68
+0x00233d84  cmp        r0, #4
+0x00233d86  bhi        #0x233e14
+0x00233d88  mov        r1, r4
+0x00233d8a  ldr        r2, [r5]
+0x00233d8c  ldr        r0, [pc, #0x90]
+0x00233d8e  bl         #0x209594
+0x00233d92  b          #0x233e14
+0x00233d94  ldr        r2, [pc, #0x8c]
+0x00233d96  lsrs       r3, r4, #2
+0x00233d98  umull      r2, r3, r3, r2
+0x00233d9c  movs       r2, #0x54
+0x00233d9e  lsrs       r3, r3, #2
+0x00233da0  mls        r3, r2, r3, r4
+0x00233da4  cbz        r3, #0x233dbe
+0x00233da6  bl         #0x201d68
+0x00233daa  cmp        r0, #4
+0x00233dac  bhi        #0x233db6
+0x00233dae  ldr        r0, [pc, #0x78]
+0x00233db0  ldr        r1, [r7, r4]
+0x00233db2  bl         #0x209594
+0x00233db6  adds       r4, #4
+0x00233db8  cmp        r4, r5
+0x00233dba  blo        #0x233d94
+0x00233dbc  b          #0x233dce
+0x00233dbe  bl         #0x201d68
+0x00233dc2  cmp        r0, #4
+0x00233dc4  bhi        #0x233da6
+0x00233dc6  ldr        r0, [pc, #0x64]
+0x00233dc8  bl         #0x209594
+0x00233dcc  b          #0x233da6
+0x00233dce  bl         #0x201d68
+0x00233dd2  cmp        r0, #4
+0x00233dd4  bhi        #0x233ddc
+0x00233dd6  ldr        r0, [pc, #0x58]
+0x00233dd8  bl         #0x209594
+0x00233ddc  bl         #0x201d68
+0x00233de0  cmp        r0, #4
+0x00233de2  bhi        #0x233dec
+0x00233de4  ldr        r0, [pc, #0x4c]
+0x00233de6  mov        r1, r6
+0x00233de8  bl         #0x209594
+0x00233dec  cbz        r6, #0x233e02
+0x00233dee  cmp        r6, #0x34
+0x00233df0  beq        #0x233e06
+0x00233df2  bl         #0x201d68
+0x00233df6  cmp        r0, #4
+0x00233df8  bhi        #0x233e18
+0x00233dfa  ldr        r0, [pc, #0x3c]
+0x00233dfc  bl         #0x209594
+0x00233e00  b          #0x233e18
+0x00233e02  movs       r2, #1
+0x00233e04  b          #0x233e08
+0x00233e06  movs       r2, #0
+0x00233e08  mov        r0, r7
+0x00233e0a  mov        r1, r5
+0x00233e0c  pop.w      {r3, r4, r5, r6, r7, lr}
+0x00233e10  b.w        #0x233ce0
+0x00233e14  ldr        r0, [pc, #0x24]
+0x00233e16  pop        {r3, r4, r5, r6, r7, pc}
+0x00233e18  ldr        r0, [pc, #0x24]
+0x00233e1a  pop        {r3, r4, r5, r6, r7, pc}
+0x00233e1c  adr        r1, #0x1e0
+0x00233e1e  movs       r3, r4
+0x00233e20  ldm        r1, {r1, r3, r4, r5, r7}
+0x00233e22  movs       r4, r4
+0x00233e24  lsrs       r1, r6, #0x10
+0x00233e26  adds       r0, #0xc3

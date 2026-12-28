@@ -1,0 +1,211 @@
+LAPORAN UNBRICK GRATIS ITEL P55 5G (P661N) — SEMUA YANG SUDAH DICOBA + STATUS
+Disusun 29 Des 2026. Untuk ditanyakan/diserang AI lain: cari celah yang
+terlewat, jangan ulangi yang sudah mati tanpa bukti baru.
+
+ATURAN JAWAB UNTUK AI LAIN:
+- Pisahkan fakta terbukti / inferensi / tidak tahu. Beri keyakinan per klaim.
+- Sebut sumber/URL + tanggal untuk klaim web. Jangan mengarang offset/log/kasus.
+- Kalau vonis di bawah salah, tunjukkan persis di mana + bukti apa yang
+  membatalkannya. Akhiri dengan celah tersisa + uji termurah penutupnya.
+
+====================================================================
+1. KONDISI UNIT TARGET (Dani)
+====================================================================
+- Itel P55 5G, codename P661N, SoC MT6833, UFS, slot A/B.
+- Bootloader terkunci (UBL off), layar hitam, tidak masuk fastboot.
+- Terdeteksi USB preloader PID 0x2000 (BUKAN BROM 0x0003).
+- DA stok Transsion lolos DAA + sync, UFS 128GB terbaca.
+- Target config 0x5: SBC+DAA aktif, SLA BROM/preloader inactive,
+  TAPI DA2 membaca SLA_ENABLED_STATUS=1 sehingga operasi tulis/flash
+  butuh jawaban SLA per sesi ditandatangani kunci privat/server Transsion.
+- Riwayat: salah flash scatter ke mcupm; AUP crash-preloader + full flash
+  menulis tapi tetap hitam; TFM crash preloader gagal; AMT kredit melayang
+  (server auth tidak pernah on untuk model ini); kredit +-Rp200rb/$5 hilang
+  buat read info saja. Terakhir pemilik sudah beli Phoenix (auth berbayar),
+  hasil coba Phoenix BELUM diketahui. Jalur hardware (bongkar/test point)
+  ditolak pemilik untuk kasus ini.
+- File unit target yang BELUM ada sama sekali: expdb, GPT, misc, preloader
+  readback, log Phoenix, timing PID. Semua vonis bersyarat menunggu ini.
+
+====================================================================
+2. BAHAN BUKTI YANG DIPAKAI
+====================================================================
+- Dump preloader A/B unit sehat model sama, build 20250106-150845,
+  4.194.304 byte, sha256 0a8b7957...0b73, VA = file offset + 0x1FFF10.
+- DA stok MT6833 (DA1/DA2 region terbedah + varian 2023 + AllInOne + auth).
+- LK/TEE/SSPM slot B, MCUPM A/B, DTBO, expdb sehat (18 rekaman boot).
+- GPT asli user LU unit sehat (dd read-only 1MB, sha256 8d9ef3dc...a603,
+  CRC header+entri cocok) + misc head 64KB (sha256 47307d9b...a27).
+- Metode: disassembly Capstone/Ghidra/Rizin (via REA CLI 6.10.1),
+  scan BL/ROPI menyeluruh, angr symbolic (sesi lama), fuzz model
+  transport/state/RSA, sapuan web publik multi-bahasa sampai jenuh.
+- KURANG bahan: scatter/firmware stok utuh, dump seccfg/proinfo/boot_para,
+  LK slot A, vbmeta penuh (cuma header 4KB).
+
+====================================================================
+3. STATUS PER JALUR — MATI (bukti kode/log, jangan diulang tanpa bukti baru)
+====================================================================
+[MATI] Force-BROM tombol di preloader.
+  Fungsi VA 0x23cd80 hanya dipanggil assert/fatal handler 0x23604c.
+  Syarat: Vol Down (key1, DTBO kpd-hw-init-map <115 114>, GPIO80) tertekan
+  saat assert, bUsbHandshakeSuccess (0x10c034, setter tidak ada, selalu 0),
+  is_BR_cmd_disabled() 0x23c6c4 lolos image stok, sampling state t=0
+  tertekan / t=1500ms lepas / t=3000ms tertekan, lalu tulis 0x800 byte nol
+  ke partisi "preloader". PEMBUNUHNYA: tabel partisi runtime dibangun dari
+  GPT region generik 3 (part_rw region hardcoded 3), dan GPT asli P661N
+  berisi 58 entri TANPA preloader/preloader_a/preloader_b (preloader di
+  boot LU mmcblk0boot0/1). Resolusi nama gagal -> error 0x200000, tulis
+  tidak pernah terjadi. Fitur warisan eMMC, mati di layout UFS A/B.
+  Syarat sisa: GPT unit target layout stok sama (belum dibaca langsung).
+  Catatan: fallback antar boot LU sendiri dinilai TIDAK terjadi
+  (+-85% parkir BROM bila header ternolkan; JEDEC UFS bBootLunEn satu LU
+  aktif, penulisnya HAL Android, nol kasus publik fallback otomatis MTK)
+  — tapi itu tidak relevan karena tulisnya tidak mengenai apa-apa.
+
+[MATI] Combo tombol normal / download key BootROM.
+  String "download keys are pressed" dead string tanpa xref di preloader.
+  Vol Up+Down hasil preloader 0x2000. Model se-vendor MT6833 eksplisit
+  "BROM mode lock, stuck preloader" pasca update 2023. Log Hovatek P661N
+  Feb 2025: bypass/mtkclient/crash semua gagal. Vendor berbayar menangani
+  Transsion 2023-2024 di preloader mode, bukan BROM combo.
+
+[MATI] Baterai cabut / deep discharge / combo lain. Nol bukti PID 0x0003
+  di MT6833 Transsion; anekdot hasil preloader + error 0xC0060003.
+
+[MATI] Test point/KCOL0 sebagai jalan gratis.
+  Prinsip KCOL0 nyata, lokasi P661N tidak pernah terbit publik (bitmap
+  Borneo berbayar label tak terverifikasi). Kalaupun ketemu cuma membeli
+  PID 0x0003; config 0x5 SBC+DAA aktif, DA harus signed vendor, Kamakiri2
+  belum terbukti tembus DA-tulis di P661N. Pemilik menolak hardware.
+
+[MATI] DA1 semua handler (22/22 diaudit badan + callee blob).
+  Clamp transport terbukti (kapasitas<length -> 0xC0010006 payload tak
+  dibaca). Get-* bersih nol recv. Set-* nilai host tak jadi alamat/panjang.
+  sram_write_test mati ganda (feat konstanta 0). ctrl_ram_test validasi
+  64-bit, hanya jendela DRAM. boot_to basis tetap + SHA-256 tertanam.
+  Nol primitif tulis alamat host / kontrol aliran / baca storage pra-SLA.
+
+[MATI] Bug parser EMI cmd_init_dram DA1 (0x202744) sebagai bypass (<2%).
+  OOB read nyata (tanpa cek len>=0x70, parser 0x233d68 baca s.d. 30x0x54)
+  tapi read ke config DRAM, host sudah boleh kirim record sama via blob
+  sah. Wrap allocator (len>=0xFFFFFFF4 -> chunk 0xc) mentok memset
+  raksasa SEBELUM recv, data host tak pernah sampai. Hasil realistis
+  crash/hang sesi. SLA DA2 tak tersentuh.
+
+[MATI] DA2 pra-auth. Registry besar (12 major+31 devctrl, semua baca/tulis
+  partisi) hanya dipanggil sesudah sla_verify sukses. Pra-auth hanya
+  4 devctrl info/EMSG/all-in-one-signature/status. Id mentah exact-compare
+  linked-list, tak terdaftar -> sentinel 0xC0010003/4. Latch: satu error
+  serius tutup sesi, fuzz state 200.000 sesi handler pasca-SLA tercapai
+  0 kali tanpa EMSG sah. Transport clamp unsigned terbukti (576 kasus
+  fuzz model 0 pelanggaran). RSA chunk aritmetika aman 1..2MB. Signature
+  ekor DA2 256 byte tidak diverifikasi tapi tak pernah dikirim; code
+  terhash penuh DA1 (patch sla_verify masuk rentang hash, DA2 patch mati).
+
+[MATI] Protokol host preloader (usbdl). Dispatch lengkap terenumerasi
+  (0x80,95,a1,a2,c4-c7,d0-d5,d7,d8,db,e1,e7,f0,fb-fe). Baca/tulis memori
+  whitelist sempit: WDT 0x10007000 len 0x1000 + 0x1001a080 len 4 rw,
+  SRAM 0x11f10000 ro; DRAM/preloader/misc/storage ditolak validator.
+  Send DA/jump alamat host diabaikan, selalu 0x40200000, verify DA aktif
+  stok (usbdl_vfy_da disabled hanya bila tipe sec bukan 0x11), jump hanya
+  flag verified=1. Parser string mode: FASTBOOT mode 99 bisa dipilih host
+  tapi UBL off tetap mengunci; METAMETA digerbang tran_meta_auth
+  challenge-response; meta/factory digerbang METAFORB. PMIC rw bebas =
+  daya/reset saja. Nol perintah partisi/misc/slot/poke bebas pra-DA.
+
+[MATI] Parser preloader sebagai jalan host. Semua input storage, bukan
+  host; tanpa SLA host tak bisa craft isi. GPT parser tanpa cek CRC/stride
+  hardcode/size wrap (craft GPT butuh SLA dulu, sirkular). MMM/sec config
+  loop tanpa batas (input image preloader sendiri). part_load header cuma
+  cek magic, load sebelum hash (input storage, hasil assert/hang).
+  Cert2 first-OID-wins terbukti offline (CVE-2025-20730 kelasnya),
+  penerimaan perangkat belum, dan itu asuransi pasca-tulis bukan kunci.
+  Misc parser rapi magic+CRC. Expdb/boot_para/proinfo mentok log/error/meta
+  digerbang auth. PICACHU belum dipetakan penuh, nilai realistis rendah.
+
+[MATI] Restore set stok koheren via DA stok (kandidat lama 65-70% GUGUR
+  28 Des): DA2 SLA internal aktif, baca pra-auth balas 0xC0010003, tulis
+  AUP tak terbukti commit. Peluang full-free diturunkan +-10-18% saat itu,
+  lalu jalur-jalur di atas menutup sisanya satu-satu.
+
+[MATI] CVE publik. Bulletin MediaTek Des 2026 dibuka langsung: CVE-2026-
+  68669 preloader OOB write MT6833 termasuk, TANPA PoC, mekanisme/lokasi
+  tak dibuka bulletin. CVE DA lain MT6833 tak termasuk / nol PoC
+  terverifikasi (klaster Feb 2025 CVE-2025-20639/41/42, 20696). Carbonara/
+  Heapbait (V6, P661N V5)/Fenrir/Kaeru mati kondisi ini. Kamakiri2 nyata
+  tapi syarat sudah parkir BROM.
+
+[MATI] Kunci/auth bocor + free auth tool. Kunci privat SLA Transsion nol
+  ditemukan publik. tecno.auth = kunci publik pasangan DA, privatnya tak
+  ada. Klaim free auth TFM/Hydra/UST tanpa log P661N, ternyata FRP/meta/
+  model lain/kembali kredit. AMT Transsion auth Offline (cek 28 Des 2026).
+  UnlockTool/TSM preloader auth Des 2026 baru MT6835/MT6765, MT6833 masih
+  "next chips", berbayar. Phoenix kredit, saran komunitas karena server
+  online, bukan log sukses P661N. RaffXLink auth hanya Xiaomi.
+  mtkclient payload MT6833 hidup di Samsung A14 5G via BROM (brand tanpa
+  kunci BROM), tak memindahkan apa pun ke Transsion.
+
+[MATI] REA sebagai pembeda. REA CLI 6.10.1 dijalankan: doctor engine
+  native tak terkonfigurasi, inspect-artifact gagal format raw, entropy
+  bersih, Rizin pd force-brom/is_BR/cmd_init_dram identik manual.
+  Nol temuan terlewat. REA = kerangka engine, bukan pembobol.
+
+[MATI/tidak ekonomis] Chip-off UFS/ISP (nol log spesifik P661N, estimasi
+  ID ISP Rp150-250rb, reball Rp200-350rb+part, risiko RPMB/IMEI),
+  donor/board swap (unit second Rp1,25-2jt), Carlcare gratis (garansi
+  12bln, rilis Okt 2023 hampir pasti lewat + salah flash = human error;
+  cek IMEI/tanggal beli tetap termurah).
+
+====================================================================
+4. HIDUP BERSYARAT (satu-satunya sisa)
+====================================================================
+1. Retry pindah slot otomatis. Pemilih slot 0x205FC8 tiap boot: retry
+   berkurang hanya bila bit successful slot aktif = 0; habis -> mark
+   unbootable -> pindah slot sebelah bila prioritas nonzero + sehat.
+   Power-cycle berulang gratis nol risiko. Gagal bila slot pernah boot
+   sukses (successful=1, misc sehat 0x9e/0x9f) atau kedua slot rusak
+   full-flash. Belum terukur di unit target, baca misc digerbang SLA.
+2. EMSG replay seunit. Terikat HRID[0:8], random sesi tak dibandingkan,
+   tanpa expiry. Butuh EMSG sah unit itu pernah tertangkap. Satu
+   percobaan per sesi (latch).
+3. Cek garansi Carlcare (IMEI + tanggal beli).
+4. Phoenix yang sudah dibeli, lewat preloader, firmware stok koheren
+   >=v612 satu versi, log lengkap. Ini jalur utama realistis.
+
+====================================================================
+5. TIDAK TERJANGKAU / TIDAK TAHU JUJUR
+====================================================================
+- Kode BootROM tertutup (perilaku fallback/download key persisnya).
+- Grup privat + log teknisi tertutup (sapuan publik saja yang jenuh).
+- Assert tercapai atau tidak di unit target (expdb asimetris: ditulis LK,
+  fatal handler tak flush; ada <ASSERT> = bukti kuat, tak ada != absen).
+- Timing t=0 assert absolut (kontribusi handshake terukur: tanpa kabel
+  ~0ms, charger 8000ms, PC tanpa tool +2500ms; durasi init/DRAM/load tak
+  terhitung dump). WDT tanpa kick selama handler (timeout runtime tak
+  terbukti).
+- Low-level USB byte-read DA1/DA2 + OAEP-decrypt DA2 belum instruksi-per-
+  instruksi; taint per-field init DRAM; parser PICACHU penuh; fault
+  handler DA1. Semua kelas DoS/konfigurasi sah menurut audit.
+- Emulasi angr/Unicorn baru tak jalan (env hilang) — vonis handler statis
+  + aritmetika batas + fuzz model, bukan simbolik baru.
+
+====================================================================
+6. PERTANYAAN UNTUK AI LAIN
+====================================================================
+A. Ada permukaan host pra-SLA yang terlewat dari daftar mati di atas?
+   Sebut handler/perintah/parser persisnya + kenapa bisa berujung tulis.
+B. CVE-2026-68669: ada cara sah menemukan lokasi bug-nya dari bahan
+   publik (diff patch/firmware) tanpa mengarang?
+C. Retry slot: cara membuktikan successful bit unit target tanpa SLA?
+D. EMSG: ada sumber EMSG sah selain tangkapan sesi unit itu sendiri?
+E. GPT unit target bisa beda layout dari unit sehat? Bukti firmware
+   P661N versi mana pun yang GPT-nya memuat entri preloader?
+F. Jalur gratis lain yang terbukti log sukses P661N spesifik (bukan
+   MT6833 brand lain, bukan klaim vendor)?
+
+Daftar laporan rinci lokal (29 Des): fuzz-da1-semua-handler, fuzz-da2-
+praauth, fuzz-preloader-protokol, fuzz-preloader-parser, fuzz-web-cve-
+kunci, fuzz-kelengkapan-cakupan, fuzz-rea, alternatif-da1-emi,
+alternatif-praauth-slot, alternatif-masuk-brom, alternatif-web-servis,
+peta-lengkap-forcebrom, peta-permukaan-final, hasil-gpt-misc.
+28 Des: jalur-1 s.d. jalur-9 bedah semua jalur + sapuan web saturasi.
