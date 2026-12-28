@@ -1,0 +1,79 @@
+CARA FORCE-BROM P661N — SIMPANAN, PILIHAN TERAKHIR
+Dicatat 29 Des 2026 dari bedah dump preloader (build 20250106-150845).
+Belum pernah terbukti di unit P661N mana pun. Jangan pakai sebelum semua
+jalur preloader (Phoenix/AMT/TFM dll) terbukti mentok, karena cara ini
+menolkan header preloader slot aktif = membakar pintu semua tool itu.
+
+SYARAT SEBELUM COBA
+1. Semua jalur preloader sudah dicoba dan gagal dengan log jelas.
+2. Backup readback sebisa mungkin sudah di tangan (preloader A/B, misc,
+   expdb, GPT) lewat jalur yang masih hidup.
+3. Pemilik unit sadar: hasil bisa parkir BROM 0x0003 tanpa DA/auth terbukti,
+   atau fallback ke slot sebelah. Dua-duanya belum diketahui. Satu arah.
+
+MEKANISMENYA (dari kode, fungsi VA 0x23cd80)
+Force-brom hanya dievaluasi saat preloader kena assert/fatal handler,
+mis. verifikasi image gagal. Bukan combo tombol boot normal.
+Kode membaca tombol Volume Down di 3 titik waktu:
+- t=0 (saat assert): Volume Down HARUS tertekan.
+- t=1500 ms: Volume Down HARUS sudah dilepas.
+- t=3000 ms: Volume Down HARUS tertekan lagi.
+Lolos tiga-tiganya -> 0x800 byte pertama header preloader slot aktif
+ditulis nol. Boot berikutnya diharapkan parkir BROM PID 0x0003
+(belum terbukti; bisa juga fallback slot sebelah -> balik 0x2000).
+
+CARA PRAKTISNYA
+1. Matikan HP total. Jangan jalankan tool apa pun di PC yang bisa
+   handshake/Send DA (sesi DA yang sukses menghilangkan assert-nya).
+   Kabel cukup buat daya/pantau PID pasif.
+2. Tahan Volume Down, lalu hidupkan HP (tombol power / colok daya)
+   sambil Volume Down tetap ditahan.
+3. Assert, kalau terjadi, kira-kira sesudah jendela enumerasi USB
+   (8 detik) + handshake (2,5 detik) lewat, jadi belasan detik sesudah
+   daya masuk. Ini perkiraan urutan kode, bukan pengukuran unit.
+4. Begitu assert terkira terjadi: lepas Volume Down segera, lalu tekan
+   lagi sebelum 3 detik dari assert dan tahan.
+   Yang dinilai state tombol di titik 0 / 1,5 / 3 detik, bukan gerakan.
+5. Sesudah itu handler hang, HP tidak restart sendiri. Tunggu sebentar,
+   lalu reboot paksa (tahan power lama / cabut daya).
+6. Colok ke PC, cek PID:
+   - 0x0003 = parkir BROM, force-brom bekerja.
+   - 0x2000 = fallback slot sebelah atau assert tidak tercapai/pola gagal.
+   Satu boot = satu kesempatan; gagal pola harus reboot dan ulangi dari
+   awal, assert harus tercapai lagi.
+
+YANG BELUM DIKETAHUI
+- Apakah boot unit matot benar-benar mencapai assert (cek expdb dulu).
+- Parkir BROM vs fallback slot sebelah.
+- DA/auth sesudah BROM untuk P661N (Kamakiri2 syaratnya sudah BROM,
+  AIO belum punya jalur tulis).
+- Nilai is_BR_cmd_disabled runtime unit (cenderung lolos dari kode stok).
+
+Sumber: laporan-bedah-semua-jalur-28des2026.md jalur 2 +
+bedah-28des/jalur-2-forcebrom.md (offset dan bukti lengkap di sana).
+
+KOREKSI/PENAJAMAN 29 Des 2026 (gali 4 jalur, peta lengkap di
+goals/aio-p661n-brick-rescue-app/hidden_files/bedah-29des/)
+- Fallback slot sebelah menyempit kuat ke TIDAK (±85% parkir BROM
+  0x0003 bila header boot LU aktif benar ternolkan): UFS satu Boot LU
+  aktif via bBootLunEn, chip tidak pindah sendiri, nol kasus publik
+  fallback otomatis MTK.
+- GERBANG BARU: tulis 0x800 lewat tabel partisi GPT region hardcoded 3.
+  Bila GPT region-3 unit tidak punya entri preloader/preloader_a,
+  lookup error dan tidak ada yang dinolkan. Apakah LBA GPT itu header
+  boot LU yang dibaca BootROM belum terbukti. Readback GPT+misc+expdb
+  read-only dulu sebelum menilai apa pun.
+- Flag handshake hampir pasti selalu 0 (setter tidak ada). Hindari tool
+  karena sesi DA menghilangkan assert, bukan karena flag.
+- Timing handshake: tanpa kabel ~0ms, charger 8000ms, PC tanpa tool
+  +2500ms. WDT tanpa kick selama pola 3 detik, risiko reset terbuka,
+  terkecil skenario kabel-PC.
+- expdb asimetris: ada <ASSERT> = bukti kuat; tidak ada != assert absen
+  (ditulis LK, fatal handler tidak flush).
+
+VONIS BARU 29 Des 05:02 — GPT asli dibaca dari HP sehat user:
+58 entri GPT user LU, TIDAK ADA entri preloader/preloader_a.
+Artinya tulis 0x800 force-brom gagal lookup, tidak mengenai apa-apa.
+Pola tombolnya hampir pasti tidak melakukan apa-apa di P661N.
+Jangan andalkan cara ini buat masuk BROM. Syarat sisa: GPT unit Dani
+layout stok sama (belum dibaca langsung dari unitnya).
