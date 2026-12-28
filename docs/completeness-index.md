@@ -1,5 +1,13 @@
 # Completeness index
 
+> **ARSIP — dokumen lama, sudah digantikan.** Isi di bawah adalah keadaan
+> sebelum 28 Des 2026 malam dan sebagian vonisnya sudah gugur (termasuk
+> Stage 0 readback dan coherent stock restore gratis: baca/tulis partisi
+> DA2 hanya terdaftar sesudah sla_verify lolos, baca pra-auth membalas
+> 0xC0010003). Acuan terbaru: folder `update-2026-12-29/` (STATUS.md dan
+> LAPORAN-GABUNGAN.txt). Jangan kutip dokumen ini tanpa konteks koreksi itu.
+
+
 Audit performed 21 December 2026 against the project workspace, after the owner asked whether *everything* was really in this repository. The first push was **not** complete: it held the seven latest reports plus synthesis docs. This index records what was then added, what lives elsewhere by design, and the few items that are genuinely missing — so the claim "everything is here" can be checked instead of trusted.
 
 ## Scope

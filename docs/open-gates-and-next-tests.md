@@ -1,5 +1,13 @@
 # Open gates and next tests
 
+> **ARSIP — dokumen lama, sudah digantikan.** Isi di bawah adalah keadaan
+> sebelum 28 Des 2026 malam dan sebagian vonisnya sudah gugur (termasuk
+> Stage 0 readback dan coherent stock restore gratis: baca/tulis partisi
+> DA2 hanya terdaftar sesudah sla_verify lolos, baca pra-auth membalas
+> 0xC0010003). Acuan terbaru: folder `update-2026-12-29/` (STATUS.md dan
+> LAPORAN-GABUNGAN.txt). Jangan kutip dokumen ini tanpa konteks koreksi itu.
+
+
 Everything still open, in the order it should be attacked, with the exact evidence that closes each gate. Nothing on this page is a recommendation to flash a sole daily-driver phone.
 
 ## 1. Stage 0 read-only readback (the free test that decides the strongest candidate)

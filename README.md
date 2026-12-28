@@ -1,10 +1,21 @@
 # P661N BROM Research
 
+> **Update 29 December 2026 — start here:** the newest verdicts live in
+> [`update-2026-12-29/`](update-2026-12-29/) (STATUS.md +
+> LAPORAN-GABUNGAN.txt). The `docs/` and `reports/` folders below are the
+> pre-28-December archive; some of their conclusions are superseded, most
+> importantly the free Stage 0 readback / coherent stock restore candidate
+> (DA2 partition read/write commands only register after `sla_verify`
+> passes; pre-auth reads answer `0xC0010003`). Force-BROM is classified
+> **dead-conditional** (the bricked unit's own GPT has never been read),
+> with a very low chance of being alive. Do not execute it.
+
+
 **Entering BootROM (BROM) on the itel P55 5G (P661N, MediaTek MT6833) — everything we tried, everything that failed, everything that worked, and everything that is still unproven.**
 
 Built by @Evenimaycry7
 
-Last updated: 21 December 2026
+Last updated: 29 December 2026
 
 This repository is the dedicated research archive for one question:
 

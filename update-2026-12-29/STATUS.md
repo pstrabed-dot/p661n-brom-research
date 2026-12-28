@@ -9,15 +9,17 @@ Jalur hardware (bongkar/test point) ditolak pemilik untuk kasus ini.
 
 ## MATI (bukti kode/log — jangan diulang tanpa bukti baru)
 
-- Force-BROM tombol preloader (0x23cd80): hanya dipanggil assert handler,
-  pola Vol Down t=0/1500/3000ms, tulis 0x800 nol ke partisi "preloader" —
-  tapi GPT asli P661N (58 entri) tidak punya entri preloader/preloader_a/b
-  (preloader di boot LU), resolusi nama gagal, tulis tidak pernah terjadi.
 - Download key BootROM / combo tombol / cabut baterai: nol bukti PID 0x0003.
 - Test point/KCOL0 sebagai jalan gratis: lokasi P661N tak terbit publik,
   kalaupun ketemu config 0x5 tetap menuntut DA signed.
 - DA1 22/22 handler + bug parser EMI cmd_init_dram (0x202744): DoS saja.
 - DA2 pra-auth: registry tulis hanya sesudah sla_verify, latch 1 gagal/sesi.
+  OAEP decoder terdalam (0x483B0) diaudit instruksi-per-instruksi 29 Des:
+  bersih, batas output 0xBE terbukti dari dalam decoder, underflow msglen
+  tertangkap perbandingan unsigned. Endpoint/control-transfer preloader
+  dan low-level USB byte-read DA1 juga tertutup (satu cacat laten FIFO
+  bulk DA1 tanpa clamp, mode mati karena flag DMA=1). Laporan gabungan:
+  reports/2026-12-29/audit-penutup-oaep-usb.md
 - Protokol host preloader: whitelist memori sempit, DA/jump alamat tetap
   terverifikasi, nol perintah partisi/misc/slot.
 - Parser preloader (GPT/MMM/part_load/cert2/misc/expdb/boot_para/proinfo):
@@ -25,6 +27,17 @@ Jalur hardware (bongkar/test point) ditolak pemilik untuk kasus ini.
 - Restore set stok via DA stok; CVE publik (termasuk CVE-2026-68669 MT6833
   tanpa PoC); kunci SLA bocor; free-auth tool; REA sebagai pembeda;
   chip-off/donor tidak ekonomis.
+
+## MATI BERSYARAT
+
+- Force-BROM tombol preloader (0x23cd80): hanya dipanggil assert handler,
+  pola Vol Down t=0/1500/3000ms, tulis 0x800 nol ke partisi "preloader".
+  GPT HP sehat P661N (58 entri) tidak punya entri preloader/preloader_a/b
+  (preloader di boot LU), jadi di layout stok resolusi nama gagal dan
+  tulis tidak pernah terjadi. Label MATI BERSYARAT, bukan MATI absolut,
+  karena GPT unit brick sendiri belum pernah dibaca langsung; peluang
+  hidup sangat rendah (GPT unit brick harus beda dari layout stok, assert
+  harus tercapai, pola tombol dan tulis harus berhasil). Jangan eksekusi.
 
 ## HIDUP BERSYARAT
 

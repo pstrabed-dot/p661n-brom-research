@@ -1,5 +1,13 @@
 # Results at a glance
 
+> **ARSIP — dokumen lama, sudah digantikan.** Isi di bawah adalah keadaan
+> sebelum 28 Des 2026 malam dan sebagian vonisnya sudah gugur (termasuk
+> Stage 0 readback dan coherent stock restore gratis: baca/tulis partisi
+> DA2 hanya terdaftar sesudah sla_verify lolos, baca pra-auth membalas
+> 0xC0010003). Acuan terbaru: folder `update-2026-12-29/` (STATUS.md dan
+> LAPORAN-GABUNGAN.txt). Jangan kutip dokumen ini tanpa konteks koreksi itu.
+
+
 Every route tried or investigated for entering BROM (`0x0003`) on the itel P55 5G (P661N, MT6833), and for unbricking a locked unit stuck in preloader (`0x2000`). Status as of 21 December 2026.
 
 ## Succeeded / proven
