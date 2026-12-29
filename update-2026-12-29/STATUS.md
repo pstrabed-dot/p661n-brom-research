@@ -318,3 +318,68 @@ tanpa file laporan sudut, vonisnya diringkas di sintesis gabungan.
   Phoenix belum diketahui, rail UFS donor-only.
 - Laporan: reports/2026-12-29/debat-panel-29des.md.
   Transkrip mentah panel-debat-raw dikecualikan dari repo.
+
+## BRUTAL PUTARAN 7–8 — EP0/DA1 wrap/platform (29 Des 2026, sesudah d559e33)
+
+Laporan: reports/2026-12-29/brutal7-{txwin,sisa-binary,lateral,web,
+platform,panel,agent-team}.md dan brutal8-{da1-wrap,
+platform-lateral}.md. Transkrip mentah panel/agent dikecualikan
+dari repo. Pemilik unit brick dianonimkan di semua laporan.
+Repo: 7 laporan brutal7 + 2 laporan brutal8 tertunda sesudah
+head d559e33; seksi ini dan 9 laporan itu masuk pada commit
+berikutnya.
+
+- **Primitif EP0 — kualitas TXWIN naik, rantai belum jadi**
+  (brutal7-txwin.md tahap 1 peta EP0..TX final;
+  brutal7-agent-team.md konsumen EP0 terverifikasi kode):
+  sesudah 3 paket HS menimpa pointer EP0 (+0x424), tiap SETUP
+  pra-handshake memberi tulis 8 byte isi SETUP host ke alamat
+  pilihan host [EP0+0x10] (0x24468a→0x244288), tanpa TX/paket 5,
+  tanpa SET_CONFIGURATION, offset direset tiap SETUP. Class OUT
+  ≤64 byte ke ptr+8 juga hidup kode, syarat state belum penuh.
+  Keyakinan kode tinggi; eksekusi hardware, rantai ke kontrol
+  aliran/storage/verifikasi boot, dan SLA bypass BELUM terbukti.
+  Donor ambang terkecil saja, jangan unit brick.
+- **Sisa binary/lateral brutal7 — nol primitif/jalur baru lain**
+  (brutal7-sisa-binary.md, brutal7-lateral.md): depth≥4
+  preloader/DA1/DA2 terenumerasi, primitif kedua terbukti tidak
+  ada selain kandidat DA1 boot_to wrap; dispatcher preloader
+  tepat 24 perintah, 0xd2 alias persis 0xa1, 0xd6/0xe2/0xe3
+  tidak ada di preloader ini. Variabel donor baru: full-speed
+  vs high-speed dan tahan sesi/PMIC baca (diagnosis).
+- **DA1 boot_to wrap brutal8 — gerbang dipetakan persis**
+  (brutal8-da1-wrap.md): MMU DA1, bila aktif sesudah ram_test
+  pertama, memetakan seluruh 0–4 GiB RW sehingga gap VA bukan
+  penghalang cache-clean; kontrol aliran secara urutan kode
+  mendahului SHA karena cache-clean 0x2003a8 tertimpa pada byte
+  stream 0xC02003A8 dan dipanggil chunk berikutnya. Penentu
+  tersisa hanya donor: decode DRAM ≥3 GiB, DMA di
+  BootROM/gap 0x0–0x200000, I-cache stale, WDT/sesi ±3 GiB.
+  Penilaian investigator brutal8 sampai kontrol aliran
+  ±10–20% (naik dari 5–15% awal brutal7; panel brutal7 yang
+  kredibel sebelumnya menilai kontrol DA1 0,8–1% — selisih ini
+  belum diputuskan panel brutal8). Primitif kedua depth≥4:
+  tidak ada yang terbukti; temuan storage-strlen 0x20418A
+  taint storage, bukan host. Jangan stream ke unit brick.
+- **Web/platform brutal7+8 — nol material baru**
+  (brutal7-web.md, brutal7-platform.md,
+  brutal8-platform-lateral.md, cek live terakhir 29 Des
+  ±16.13–16.35 WIB): nol log BROM 0x0003 MT6833 Transsion,
+  nol PoC/patch-diff CVE-2026-68669, TXWIN beku, bulletin
+  MediaTek Des 2026 tetap v2.1, Oppo A79 dan Samsung A14 tetap
+  pra-patch-Des, klaim vendor baru tanpa log P661N gugur
+  sebagai bukti. Lateral brutal8: recovery sideload OTA
+  exact-source dan rotasi generasi signer DA sebagai oracle
+  diagnosis (analog MT6789) — bersyarat/mati sebagai unbrick.
+- **Panel — brutal7 tuntas, brutal8 belum konsensus**
+  (brutal7-panel.md): tidak ada jalur baru; angka kredibel R3
+  DA1 kontrol 0,8–1%, TXWIN kontrol 0,6–1,2%, union unbrick
+  dua jalur 0,3–0,8%, total gratis tetap ±1% (0,5–2%).
+  Panel brutal8 baru putaran R1, belum ada konsensus
+  R2/R3, usul R1 tidak disintesis sebagai vonis.
+- **Lapangan tidak berubah:** bukti Phoenix gagal (error
+  persis + capture ada/tidak + keadaan HP) tetap langkah
+  pertama; lalu satu boot terencana cek LK/recovery
+  (catat build layar recovery bila muncul); uji TXWIN/DA1
+  hanya donor sesudahnya. Probabilitas unbrick gratis
+  keseluruhan tidak digeser hanya dari offline putaran ini.
