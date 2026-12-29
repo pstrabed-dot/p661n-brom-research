@@ -86,6 +86,53 @@ reports/2026-12-29/paket-a/ (test offline 22/22, belum teruji
 perangkat). Sintesis: brutal-gabungan-29des.md. Sudut DA1 EMI tidak
 tuntas putaran ini; vonis lama (<2% bypass) tidak berubah.
 
+## BRUTAL PUTARAN 2–4 — 29 Des 2026 (sesudah commit 93a9869)
+
+Sintesis: reports/2026-12-29/brutal2-gabungan-29des.md,
+brutal3-gabungan-29des.md, brutal4-gabungan-29des.md. Laporan per
+sudut brutal2-*.md, brutal3-*.md, brutal4-*.md di folder yang sama.
+Transkrip mentah panel (panel3-raw/, panel4-raw/, JSON DeepSeek)
+dikecualikan dari repo; vonis panel + klaim gugur ada di
+brutal2-panel.md, brutal2-deepseek.md, brutal4-panel.md.
+Pemilik unit brick dianonimkan di semua laporan.
+
+- **DA2-FIFO MATI — koreksi brutal2 oleh brutal3.** Brutal2 menemukan
+  recv DA2 mode FIFO tanpa clamp yang hidup bersyarat flag DMA;
+  brutal3 membuktikan flag DMA 0x4006C7F0 = 1 pra-SLA (kmain
+  memanggil switch(4,0) tanpa syarat sebelum registry pra-auth),
+  keyakinan 99% binary ini. Jalur itu tertutup.
+- **TXWIN satu-satunya primitif tulis pre-auth yang hidup.**
+  Akumulasi 3 paket HS terjelaskan kode (polling, tanpa IRQ), tapi
+  3 paket hanya 0x600 sedangkan pointer TX di +0x964: paket 4/5
+  bergantung FIFO/DMA hardware + timing, belum uji perangkat.
+  Pointer EP0 +0x424 pasti dalam jangkauan. Global
+  0x2762c4–0x276324 terpetakan sebagian (flag usb_configured, ring
+  TX tty, dua string descriptor CDC ACM); laporan parsial, efek
+  tertimpa belum tuntas. Satu sudut brutal4 dihentikan pengaman
+  runtime sebelum laporan — tidak ada vonis dari sudut itu.
+- **PMIC cmd 0xc7 terpetakan:** power-cycle terkendali hidup
+  keyakinan tinggi (retry slot tanpa cabut baterai); auth/storage
+  mati. Hipotesis rail UFS (VEMC/VUFS via 0xc7 lalu reset AP)
+  bersyarat lemah, donor sacrificial saja; penilaian laporan
+  10–25% dinilai panel tepi atas (1–7%).
+- **LK bersyarat keterjangkauan:** FASTBOOT bisa dipilih host tanpa
+  auth, tapi OBTSAF bukan bukti LK tercapai. Thread fastboot tinggi
+  hanya bila lk+sspm+mcupm+logo slot aktif utuh; nol bila
+  lk/sspm/mcupm korup/salah cert; rendah bila logo unsigned.
+  Bila tercapai: `oem dump` 25 partisi + `set_active` hidup locked,
+  flash/erase/boot mati locked.
+- **Permukaan baru N1–N6** (LK oem usb2jtag, preloader self-write
+  log/devmsg, DA efuse/OTP/RPMB, persistensi RTC/PMIC/DDR-reserve,
+  modem CCCI LK, DFD/kedump): bersyarat/mati, nol permukaan host
+  pra-auth baru yang hidup. Tabel 43 permukaan brutal2 diperbarui
+  brutal3 (A9/A12/A14/A16/B7/B9/C3/C7/C8/D3/D7/D8/E1).
+- **Panel konsensus ±1%** peluang unbrick gratis (DeepSeek 1%,
+  OpenRouter 1%, Groq 0,4%); web putaran 2–4 nol material baru
+  (TXWIN beku 6 Des, CVE-2026-68669 tanpa PoC, bulletin v2.1,
+  Oppo A79 paket Des belum terindeks, Samsung tetap EZK1).
+- **Capture Phoenix tetap prioritas lapangan nomor satu**, sebelum
+  kredit terpakai dan sebelum uji TXWIN/PMIC/LK apa pun.
+
 ## MATI BERSYARAT
 
 - Force-BROM tombol preloader (0x23cd80): hanya dipanggil assert handler,
@@ -135,9 +182,14 @@ vbmeta penuh; emulasi simbolik baru (angr/Unicorn env hilang).
 1. Capture Phoenix unit brick — prioritas lapangan nomor satu,
    hasil belum diketahui. Siapkan capture sebelum Phoenix jalan
    (tidak bisa diulang); instruksi di reports/2026-12-29/paket-a/.
-2. Skrip Paket A read-only buat baseline BOOT_MISC0/HRID pembanding.
-3. Uji TXWIN terkendali di donor (rancangan di txwin-layout-ram.md),
-   sesudah capture, bukan di unit brick/HP satu-satunya.
-4. Power-cycle retry slot hanya sesudah capture.
-5. Pantau build pasca-patch (Samsung ~Feb 2027, paket Oppo A79).
-6. Cek garansi Carlcare.
+2. Sesudah capture aman: cek LK fastboot tercapai (enumerasi
+   fastboot + `getvar product`, bukan OBTSAF); bila ya `oem dump`
+   expdb/seccfg/misc + `set_active` bila slot sebelah utuh.
+3. Skrip Paket A read-only buat baseline BOOT_MISC0/HRID pembanding.
+4. Uji TXWIN terkendali di donor (akumulasi paket 4/5 + pointer
+   EP0), sesudah capture, bukan di unit brick/HP satu-satunya.
+5. PMIC power-cycle retry slot sesudah capture; rail UFS hanya
+   donor sacrificial.
+6. Pantau build pasca-patch (Samsung ~Feb 2027, paket Oppo A79),
+   log SLA:ON MT6833 Transsion, PoC CVE-2026-68669.
+7. Cek garansi Carlcare.

@@ -16,5 +16,13 @@ Sorotan 29 Des 2026:
   MT6833 pasca-patch publik (diff-preloader-samsung-p661n.md,
   pembanding-pasca-patch.md).
 - Paket A siap lapangan di reports/2026-12-29/paket-a/.
+- Brutal putaran 2–4 (brutal2-*.md, brutal3-*.md, brutal4-*.md):
+  DA2-FIFO mati koreksi brutal3, TXWIN satu-satunya primitif
+  pre-auth hidup (TX-redirect belum terbukti terjangkau), PMIC
+  power-cycle hidup + rail UFS bersyarat lemah, LK fastboot
+  bersyarat isi partisi (oem dump/set_active bila tercapai),
+  permukaan baru N1–N6 bersyarat/mati, panel konsensus unbrick
+  gratis ±1%, web nol material baru. Transkrip mentah panel
+  dikecualikan dari repo.
 - Capture Phoenix unit brick prioritas nomor satu, hasil belum
   diketahui.

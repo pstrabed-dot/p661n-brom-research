@@ -23,6 +23,18 @@
 > no post-patch MT6833 firmware is public yet. Phoenix capture on the
 > bricked unit remains field priority #1, result unknown. Details:
 > update-2026-12-29/STATUS.md and reports/2026-12-29/.
+>
+> **Brutal rounds 2–4, also 29 December 2026:** the DA2 FIFO lead
+> from round 2 is dead (DMA flag = 1 pre-SLA, round-3 correction),
+> leaving TXWIN as the only live pre-auth write primitive — with a
+> concrete reach gap (3 code-proven packets = 0x600 vs TX pointer
+> at +0x964). PMIC power-cycle via cmd 0xc7 is live, the UFS-rail
+> hypothesis is weak and donor-only, LK fastboot is conditional on
+> intact lk/sspm/mcupm/logo (oem dump + set_active if reached),
+> new surfaces N1–N6 are conditional/dead, panel consensus for a
+> free unbrick is ~1%, and web sweeps found nothing new. Raw panel
+> transcripts are excluded from this repo. Reports:
+> update-2026-12-29/reports/2026-12-29/brutal{2,3,4}-*.md.
 
 
 **Entering BootROM (BROM) on the itel P55 5G (P661N, MediaTek MT6833) — everything we tried, everything that failed, everything that worked, and everything that is still unproven.**
