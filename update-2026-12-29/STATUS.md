@@ -1158,3 +1158,115 @@ masuk angka panel16 (panel menilai brutal15).
   Aktivasi USB host recovery (tran_otg_enable/boot
   mode) pertanyaan perangkat terbuka dari hid-uvc.
   Jangan stream ke unit brick.
+
+## BRUTAL PUTARAN 17 — txwin-paket6-peta/wdt/diff-slot/da2-nama-mismatch/panel (29 Des 2026)
+
+Laporan: reports/2026-12-29/brutal17-{txwin-paket6-peta,
+wdt,diff-slot,da2-nama-mismatch,panel}.md. Transkrip mentah
+panel dikecualikan dari repo. Pemilik unit brick
+dianonimkan di semua laporan. Tidak ada cara unbrick
+gratis baru yang terbukti putaran ini; empat sisa peta
+brutal16 tertutup (O1 target function-pointer TXWIN
+paket 6+, O2 periode WDT/pet, O8 diff slot A/B, sudut
+mismatch nama DA2 brutal16 §4.1), panel atas brutal16
+tidak menggeser titik. Laporan txwin-paket6-peta/wdt/
+diff-slot/da2-nama-mismatch putaran ini belum masuk
+angka panel17 (panel menilai brutal16).
+
+- **Peta .bss paket 6–8 TXWIN — satu vtable dispatch,
+  nol callback USB/WDT/seclib** (brutal17-txwin-paket6-
+  peta.md): rentang 0x276378..0x276A08 (dari data RX
+  0x275A08, HS 512 B/paket) berisi tepat satu pointer
+  vtable/ops yang di-dispatch bx/blx — 0x2768A4 picachu
+  ops paket 8, konsumennya seluruhnya jalur init
+  DVFS/efuse, bukan handler USB dan bukan loop
+  handshake. Sisanya pointer data (ring/device/
+  descriptor/seclib-struct) dan skalar. Sisa O1
+  brutal16 tertutup sebagai peta mitigasi; kontrol
+  aliran tidak terbukti — gerbang HW akumulasi paket
+  pra-handshake melewati cap 0x400 dan timing konsumen
+  sesudah overwrite tetap belum uji perangkat, penentu
+  donor. Pengecualian: lima global ber-GOT tanpa xref
+  langsung dan buffer base+offset bisa punya konsumen
+  tak langsung di luar sweep linear; vonis nol callback
+  = tidak ditemukan, bukan terbukti mustahil.
+- **Periode WDT 10 detik — gerbang WDT DA1 wrap dan
+  TXWIN gugur dua-duanya** (brutal17-wdt.md): preloader
+  menyetel LENGTH=0x5008 (10 << 11) dan mengaktifkan
+  WDT default sebelum handshake, pet terpetakan 16
+  situs, pet terakhir sebelum jump DA di 0x22AE3A.
+  DA1 mematikan WDT di init-nya sendiri sebelum
+  dispatcher, jadi stream cmd_boot_to ±3 GiB berjalan
+  tanpa batas WDT; jendela enum/handshake 8,0/2,5 detik
+  di bawah 10 detik dan meng-pet tiap iterasi. WDT
+  hanya membatasi celah tanpa pet >±10 detik di dalam
+  satu perintah/load/hang preloader (stall = reset ke
+  0x2000, state boot sama); hang DA1 tidak di-reset
+  WDT. Sisa O2 brutal16 tertutup; penentu wrap tersisa
+  donor untuk decode DRAM/DMA/chunk penyeberang.
+- **Diff slot A/B 247 B — ekor tanda tangan per
+  instans, bukan varian build** (brutal17-diff-slot.md):
+  slot A dan B identik byte-per-byte (kode, data, GFH,
+  build, header UFS_BOOT, padding) kecuali ekor 248 B
+  sesudah akhir body GFH (0x6a89c–0x6a993, 247 B beda,
+  1 B sama kebetulan), di luar file_len GFH sehingga
+  tidak dimuat BROM ke VA preloader dan tidak
+  direferensikan pointer mana pun. Bentuknya konsisten
+  material tanda tangan teracak per instans atas body
+  identik (hash body 1272682d…e950e6); identitas
+  kriptografis persis dan ikatan slot/konteks eksternal
+  tidak diklaim — penentunya BROM/donor, bukan offline,
+  bukan alasan menyentuh unit. Semua offset VA laporan
+  sebelumnya berlaku identik kedua slot; diff tidak
+  menjelaskan brick, tidak membuka/menutup jalur
+  unbrick. Sisa O8 brutal16 tertutup, label varian
+  build terkoreksi jadi instans penandatanganan.
+- **Mismatch nama partisi DA2 — nyata, arahnya
+  mengeraskan** (brutal17-da2-nama-mismatch.md): tiga
+  lookup tiga aturan — policy strcmp persis
+  case-sensitive, GPT/PMT strncasecmp case-insensitive
+  panjang-persis, routing + sintesis preloader/lk
+  substring case-sensitive (plus prefix n=4 PGPT/SGPT).
+  Nama varian yang lolos GPT tetapi meleset dari alias
+  policy jatuh ke entri 0 default berbyte 02, sama keras
+  dengan entri bernama keras; cek silang seluruh alias
+  tabel menemukan nol tabrakan case-fold longgar↔keras
+  dan nol alias longgar mengandung lk/preloader. Di
+  build acuan ini mismatch nama bukan celah img_auth,
+  ia membuat beberapa nama sah lebih keras dari maksud
+  tabel. Sudut baru brutal16 §4.1 tertutup sebagai peta;
+  seluruhnya pasca-SLA, penentu tetap SLA di depan dan
+  state sboot/lock di dalam. Pengecualian: isi PMT/GPT
+  unit anonim, cabang pir aktif, nama host tepat 0x40 B
+  tanpa NUL tidak diuji perangkat.
+- **Panel R1+R2+R3 atas brutal16 — titik tidak
+  bergeser, komposisi ekor berubah** (brutal17-panel.md):
+  GPT same-disk tertutup total, UVC bersyarat host masuk
+  puncak ekor, peta seclib DA2 tuntas kondisional —
+  nol massa peluang baru dua arah. Koordinator: kontrol
+  K 5,85% [2,8–10,1 joint], unbrick gratis U 0,44%
+  [0,1–1,7 joint envelope longgar], persis panel16.
+  Ekor hidup tersisa urut bersyarat: UVC bila host
+  menyala > baca-arbitrer .map ke verifier > exFAT
+  ENOMEM/DoS > HID leak lemah > GPT gugur, semua
+  belakang gerbang recovery sama, union bukan jumlah.
+  Urutan penentu: (1) bukti tahap+identitas DA Phoenix,
+  (2) donor segenerasi/uji DA2023, (3) satu boot LK
+  baca murni/observasi recovery, (4) uji host donor
+  gerbang UVC/HID, (5) bedah offline TXWIN
+  function-pointer, (6) bahan baru system/vendor sah +
+  log UART. Catatan urutan: penentu (5) sudah dikerjakan
+  putaran ini sebagai peta (txwin-paket6-peta di atas),
+  hasilnya belum dinilai panel. DeepSeek terkuat tiga
+  ronde; Gemini angka benar label/formula cacat,
+  Groq+Lightning 429 nol suara R3. Token DeepSeek
+  panel17 tercatat 71.565; kumulatif 633.897.
+- **Lapangan tidak berubah:** bukti Phoenix gagal
+  (error persis + tahap gagal + identitas DA + capture
+  ada/tidak + keadaan HP) langkah pertama; lalu satu
+  boot terencana cek LK hanya 6 command baca murni
+  (hindari combo VolUp+VolDown yang mengalihkan pin
+  USB ke UART); uji TXWIN/DA1 hanya donor sesudahnya.
+  Aktivasi USB host recovery (tran_otg_enable/boot
+  mode) tetap pertanyaan perangkat terbuka. Jangan
+  stream ke unit brick.
