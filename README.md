@@ -9,6 +9,20 @@
 > passes; pre-auth reads answer `0xC0010003`). Force-BROM is classified
 > **dead-conditional** (the bricked unit's own GPT has never been read),
 > with a very low chance of being alive. Do not execute it.
+>
+> **Later on 29 December 2026:** BOOT_MISC0/USBDL_FLAG is now
+> **practically dead** (RST_CON retention gate leaning failed, and
+> BootROM dumps from 4 MediaTek SoCs show the permanent-disable check
+> runs before the USBDL decision). New lead #1 is **TXWIN**: a proven
+> unclamped USB bulk RX buffer (capacity 0x400) in this preloader,
+> pre-handshake window 2500 ms, RAM layout RX 0x2759ec / EP0 0x275e1c
+> / TX 0x27635c — host-controlled pre-auth write proven by layout,
+> control flow plausible but unproven. A Samsung SM-A146P preloader
+> (build 20261117-103315) was diffed against the P661N preloader: no
+> new bounds check, that build does not carry patch ALPS11059162, and
+> no post-patch MT6833 firmware is public yet. Phoenix capture on the
+> bricked unit remains field priority #1, result unknown. Details:
+> update-2026-12-29/STATUS.md and reports/2026-12-29/.
 
 
 **Entering BootROM (BROM) on the itel P55 5G (P661N, MediaTek MT6833) — everything we tried, everything that failed, everything that worked, and everything that is still unproven.**

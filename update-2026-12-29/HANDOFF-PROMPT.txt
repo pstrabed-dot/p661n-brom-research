@@ -1,12 +1,32 @@
-Baca repo ini urut: README.md, STATUS.md, LAPORAN-GABUNGAN.txt, lalu
-reports/2026-12-29/ dan reports/2026-12-28/ seperlunya.
+Baca repo pstrabed-dot/p661n-brom-research folder update-2026-12-29/
+(STATUS.md dulu, lalu reports/2026-12-29/). Jangan daur ulang lead mati.
 
-Tugasmu: cari celah yang terlewat untuk unbrick gratis Itel P55 5G
-(P661N, MT6833) kondisi di STATUS.md. Jangan ulangi jalur berstatus
-MATI tanpa bukti baru yang spesifik.
+Kondisi: Itel P55 5G P661N MT6833, UBL off, layar hitam, preloader
+PID 0x2000, config 0x5, DA2 SLA internal aktif (baca/tulis partisi
+hanya sesudah sla_verify, pra-auth 0xC0010003). Phoenix sudah dibeli
+pemilik unit brick, hasil belum diketahui. Capture sesi Phoenix
+(USBPcap+Wireshark sebelum colok) prioritas lapangan nomor satu;
+instruksi di reports/2026-12-29/paket-a/.
 
-Aturan jawab:
-- Pisahkan fakta terbukti / inferensi / tidak tahu, beri keyakinan per klaim.
-- Sebut sumber/URL + tanggal untuk klaim web. Jangan mengarang offset/log/kasus.
-- Kalau vonis di repo salah, tunjukkan persis di mana + bukti pembatalnya.
-- Akhiri dengan celah tersisa + uji termurah penutupnya, urut prioritas.
+Vonis terbaru 29 Des 2026:
+- TXWIN lead hidup nomor satu: RX bulk USB preloader tanpa clamp
+  0x400, jendela pre-handshake 2500 ms, layout RX 0x2759ec /
+  EP0 0x275e1c / TX 0x27635c, overflow menimpa pointer EP0 +0x424
+  dan TX +0x964. Tulis terkendali pre-auth terbukti layout,
+  kontrol aliran plausibel belum terbukti.
+- BOOT_MISC0 praktis mati: gerbang RST_CON condong gagal, gerbang
+  permanent-disable gagal +-90-95% (dump BootROM 4 SoC).
+- Force-BROM mati bersyarat (GPT unit brick belum dibaca), jangan
+  eksekusi. Stage 0/coherent restore gratis gugur. HeapB8, Carbonara,
+  Kamakiri2 tanpa BROM, crash preloader, Phoenix gratis: mati.
+- CVE-2026-68669 tanpa PoC; diff Samsung SM-A146P EZK1 (build
+  20261117-103315) nol bounds check baru; belum ada firmware MT6833
+  pasca-patch publik (Oppo A79 patch Des 2026 terlihat, paket belum
+  terindeks; Samsung A14 berikutnya ~Feb 2027).
+- PL Exploit vendor = exploit DA1 di RAM; log sukses P661N nol.
+
+Tugas AI berikutnya: serang vonis TXWIN dari laporan audit-txwin.md
++ txwin-layout-ram.md, atau cari permukaan yang benar-benar belum
+ada di ledger. Bedakan terbukti/inferensi, beri keyakinan, jangan
+klaim tool vendor gratis tanpa log P661N, jangan sarankan eksekusi
+Force-BROM/uji tulis BOOT_MISC0 sebelum capture Phoenix.

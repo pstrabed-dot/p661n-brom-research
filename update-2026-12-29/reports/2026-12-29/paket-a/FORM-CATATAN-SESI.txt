@@ -1,0 +1,30 @@
+FORM CATATAN SESI PHOENIX - P661N
+Isi selagi sesi berjalan / langsung sesudahnya. Jangan dari ingatan besok.
+
+Tanggal sesi            :
+Jam mulai capture (PC)  :
+Jam HP dicolok          :
+Jam operasi selesai     :
+Jam capture distop      :
+
+Versi Phoenix           :
+Model/menu yang dipilih :
+File DA yang dipakai    :
+File firmware/scatter   :
+Operasi yang dijalankan :
+
+Saldo kredit SEBELUM    :
+Saldo kredit SESUDAH    :
+Kredit terpotong        :
+
+Hasil akhir di Phoenix  : (tulis persis seperti tampil / tempel screenshot)
+Pesan error (bila ada)  :
+
+Nama file pcapng        :
+Ukuran file pcapng      :
+Interface USBPcap       : (USBPcap1/2/... atau semua)
+Folder log Phoenix      : (tersalin utuh? path aslinya?)
+Screenshot tersimpan    : (saldo sebelum, saldo sesudah, hasil akhir)
+
+Keadaan HP sesudah sesi : (nyala/mati, mode apa, PID apa bila terlihat)
+Catatan lain            :

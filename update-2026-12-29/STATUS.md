@@ -28,6 +28,64 @@ Jalur hardware (bongkar/test point) ditolak pemilik untuk kasus ini.
   tanpa PoC); kunci SLA bocor; free-auth tool; REA sebagai pembeda;
   chip-off/donor tidak ekonomis.
 
+
+## TEMUAN BARU 29 Des 2026 pagi (sesudah commit c684851)
+
+### TXWIN — lead hidup nomor satu
+
+Cacat RX bulk USB preloader tanpa clamp terbukti di binary P661N kita
+(build 20250106-150845): buffer URB kapasitas 0x400, jalur RX bulk
+0x244288 menambah offset berjalan tanpa perbandingan terhadap 0x400;
+jendela pre-handshake 2500 ms (bldr_handshake 0x227ee4), paket OUT
+sebelum handshake terakumulasi tanpa dikonsumsi. Layout RAM: RX
+0x2759ec (data 0x275a08), EP0 0x275e1c, TX 0x27635c. Overflow RX
+menimpa pointer data EP0 di +0x424 dan pointer TX di +0x964.
+Tulis memori terkendali host pre-auth terbukti secara layout;
+kontrol aliran plausibel, belum terbukti. Kandidat mekanisme
+CVE-2026-68669 terkuat sejauh ini, belum terbukti sama.
+Laporan: reports/2026-12-29/audit-txwin.md dan txwin-layout-ram.md
+
+### BOOT_MISC0 — praktis mati (turun dari hidup bersyarat)
+
+Dua gerbang independen condong/gagal: (a) RST_CON — LK tidak pernah
+menulis RST_CON, satu-satunya penulis mtk_set_boot_mode di preloader,
+tidak ada pemanggil init boot normal, jadi bit retention kemungkinan
+besar belum 1 di unit brick (gerbang-rstcon-lk.md). (b) permanent-
+disable — dump BootROM publik 4 SoC MediaTek menunjukkan
+check_brom_cmd_disabled() berjalan dulu; record 0xc975e033 membuat
+BootROM langsung memuat preloader, flag USBDL tidak pernah dibaca
+(gerbang b gagal keyakinan +-90-95%, ekstrapolasi 4 SoC, dump MT6833
+persis tidak publik; brutal-bootmisc-permanent-disable.md).
+Ramalan: tidak parkir, balik 0x2000. Jangan uji tulis sebelum
+capture Phoenix.
+
+### Paket B diff preloader + pembanding pasca-patch
+
+Preloader Samsung SM-A146P build A146PXXSMEZK1 berhasil diambil dari
+server resmi Samsung (range download BL saja, bukan unduh utuh):
+build string 20261117-103315, 4.194.304 byte, sha256
+b53cfdc4f86a93642d89cfd86c20866fe65dd3b3be73f70b5f68e9604cf58031
+(binary tidak masuk repo, metadata saja). Diff lawan P661N: 84%
+fungsi identik urutan mnemonic, nol bounds check baru — build itu
+belum memuat patch ALPS11059162 (diff-preloader-samsung-p661n.md).
+Per 29 Des 2026 tidak ada firmware MT6833 pasca-patch tersedia
+publik; Oppo A79 5G terlihat patch Des 2026 di perangkat, paket
+belum terindeks; Samsung A14 5G berikutnya realistis ~Feb 2027
+(pembanding-pasca-patch.md). CVE-2026-68669 tetap tanpa PoC publik.
+
+### Brutal gabungan + Paket A
+
+Mekanisme PL Exploit vendor teridentifikasi kelasnya: exploit DA1
+di RAM sesudah DA1 sync, DA2 terpatch diterima, SLA dijawab lokal;
+log sukses P661N via preloader tetap nol (brutal-pl-exploit-web.md).
+Preloader terpetakan 88,5% instruksi, closure host 325 fungsi bersih
+dari OOB write terjangkau host selain TXWIN
+(brutal-preloader-takterpetakan.md). Paket A siap lapangan: skrip
+verifikasi read-only Windows + instruksi capture Phoenix di
+reports/2026-12-29/paket-a/ (test offline 22/22, belum teruji
+perangkat). Sintesis: brutal-gabungan-29des.md. Sudut DA1 EMI tidak
+tuntas putaran ini; vonis lama (<2% bypass) tidak berubah.
+
 ## MATI BERSYARAT
 
 - Force-BROM tombol preloader (0x23cd80): hanya dipanggil assert handler,
@@ -41,7 +99,7 @@ Jalur hardware (bongkar/test point) ditolak pemilik untuk kasus ini.
 
 ## HIDUP BERSYARAT
 
-1. **Lead BOOT_MISC (baru 29 Des, dari AI lain, terverifikasi kode):**
+1. **Lead BOOT_MISC — PRAKTIS MATI per audit 29 Des pagi (lihat TEMUAN BARU di atas); teks lama di bawah dipertahankan sebagai riwayat:**
    whitelist usbdl rw `0x1001a080` len 4 = BOOT_MISC0/USBDL_FLAG.
    Fungsi preloader 0x2358d4 = mtk_set_boot_mode: lock 0x1001a100=0xAD98,
    RST_CON 0x1001a108|=1, relock, tulis BOOT_MISC0 (magic 0x444C0000).
@@ -74,8 +132,12 @@ vbmeta penuh; emulasi simbolik baru (angr/Unicorn env hilang).
 
 ## Langkah berikutnya urut
 
-1. Siapkan capture sebelum Phoenix jalan (tidak bisa diulang).
-2. Banding HRID dua unit via 0x40013.
-3. Power-cycle berulang untuk retry slot.
-4. Cek garansi Carlcare.
-5. Phoenix lewat preloader dengan log + capture lengkap.
+1. Capture Phoenix unit brick — prioritas lapangan nomor satu,
+   hasil belum diketahui. Siapkan capture sebelum Phoenix jalan
+   (tidak bisa diulang); instruksi di reports/2026-12-29/paket-a/.
+2. Skrip Paket A read-only buat baseline BOOT_MISC0/HRID pembanding.
+3. Uji TXWIN terkendali di donor (rancangan di txwin-layout-ram.md),
+   sesudah capture, bukan di unit brick/HP satu-satunya.
+4. Power-cycle retry slot hanya sesudah capture.
+5. Pantau build pasca-patch (Samsung ~Feb 2027, paket Oppo A79).
+6. Cek garansi Carlcare.
