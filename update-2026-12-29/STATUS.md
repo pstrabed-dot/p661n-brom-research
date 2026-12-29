@@ -299,3 +299,22 @@ tanpa file laporan sudut, vonisnya diringkas di sintesis gabungan.
   ada/tidak + keadaan HP) tetap langkah pertama; jangan
   jalankan Phoenix lagi sebelum terbaca. Lalu satu boot
   terencana cek LK sesuai brutal6-lk.md §3.
+
+## DEBAT SEMUA AI — 3 PUTARAN SALING SERANG (29 Des 2026)
+- Peserta: DeepSeek V4.1 Flash (20.510 token tercatat; R1 gagal
+  503/429, masuk R2), Gemini, Groq GPT-OSS + Qwen, OpenRouter
+  Nemotron cadangan. R1 usul, R2 serang terlemah, R3 revisi.
+- **Tidak ada usul unbrick gratis baru yang bertahan.**
+  Probabilitas akhir: DeepSeek 1% (0-3), Gemini 0,5% (0-1),
+  GPT-OSS ≤3% (0-3), Qwen 4% (1-5), OpenRouter 2% (0-5).
+  Median ±1-2%, konsisten konsensus lama ±1%.
+- Klaim gugur: GPT-OSS total (4 repo karangan, angka 12/11/9
+  unit tanpa log, efuse ditulis 0, 46%); Gemini I2C 0xC4/
+  WRITE32 SRAM/UART EP0; Qwen interrupt-DMA (polling murni);
+  OpenRouter JTAG/DA2 DMA write/UART-ROM. DeepSeek bersih,
+  satu cacat atribusi dicatat.
+- Sisa nyata tetap ledger lama: TXWIN primitif hidup, cek LK
+  fastboot read-only langkah lapangan termurah, capture
+  Phoenix belum diketahui, rail UFS donor-only.
+- Laporan: reports/2026-12-29/debat-panel-29des.md.
+  Transkrip mentah panel-debat-raw dikecualikan dari repo.
