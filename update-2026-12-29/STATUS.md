@@ -4,7 +4,7 @@
 
 Itel P55 5G (P661N, MT6833), UBL off, layar hitam, preloader PID 0x2000.
 DA stok lolos DAA+sync, config 0x5, DA2 SLA per sesi dari server Transsion.
-Phoenix (auth berbayar) sudah dibeli pemilik, hasil belum diketahui.
+Phoenix (auth berbayar) sudah dijalankan pemilik, gagal diduga salah step, kredit terpakai; capture/error persis belum diketahui (lihat BRUTAL PUTARAN 5).
 Jalur hardware (bongkar/test point) ditolak pemilik untuk kasus ini.
 
 ## MATI (bukti kode/log — jangan diulang tanpa bukti baru)
@@ -193,3 +193,53 @@ vbmeta penuh; emulasi simbolik baru (angr/Unicorn env hilang).
 6. Pantau build pasca-patch (Samsung ~Feb 2027, paket Oppo A79),
    log SLA:ON MT6833 Transsion, PoC CVE-2026-68669.
 7. Cek garansi Carlcare.
+
+## BRUTAL PUTARAN 5 — cara masuk BROM (29 Des 2026, sesudah e97eaced)
+
+Fokus tunggal: masuk BROM 0x0003 cmd-enabled. Sintesis:
+reports/2026-12-29/brutal5-gabungan-29des.md (+ 5 laporan sudut;
+panel semua AI belum tuntas, berhenti di ping — pengecualian
+eksplisit, konsensus ±1% tetap warisan brutal4).
+
+- **BootROM:** 6 dump saudara baru dibedah (MT6877/6855/6789/6893/
+  6895/6771), total 10 SoC nol pengecualian: permanent-disable/
+  efuse locked melompati seluruh keputusan UART+USBDL
+  (key/flag/auto). Keyakinan ±95% MT6833 (dump persis tidak ada
+  publik). Nilai baru: auto-mode stub return 1 + timeout
+  40 dtk/lantai 3 dtk terpetakan — bila header preloader hilang,
+  parkir tidak butuh download key. Fallback sesudah locked tidak
+  ada: load gagal = fatal reset loop WDT, bukan BROM.
+- **Efuse:** config 0x5 (SBC+DAA, SLA-BROM mati, reg 0x11c10060)
+  BUKAN penentu cmd-disable. Pengunci = GFH8 0xc975e033 (terbukti
+  header P661N) atau efuse bit8 (inferensi layout, status unit
+  tidak terukur pra-auth). Permanent-disable keputusan build
+  vendor: Samsung SM-A146P lokal GFH type8 = 0. LK memuat mesin
+  pembakar efuse Disable_BROM_CMD; kejadian di unit belum
+  terbukti. Decode bit config terkoreksi (MEMREAD 0x40,
+  MEMWRITE 0x80, CMD_C8 0x100); label lama bergeser jangan pakai.
+- **Preloader pintu reset:** tidak ada urutan reset+state baru
+  yang hidup (±90%). Cmd 0x95 = SWRST terkendali; WDT
+  dikonfigurasi preloader sendiri; jebakan urutan BOOT_MISC0
+  (RST_CON belum setel saat sesi host, sesudah jump flag
+  0x444CFFFC ditolak); koreksi brutal3: decrement retry slot di
+  preloader sebelum handshake, LK tidak perlu jalan. Pemicu
+  reset rail UFS terbaik di kertas: SWRST whitelist dengan
+  EXRST_EN + WDTRSTB_EN di-clear.
+- **LK pintu:** LK bukan pintu BROM (tinggi). Semua reset WDT/
+  PMIC, nol penulis BOOT_MISC0/RST_CON di LK, state host-locked
+  dikonsumsi LK/recovery. Berguna bersyarat LK tercapai:
+  reboot-bootloader persistensi, set_active, recovery/fastbootd
+  bila AVB lolos.
+- **Web:** nol log BROM 0x0003 MT6833 Transsion sukses publik;
+  log terdekat kegagalan (Tecno KI8 timeout, Infinix X6711
+  crash-preloader gagal). Vendor baru Desember (MDMFixTool,
+  T-Tool Pro, Octoplus, Griffin) klaim preloader mode tanpa log,
+  bukan BROM. Kamakiri2 sesudah BROM tidak dihalangi config
+  preloader 0x5 secara mekanisme; pintu masuknya tidak
+  menyeberang, test point tidak publik.
+- **Lapangan tersusul:** Phoenix unit brick sudah dijalankan,
+  gagal diduga salah step, kredit terpakai; capture ada/tidak,
+  error persis, keadaan HP sesudahnya belum diketahui. Langkah
+  berikutnya: bukti error + capture dulu, jangan jalankan
+  Phoenix lagi sebelum error terbaca; lalu cek LK, PMIC retry
+  hanya bila successful=0 terbukti, uji donor TXWIN.

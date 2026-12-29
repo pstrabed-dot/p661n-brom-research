@@ -35,6 +35,20 @@
 > free unbrick is ~1%, and web sweeps found nothing new. Raw panel
 > transcripts are excluded from this repo. Reports:
 > update-2026-12-29/reports/2026-12-29/brutal{2,3,4}-*.md.
+>
+> **Brutal round 5, BROM entry focus, also 29 December 2026:** no new
+> way into BROM 0x0003 survived. Six more sibling BootROM dumps
+> (10 SoCs total, zero exceptions) show permanent-disable/efuse
+> lock skipping the whole UART+USBDL decision; config 0x5 is not
+> the cmd-disable determinant (GFH permanent-disable is a vendor
+> build choice — the local Samsung SM-A146P preloader carries
+> none); no preloader or LK reset sequence parks BROM; zero public
+> logs of a successful Transsion MT6833 BROM session exist, the
+> closest logs are failures. The all-AI panel round did not finish
+> (ping only), so the ~1% consensus remains round 4's. Phoenix on
+> the bricked unit was run, failed (suspected wrong step), credit
+> spent; capture/error unknown. Reports:
+> update-2026-12-29/reports/2026-12-29/brutal5-*.md.
 
 
 **Entering BootROM (BROM) on the itel P55 5G (P661N, MediaTek MT6833) — everything we tried, everything that failed, everything that worked, and everything that is still unproven.**
