@@ -317,7 +317,7 @@ tanpa file laporan sudut, vonisnya diringkas di sintesis gabungan.
   fastboot read-only langkah lapangan termurah, capture
   Phoenix belum diketahui, rail UFS donor-only.
 - Laporan: reports/2026-12-29/debat-panel-29des.md.
-  Transkrip mentah panel-debat-raw dikecualikan dari repo.
+  Transkrip mentah panel dikecualikan dari repo.
 
 ## BRUTAL PUTARAN 7–8 — EP0/DA1 wrap/platform (29 Des 2026, sesudah d559e33)
 
@@ -383,3 +383,168 @@ berikutnya.
   (catat build layar recovery bila muncul); uji TXWIN/DA1
   hanya donor sesudahnya. Probabilitas unbrick gratis
   keseluruhan tidak digeser hanya dari offline putaran ini.
+
+## BRUTAL PUTARAN 9 — stack/DA1-sisa/LK-oracle/lateral2/panel (29 Des 2026, sesudah 399503f)
+
+Laporan: reports/2026-12-29/brutal9-{lk-recovery-oracle,stack-peta,
+da1-sisa,lateral2,panel}.md. Transkrip mentah panel dikecualikan
+dari repo. Pemilik unit brick dianonimkan di semua laporan.
+
+- **Stack preloader terpetakan, frame deterministik**
+  (brutal9-stack-peta.md): stack 0x200000-0x200C00 (3 KiB) di
+  bawah image 0x201000, SP awal 0x200BFC, canary pasif
+  0xDEADBEEF di 0x200000 — bukan di BSS 0x27xxxx. Overflow
+  linear RX naik menjauhi stack, tidak ada return address di
+  jalur linear itu. Rantai frame konsumen USB pra-handshake
+  tetap (polling, bukan ISR, IRQ/FIQ dimask): handler USB
+  0x2445C8 masuk SP=0x200A9C, slot LR handler 0x200A98;
+  kedalaman-5 (RX/EP0 copy 0x244288 dkk) SP masuk 0x200A54,
+  slot LR 0x200A50. Global paket-6+ sesudah TX terpetakan
+  konsumennya; satu-satunya tanpa konsumen ditemukan flag
+  0x276840 (hanya di-nol-kan init). Kontrol via stack, kalau
+  ada, harus lewat konsumen pointer tertimpa (EP0), belum
+  terbukti hardware.
+- **DA1 wrap — kontrol bersih turun ke 5-10%**
+  (brutal9-da1-sisa.md): jalur fetch cache-clean hasil timpa
+  (brutal8) sekarang tidak mungkin — I-cache hampir pasti
+  resident untuk seluruh loop recv, kode lama terus jalan
+  sementara DMA menimpa memori. Loop justru bisa bertahan
+  melewati timpa kode; titik kontrol masuk akal pindah ke
+  data: saved return address di stack saat recv selesai,
+  sebelum chunk flag/ctx. Tetap bersyarat rantai panjang
+  (DMA lolos DRAM >=3GiB + BootROM/gap + chunk penyeberang
+  0xFFFFFFFF, WDT tidak memotong stream +-3GiB tanpa pet,
+  isi frame/flag tertimpa tidak menderail loop); SHA bukan
+  fixed-point murni (inti SHA HW membaca alamat 64-bit).
+  Penilaian kontrol bersih +-5-10%, turun dari 10-20%
+  brutal8. Donor-only, jangan stream ke unit brick.
+- **LK/recovery/oracle — vonis urutan lapangan**
+  (brutal9-lk-recovery-oracle.md): LK fastboot cek pertama
+  dan termurah informasinya, tanda sahnya protokol, bukan
+  enumerasi/logo. Recovery sideload OTA exact-source hidup
+  bersyarat berlapis sebagai jalur tulis sah (mekanisme
+  terbukti dari binary recovery acuan: cek source-build/
+  pre-build/SPL/otacerts), mati sebagai rencana sampai
+  recovery tercapai + paket resmi lolos cek ada di tangan +
+  keputusan tulis terpisah sesudah dump LK. META 0x2007
+  mati sebagai tuas, hidup sebagai tanda LK+kernel hidup.
+  Oracle bundle read-only hidup sebagai diagnosis kelas
+  silikon/efuse/boot-reason, nilai rendah, tidak gratis:
+  eksklusif per boot lawan cek LK (byte pertama 0xa0 vs
+  string FASTBOOT), DA-signer membakar satu boot per
+  kandidat dengan assert hang bila gagal. Urutan: bukti
+  Phoenix, satu boot LK terencana, dump, nilai offline;
+  oracle cadangan. Tidak ada yang membuka BROM/SLA/tulis
+  bebas; probabilitas tidak digeser dari laporan ini.
+- **Lateral gelombang dua — nol jalur baru**
+  (brutal9-lateral2.md): sembilan sudut diuji (KPOC/
+  off-mode-charge, tabel token AT/META/FACTORY lengkap
+  tanpa token ATE tersembunyi, kombinasi tombol hanya
+  3keys + recovery/factory key, USB PL hanya CDC ACM
+  0e8d:2000 dengan kandidat PID fastboot LK 0e8d:201c di
+  wilayah DT belum terbukti descriptor, oracle signer DA,
+  OTA exact-source nol paket P661N terindeks, kombinasi
+  oracle+LK+recovery eksklusif per boot, vendor MT6833
+  longgar tidak bisa dipinjam host, kesalahan scatter/DA
+  publik sebagai oracle diagnosis). Hasil tiga penajaman
+  diagnosis + enam vonis mati/bersyarat lama berbukti
+  lebih keras. Probabilitas unbrick gratis tidak digeser.
+- **Panel R2+R3 (lanjutan panel8) — konsensus menyempit**
+  (brutal9-panel.md): dua rantai hidup (A: EP0 3 paket ke
+  slot LR; B: DA1 wrap), empat mati diakui panel
+  (hash-overwrite/fixed-point, function-pointer/auth/
+  storage simbol karangan, tty/desc-ptr sebagai kontrol,
+  BSS persisten multi-sesi). Angka peserta valid kontrol
+  +-1-12% / unbrick +-0,1-1,3%; penilaian koordinator
+  kontrol union 6-17%, unbrick gratis 0,6-3% (penilaian,
+  bukan ukur; P(storage|kontrol) 0,10-0,20 belum ada bukti
+  rutin tulis callable). Token DeepSeek tercatat total
+  panel8+9: 72.012. Catatan metode: anonimitas ringkasan
+  membuat 4/5 peserta salah mengaku usul terkuat di R2;
+  Gemini menolak R3, Qwen R3 kosong 2x — angka mereka
+  tanpa final sah. Penentu termurah berikutnya: audit
+  offline SP/call-chain + WDT, lalu uji donor saja.
+
+## BRUTAL PUTARAN 10 — storage-verify/recovery/platform/panel/DA2-praauth (29 Des 2026, sesudah 399503f)
+
+Laporan: reports/2026-12-29/brutal10-{storage-verify-peta,
+recovery-bedah,platform,panel}.md. Transkrip mentah panel
+dikecualikan dari repo. Pemilik unit brick dianonimkan di
+semua laporan. Laporan file DA2 praauth putaran ini tidak
+ada; ringkas faktualnya di bawah, tanpa laporan terpisah.
+
+- **Storage + verifikasi preloader terpetakan, nol permukaan
+  host baru** (brutal10-storage-verify-peta.md): satu-satunya
+  jalur partisi bernama partition_read 0x2349E4 /
+  partition_write 0x234A60 -> partition_op 0x23493C (cek
+  batas offset+len terhadap ukuran partisi GPT) -> raw LU ->
+  blkdev vtable; tidak ada pemanggil dari dispatcher host
+  kecuali 0x95 (proinfo isi tetap). Image partisi dimuat
+  part_load 0x234B54 urutan header->cert-chain->muat->hash,
+  digerbang bit img_auth_required; DA host diverifikasi
+  signature ekor 0x100 B di DRAM tetap, digerbang tipe sec +
+  flag DA-verified 0x271958 sebelum jump. Dispatcher 24
+  perintah: tidak ada baca/tulis partisi, ubah slot/misc,
+  atau poke memori di luar whitelist sempit; global penentu
+  verifikasi di BSS/GOT, tidak ditulis dispatcher secara
+  sah. Catatan desain vendor (bukan jalur unbrick): cek
+  batas part_load, muat-sebelum-hash, flag DA-verified tak
+  direset, sec-type 0 mematikan verifikasi DA, PMIC 0xC7
+  tanpa whitelist, GPT/bootctrl dipercaya penuh.
+  Keyakinan peta tinggi (±90-95%).
+- **Recovery dibedah — koreksi brutal9: incremental
+  exact-source MATI, hanya full OTA** (brutal10-recovery-
+  bedah.md, binary acuan vendor_boot V571, bukan dump unit
+  brick): update_engine_sideload menolak payload
+  incremental di recovery karena snapshot tidak bisa dibuat;
+  yang bisa hanya full OTA bertanda tangan releasekey,
+  pre-device cocok, timestamp tidak lebih tua (atau
+  downgrade sah), SPL tidak turun (atau bit spl_downgrade).
+  Menu recovery 12 item tanpa "Apply update from ADB";
+  yang ada Apply update from SD card, Enter rescue (ADB
+  sideload via minadbd), Enter fastboot. Gerbang baru:
+  flag loan/PayJoy aktif memblokir sdcard update, adb
+  update, dan wipe data. fastbootd locked: getvar +
+  snapshot-update cancel|merge saja; flash/erase/
+  set_active/logical ditolak locked. RescueParty mati
+  untuk kelas brick ini. Tidak ada yang membuka BROM/SLA/
+  tulis bebas; cabang OTA menyempit ke full OTA resmi yang
+  belum terbukti ada di tangan (nol paket OTA P661N
+  terindeks).
+- **Platform sisir ulang — nol material baru**
+  (brutal10-platform.md, cek live 29 Des ±16.55-17.17 WIB):
+  nol log BROM 0x0003 MT6833 Transsion, nol PoC/patch-diff
+  CVE-2026-68669 (klaim PoC agregator = repo riset sendiri,
+  gugur), nol PL-exploit MT6833 Transsion berlog, nol
+  DA/auth bocor baru, bulletin MediaTek Des 2026 tetap
+  v2.1 (updated 28 Des), pembanding Oppo A79/Samsung A14
+  tetap pra-patch-Des, V660 tetap listing scatter tunggal
+  tanpa daftar isi/hash publik. Probabilitas tidak digeser
+  dari sisiran ini.
+- **DA2 praauth (ringkas faktual, tanpa file laporan):**
+  registry pra-SLA mati; ack wire alamat stack; replay
+  EMSG bersyarat. Tidak ada jalur praauth baru yang
+  terbukti membuka SLA/tulis bebas dari ringkasan ini.
+- **Panel R1+R2+R3 atas brutal9 — kontrol/unbrick
+  menyusut** (brutal10-panel.md): slot LR preloader
+  deterministik 0x200A50 tetapi overflow RX menjauhi stack,
+  rantai pointer-redirect + akumulasi HW belum terbukti;
+  fetch cache-clean DA1 gugur oleh I-cache, kontrol DA1
+  pindah saved-LR chunk #49971 sebelum derail #49972,
+  bersyarat DA1 sudah jalan. Panel final sah konvergen
+  kontrol ±2,8-2,9% (gerbang masuk DA1 dinilai rendah
+  g=0,15-0,30); penilaian koordinator kontrol ±3,5-11%,
+  unbrick gratis ±0,3-2,8% (penilaian, bukan ukur; g
+  koordinator 0,5-0,8), turun dari panel9 ±6-17% /
+  ±0,6-3%. Tiga peserta tanpa final sah. Token DeepSeek
+  panel10 tercatat 42.332; kumulatif panel8+9+10 114.344.
+  Penentu termurah: bukti Phoenix persis (tahap gagal
+  memutuskan g), satu boot LK terencana, lalu donor saja.
+- **Lapangan tidak berubah:** bukti Phoenix gagal (error
+  persis + capture ada/tidak + keadaan HP) tetap langkah
+  pertama; lalu satu boot terencana cek LK/recovery (bila
+  recovery/fastbootd tercapai catat fingerprint/SPL/
+  snapshot-update-status/loan sebelum menu tulis apa pun;
+  pencarian paket = full OTA, bukan incremental); uji
+  TXWIN/DA1 hanya donor sesudahnya. Jangan stream ke unit
+  brick.
