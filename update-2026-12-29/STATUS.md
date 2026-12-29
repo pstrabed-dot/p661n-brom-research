@@ -1028,3 +1028,133 @@ menggeser titik.
   (hindari combo VolUp+VolDown yang mengalihkan pin
   USB ke UART); uji TXWIN/DA1 hanya donor sesudahnya.
   Jangan stream ke unit brick.
+
+## BRUTAL PUTARAN 16 — gpt-cve/hid-uvc/da2-seclib/cakupan-sisa/panel (29 Des 2026)
+
+Laporan: reports/2026-12-29/brutal16-{gpt-cve,hid-uvc,
+da2-seclib,cakupan-sisa,panel}.md. Transkrip mentah panel
+dikecualikan dari repo. Pemilik unit brick dianonimkan di
+semua laporan. Tidak ada cara unbrick gratis baru yang
+terbukti putaran ini; kandidat GPT brutal14 turun kelas
+(bug nyata, dampak terkurung kartu sendiri), HID/UVC
+rentan versi/SPL/config di belakang satu gerbang aktivasi
+USB host recovery yang belum terbukti di perangkat,
+antarmuka seclib DA2 terpetakan pasca-SLA, audit cakupan
+menutup peta brutal12-15 dengan sisa yang dinamai, panel
+atas brutal15 tidak menggeser titik. Laporan
+gpt-cve/hid-uvc/da2-seclib/cakupan-sisa putaran ini belum
+masuk angka panel16 (panel menilai brutal15).
+
+- **CVE-2026-143295 GPT — rentan terbukti di Image acuan,
+  dampak terkurung disk penyerang** (brutal16-gpt-cve.md):
+  efi_partition 0x96dc2c meng-inline is_pte_valid bentuk
+  pra-fix — hanya cek GUID NULL dan starting/ending_lba
+  lawan lastlba, nol cmp starting-vs-ending di seluruh
+  fungsi, ukuran underflow u64 di 0x96ddc4; backport
+  diam-diam terbantah disassembly. Fix upstream
+  7e3801d1 masuk stable 5.10.276, diumumkan 3 Des 2026;
+  acuan 5.10.209/SPL 2025-01-05 jauh di bawahnya.
+  Reachability parser SD deterministik dari isi kartu
+  (scan partisi pra-mount, pra-signature, CRC bisa
+  dihitung pembuat kartu) — beda exFAT brutal15 yang
+  mentok ENOMEM. Tetapi primer membatasi dampak ke
+  sektor lain pada disk yang sama: kartu SD penyerang
+  sendiri, gendisk berbeda dari storage internal, batas
+  kapasitas kartu tetap di driver MMC, recovery tanpa
+  shell node mentah, paket tetap whole-file signature.
+  Kandidat #2 brutal14 resmi turun kelas; bukan primitif
+  tulis internal, bukan bypass signature. Pengecualian:
+  blk_add_partition tidak didisassembly sesi ini,
+  perilaku picker terhadap GPT bogus tidak diuji, kernel
+  unit bisa beda dari acuan.
+- **HID CVE-2024-50302 + UVC CVE-2024-53104 — rentan
+  versi/SPL/config, satu gerbang host belum terbukti**
+  (brutal16-hid-uvc.md): acuan 5.10.209 di bawah fix
+  5.10.230 kedua CVE, SPL acuan 2025-01-05 di bawah SPL
+  fix UVC 2025-02-05 dan HID 2025-03-05, driver built-in
+  (CONFIG_HID/USB_HID/HID_GENERIC/HIDRAW/
+  USB_VIDEO_CLASS/MEDIA_USB_SUPPORT=y). UVC primer
+  terkuat: out-of-bounds write parser descriptor saat
+  probe/enumerasi, plug-and-parse pra-auth bila host
+  menyala, tanpa membuka /dev/video*. HID kelas leak
+  report buffer, tetapi CONFIG_INIT_ON_ALLOC_DEFAULT_ON=y
+  membuat dampak leak di build ini belum tervonis.
+  Rantai aktivasi host recovery lengkap di bahan: DTB
+  usb0 dr_mode=otg + usb-role-switch + extcon + TCPC,
+  DTBO lokal node tran_otg, modules.load.recovery memuat
+  phy/musb/extcon/tran_otg/tcpc/charger, extcon impor
+  role-switch + string switch role to host/VBUS.
+  Gerbang tunggal: tran_otg_enable default 0, hanya
+  ditulis 1 probe bila boot mode atag,boot != 0 atau
+  sysfs OTG_CTL yang tidak ditulis init recovery mana
+  pun; nilai boot mode recovery tidak ada di bahan.
+  Host mati = HID/UVC tak terjangkau; host menyala =
+  keduanya terjangkau. Dugaan kuat bisa menyala, bukti
+  perangkat pengecualian nomor satu; backport per-CVE
+  tidak dibuktikan per baris, DTBO lokal belum tentu
+  DTBO unit, rantai eksploitasi tidak dinilai, nol PoC.
+- **Antarmuka seclib DA2 — cert-chain nyata, ikatan nama
+  dan versi storage lemah konfigurasi**
+  (brutal16-da2-seclib.md): seclib_image_check 0x469BC +
+  cert-chain 0x46774 terpetakan caller tunggal scan BL.
+  Cert1 (kunci subjek RSA-2048, ikat root fuse/custom)
+  -> cert2 (dua hash SHA-256 image + versi + hash-list
+  opsional), verifikasi kriptografi nyata berlapis.
+  Tiga kelemahan konfigurasi build ini: (1) ikatan nama
+  partisi = sw_id OID.7 dan dump tabel policy 104/104
+  entri field+0 = 0 — syarat nama hanya OID.7=0 untuk
+  semua partisi, hash image tetap membedakan isi;
+  (2) anti-rollback versi storage gagal = versi 0,
+  jalur ext-sig storage_ver=0 eksplisit — lapis keras
+  tersisa cek OTP/rollback-index; (3) skip-list
+  sub-image md1/modem tanpa cert-chain. Penajaman
+  brutal15: all-in-one bukan pengganti hash-compare,
+  sesudah cocok jatuh kembali ke banding dua hash + cek
+  versi. Mitigasi tetap root fuse/OEM -> cert1 -> cert2
+  + dua hash; semuanya pasca-SLA, bukan jalur gratis,
+  bukan klaim bisa dilewati tanpa cert sah. Inti bignum
+  RSA/SHA-256 dipetakan antarmuka+gerbang saja.
+- **Audit cakupan sisa — peta brutal12-15 tertutup,
+  sisa dinamai, nol permukaan hidup baru**
+  (brutal16-cakupan-sisa.md): semua lubang peta
+  brutal12 §3 tertutup sebagai peta oleh brutal13-15
+  kecuali sisa offline yang masih menggantung saat
+  audit ditulis: target function-pointer global TXWIN
+  paket 6+, periode WDT/pet preloader+DA1, diff
+  preloader slot A/B 247 B, internal seclib ASN.1/RSA
+  baris-per-baris. Catatan urutan putaran ini:
+  brutal16-da2-seclib memetakan antarmuka seclib sesudah
+  audit itu, inti bignum/RSA tetap antarmuka saja —
+  sisa seclib menyempit, tidak tuntas baris-per-baris.
+  Lima belas sudut baru terdaftar dengan vonis bukti
+  masing-masing, nol jalur hidup terbukti. Kesimpulan
+  audit: tanpa data lapangan, putaran offline berikutnya
+  hanya menutup peta lebih rapat, tidak menaikkan
+  unbrick; donor memutuskan primitif, lapangan sisanya.
+- **Panel R1+R2+R3 atas brutal15 — titik tidak
+  bergeser, ekor recovery melemah** (brutal16-panel.md):
+  exFAT rentan terbukti tapi pemicu ENOMEM di luar
+  kartu, overflow .map gugur, DA2 policy-0 nilai
+  kondisional pasca-SLA — semuanya nol titik.
+  Koordinator: kontrol K 5,85% [2,8-10,1 joint],
+  unbrick gratis U 0,44% [0,1-1,7 joint envelope
+  longgar], persis panel15; ekor tak pernah masuk titik
+  jadi titik/rentang tidak turun. Urutan penentu
+  berubah: (1) bukti tahap+identitas DA Phoenix,
+  (2) donor segenerasi/uji DA2023, (3) satu boot LK
+  6 command baca murni/observasi recovery (termurah),
+  (4) bedah offline bahan baru system/vendor sah,
+  (5) log UART diagnosis. DeepSeek terkuat tiga ronde;
+  Gemini bersih angka cacat label, GPT-OSS sekali lalu
+  429, Qwen nol keluaran, Lightning salah definisi/
+  label terbalik/salinan. Token DeepSeek panel16
+  tercatat 73.437; kumulatif 562.332.
+- **Lapangan tidak berubah:** bukti Phoenix gagal
+  (error persis + tahap gagal + identitas DA + capture
+  ada/tidak + keadaan HP) langkah pertama; lalu satu
+  boot terencana cek LK hanya 6 command baca murni
+  (hindari combo VolUp+VolDown yang mengalihkan pin
+  USB ke UART); uji TXWIN/DA1 hanya donor sesudahnya.
+  Aktivasi USB host recovery (tran_otg_enable/boot
+  mode) pertanyaan perangkat terbuka dari hid-uvc.
+  Jangan stream ke unit brick.
