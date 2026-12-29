@@ -243,3 +243,59 @@ eksplisit, konsensus ±1% tetap warisan brutal4).
   berikutnya: bukti error + capture dulu, jangan jalankan
   Phoenix lagi sebelum error terbaca; lalu cek LK, PMIC retry
   hanya bila successful=0 terbukti, uji donor TXWIN.
+
+## BRUTAL PUTARAN 6 — TXWIN/LK/rail UFS/pantau patch/panel (29 Des 2026, sesudah e25c3b0)
+
+Fokus nomor 2,3,5,6 + panel putaran 5 yang belum tuntas. Sintesis:
+reports/2026-12-29/brutal6-gabungan-29des.md. Tidak ada cara
+unbrick free baru yang bertahan; ledger tidak berubah arah.
+Transkrip mentah panel6-raw dikecualikan dari repo; rail UFS
+tanpa file laporan sudut, vonisnya diringkas di sintesis gabungan.
+
+- **LK tercapai — tuntas, siap lapangan** (brutal6-lk.md):
+  checklist syarat host/preloader/rantai slot/init LK; tanda sah
+  enumerasi fastboot LK + getvar product=p661n_h334 +
+  is-userspace=no (OBTSAF/PID 0x2000/logo = palsu); tunggu
+  enumerasi ±60 dtk, observasi 2–3 menit. Urutan read-only:
+  bukti Phoenix dulu, script host armed sebelum boot, SATU boot
+  terencana (tiap boot bisa decrement retry slot), getvar,
+  oem lks, dump raw; command terlarang terdaftar eksplisit.
+  Koreksi dump: raw chunk tanpa header, fastboot.exe biasa
+  gagal, wajib klien raw; misc + GPT tidak ada di allowlist dump
+  (koreksi sintesis lama); set_active argumen _a/_b, terakhir
+  sesudah dump ter-hash + bukti slot sebelah sehat. Prioritas
+  dump expdb → dump_pllk_log → seccfg → frp → lk → preloader →
+  vbmeta* → sisanya.
+- **Pantau patch — nol perubahan** (brutal6-pantau-patch.md,
+  cek live 29 Des ±10.42–10.45 WIB): Oppo A79 15.0.0.21xx belum
+  terindeks (CPH2557 = F25 Pro MT6877, bukan A79); Samsung A14
+  P/U/U1 tetap EZK1 patch Nov 2026; bulletin MediaTek Des 2026
+  tetap v2.1, CVE-2026-68669 tanpa PoC (klaim PoC agregator
+  dibuka dan gugur); TXWIN beku, nol log pid_0003 Transsion
+  MT6833. Tidak ada bahan pasca-patch, tidak ada unduhan.
+- **Rail UFS PMIC — penilaian naik, tetap donor-only** (tanpa
+  file laporan; ringkasan di sintesis gabungan): VUFS12 1,2 V
+  terbukti di sub-PMIC I2C kelas MT6360, bukan MT6359, tidak
+  terjangkau cmd 0xc7; pertanyaan VCCQ tertutup; rail penentu
+  VEMC, VUFS 1,8 V pendukung. pmic_init_setting tidak menulis
+  EN rail mana pun. Persistensi: reset biasa 20–35% bertahan;
+  gerbang reset ke PMIC ditutup host 55–70%; gabungan sampai
+  BROM cmd-enabled 8–18%, efuse bit8 pengali terbesar tak
+  terukur. Layak donor sacrificial saja, tidak layak unit brick
+  (jalur preloader 0x2000 aset terakhir, risiko korupsi FTL).
+- **TXWIN — BELUM TUNTAS** (brutal6-txwin.md kerangka saja,
+  investigator terinterupsi): identifikasi final global EP0..TX,
+  konsumen pointer, rantai endgame, rancangan uji donor tidak
+  dihasilkan putaran ini. Vonis lama berdiri: primitif tulis
+  pre-auth hidup, EP0 +0x424 terjangkau, TX +0x964 butuh paket
+  4/5 hardware.
+- **Panel — BELUM TUNTAS** (brutal6-panel.md parsial): ping
+  semua hidup; putaran 1 mentah Gemini/Groq/OpenRouter-cadangan
+  menjawab, DeepSeek putaran 1 kosong/503; debat silang +
+  verifikasi klaim tidak jalan, usul mentah tidak disintesis
+  sebagai vonis. Konsensus ±1% tetap warisan brutal4.
+  Transkrip mentah panel6-raw dikecualikan dari repo.
+- **Lapangan:** bukti Phoenix gagal (error persis + capture
+  ada/tidak + keadaan HP) tetap langkah pertama; jangan
+  jalankan Phoenix lagi sebelum terbaca. Lalu satu boot
+  terencana cek LK sesuai brutal6-lk.md §3.

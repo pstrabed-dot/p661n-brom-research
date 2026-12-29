@@ -49,6 +49,24 @@
 > the bricked unit was run, failed (suspected wrong step), credit
 > spent; capture/error unknown. Reports:
 > update-2026-12-29/reports/2026-12-29/brutal5-*.md.
+>
+> **Brutal round 6, also 29 December 2026:** no new free unbrick
+> survived; the ledger did not change direction. The LK-reach
+> checklist is now field-ready (genuine sign: LK fastboot
+> enumeration + `getvar product=p661n_h334`, `is-userspace=no`;
+> one planned boot, read-only order, raw-chunk dump client
+> required — misc and GPT are not in the dump allowlist,
+> correcting the older synthesis). Patch watch found zero change
+> (Oppo A79 21xx unindexed, Samsung A14 still EZK1, MediaTek
+> bulletin still v2.1, CVE-2026-68669 still no PoC). The UFS-rail
+> estimate rose to 8–18% to cmd-enabled BROM but stays
+> sacrificial-donor-only (VUFS12 1.2 V sits on an MT6360-class
+> sub-PMIC, unreachable via cmd 0xc7; no angle report file, the
+> verdict is summarized in the round-6 synthesis). TXWIN and the
+> all-AI panel did not finish this round (framework/partial
+> only; raw panel6 transcripts excluded), so the ~1% consensus
+> remains round 4's. Reports:
+> update-2026-12-29/reports/2026-12-29/brutal6-*.md.
 
 
 **Entering BootROM (BROM) on the itel P55 5G (P661N, MediaTek MT6833) — everything we tried, everything that failed, everything that worked, and everything that is still unproven.**

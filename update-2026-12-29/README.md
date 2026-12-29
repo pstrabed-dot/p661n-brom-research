@@ -26,3 +26,10 @@ Sorotan 29 Des 2026:
   dikecualikan dari repo.
 - Capture Phoenix unit brick prioritas nomor satu, hasil belum
   diketahui.
+- Brutal putaran 6 (brutal6-*.md): LK siap lapangan (tanda sah
+  fastboot LK + getvar product=p661n_h334; koreksi dump raw
+  chunk, misc+GPT di luar allowlist dump), pantau patch nol
+  perubahan, rail UFS 8–18% donor-only (VUFS12 di sub-PMIC
+  kelas MT6360, tanpa file laporan, vonis di sintesis gabungan),
+  TXWIN + panel belum tuntas. Transkrip mentah panel6-raw
+  dikecualikan dari repo.
