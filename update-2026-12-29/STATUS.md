@@ -3149,3 +3149,424 @@ dikarang, tidak ditunggu).
   Jangan stream ke unit brick.
   Free unbrick BELUM tercapai; target ≥60% belum
   tercapai (K 14,07% / U 0,62%).
+
+## BRUTAL PANEL52 + PLATFORM52 + PUTARAN 61 — panel akselerator/platform/emulasi handler (30 Des 2026, sesudah 028c791a)
+
+Laporan: reports/2026-12-29/brutal52-panel.md +
+brutal52-panel52-manifest.md + brutal52-platform.md +
+brutal61-emulasi-handler.md + brutal18-61-manifest.md
+(pengganti inventaris 18–59; berkas manifest lama
+tetap di repo). Raw panel52/panel61, harness emulasi
+61 dikecualikan dari repo. Unit brick anonim.
+**Free unbrick BELUM tercapai** — target kemungkinan
+free unbrick ≥60% belum tercapai; angka berdiri
+K 14,07% / **U 0,62%** / p(sesi) 0,94, Δ0.
+Brutal60 tetap gap investigator gagal file
+kebijakan, belum ada laporan putaran 60.
+
+- **Panel52 akselerator brutal52–59 — Δ0**
+  (brutal52-panel.md + manifest52): enam suara Δ0
+  (DeepSeek, Groq-qwen kepotong cap, NVIDIA Ultra
+  kepotong cap, laguna-xs, OpenHands, MiniMax —
+  dua terakhir harness/model DeepSeek sama, bukan
+  independen); Horde sampah bobot nol;
+  Gemini/Groq-gptoss/OpenRouter 429; NVIDIA
+  SuperVL/nano-omni/lightning kosong reasoning
+  menelan cap. Qwen web + DeepSeek web BELUM ada
+  jawaban (menunggu browser parent, file error di
+  manifest, suara tidak dikarang). Titik final =
+  baseline panel51 persis K 14,07% / U 0,62%,
+  Δ semua 0,00pp. Token DeepSeek tercatat panel
+  ini 113.319, kumulatif 8.338.090 + tak tercatat.
+- **Platform52 — nol material baru**
+  (brutal52-platform.md, cek live 30 Des
+  ±13:48–13:50 WIB): nol log BROM 0x0003 MT6833
+  Transsion, nol commit/issue TXWIN baru, nol dump
+  BootROM MT6833, nol bulletin MediaTek Jan 2027,
+  nol PoC/patch-diff CVE-2026-68669 selain repo
+  riset sendiri, nol PL-exploit berlog, nol
+  DA/auth bocor baru; pembanding Oppo A79/Samsung
+  A146P tetap pra-patch-Des 2026, OTA P661N tetap
+  nol full OTA. Probabilitas tidak digeser.
+- **Emulasi handler61 — vonis bootstrap brutal23
+  terkonfirmasi eksekusi** (brutal61-emulasi-
+  handler.md): handler/poll/tty dieksekusi
+  berurutan (Unicorn, offline); offset RX tidak
+  pernah bertahan antar-putaran pada state
+  tercapai — pasca-configured konsumen
+  tty/poll-count menolkan offset tiap putaran,
+  pra-configured DMA bulk tidak pernah
+  terprogram. Akumulasi hanya pada kontrol preset
+  tak tercapai (configured=0+dev_count=4) dan stub
+  count EP0 128 B > maxpacket 64. Peluang rantai
+  TXWIN tidak naik; sisa penentu perilaku HW
+  brutal23 §5 (count/FIFO/IRQ), bukan kode.
+  Koreksi label alamat state EP0 = 0x2759E4.
+- **Lapangan tidak berubah:** bukti sesi berbayar
+  gagal (capture + error persis + keadaan HP)
+  nomor satu; LK fastboot menjawab/tidak (urutan
+  baca brutal39); donor segenerasi diskriminator
+  QMU; preloader X6711 V833 untuk bit K2 keluarga.
+  Jangan stream ke unit brick.
+  Free unbrick BELUM tercapai; target ≥60% belum
+  tercapai (K 14,07% / U 0,62%).
+
+## BRUTAL PUTARAN 61–68 — panel/platform/X6711/LI9/penentu60/S_DA/Q_DA/B (30 Des 2026, sesudah 028c791a)
+
+Laporan: reports/2026-12-29/brutal61-panel.md +
+brutal61-panel61-manifest.md + brutal61-platform.md +
+brutal62-{panel,panel62-manifest,platform,x6711-retry}.md +
+brutal63-{panel,panel63-manifest,platform,preloader-pasca2025}.md +
+brutal64-{penentu60,platform}.md +
+brutal65-{jembatan-sda,panel,panel65-manifest}.md +
+brutal66-{platform,rubrik-qda}.md +
+brutal67-rubrik-skor.md + brutal68-audit-b.md +
+brutal18-68-manifest.md (pengganti inventaris 18–61).
+Raw panel61/62/63/65/66, harness, binary firmware
+dikecualikan dari repo. Unit brick anonim.
+**Free unbrick BELUM tercapai** — target kemungkinan
+free unbrick ≥60% belum tercapai; angka berdiri
+**U 0,6176377227799%**, Δ0. Gap: brutal50 bedah efuse
+dan brutal60 investigator gagal file kebijakan;
+panel66 belum ada laporan panel/manifest anggota;
+brutal64/67/68 tanpa panel.
+
+- **61–63 — Δ0:** panel61 emulasi handler, panel62
+  K2 X6711 V833 Feb-2025 byte-identik acuan, panel63
+  paket LI9 Jul-2025 nyata tapi AES password berbayar
+  (preloader pasca-Feb-2025 tetap nol di tangan);
+  platform61/62/63 nol material baru penggerak vonis.
+- **64 penentu60:** U≥60% mustahil lewat satu faktor;
+  penentu produk B·S_DA·Q_DA, ketiganya harus >0,5993
+  sekaligus; plafon S_DA=1 sendiri U 5,20%.
+- **65 jembatan S_DA + panel65:** S_DA tetap 0,09,
+  Δ0 titik + bendera arah cenderung turun; warisan
+  state preloader mati struktural, reachability host
+  pra-SLA nol, handler tulis DA2 hanya pasca-SLA.
+- **66 rubrik Q_DA:** 0,36 bukan probabilitas
+  terukur/severity sah dalam produk — placeholder
+  judgment beku kontinuitas ledger. Platform66 nol
+  material baru sejak brutal64.
+- **67 skor rubrik:** skor G1–G5 atas inventaris
+  image lokal + write-set W, ΔU 0.
+- **68 audit B:** ΔU eksak 0,00pp, B tetap 0,14025,
+  U tetap 0,6176377227799% — bukan karena dekomposisi
+  B terbukti benar, faktornya tanpa denominator baru.
+  Penentu berikutnya tetap brutal64–68: B, S_DA,
+  Q_DA sekaligus, bukan satu faktor tunggal.
+
+## BRUTAL PANEL66 + PUTARAN 69–76 — Q_DA/S_DA garpu-b/ledger/event 0,85/DEVAPC/carveout/EMI MPU/slave gap (30 Des 2026, sesudah 028c791a)
+
+Laporan: reports/2026-12-29/brutal66-panel.md +
+brutal66-panel66-manifest.md +
+brutal69-sda-garpu-b.md + brutal70-audit-non-da.md +
+brutal71-ledger-jujur.md + brutal72-event-085.md +
+brutal73-devapc-abort.md + brutal74-dram-carveout.md +
+brutal75-emi-mpu.md + brutal76-gap-slave.md +
+brutal76-platform.md + brutal18-76-manifest.md
+(pengganti inventaris 18–68). Raw panel66, harness,
+binary firmware dikecualikan dari repo. Unit brick
+anonim.
+**Free unbrick BELUM tercapai** — target kemungkinan
+free unbrick ≥60% belum tercapai; angka berdiri
+**U 0,6176377227799%**, Δ0. Gap: brutal50 bedah efuse
+dan brutal60 investigator gagal file kebijakan;
+brutal64, 67–76 tanpa panel (audit/sintesis/platform).
+
+- **66 panel Q_DA — Δ0 titik:** sembilan suara sah
+  Δ0; 0,36 bukan probabilitas terukur/severity sah,
+  hanya placeholder judgment beku; definisi Q_DA/H
+  dikunci. Qwen web + DeepSeek web belum ada jawaban
+  (file error di manifest, suara tidak dikarang).
+- **69 S_DA garpu-b:** jalur tulis storage DA1 ada
+  lengkap, tanpa gerbang otorisasi kedua; S_DA 0,09
+  tidak defensible sebagai kondisional eksekusi DA1
+  (dobel-penalti), tapi S_DA|b tak teridentifikasi
+  numerik offline. ΔU eksak 0,00pp.
+- **70 audit non-DA:** A 0,05% / L 0,13% / R 0,03%
+  tidak digeser, tanpa denominator sah pengganti;
+  plafon A sendirian U 8,60%. ΔU eksak 0,00pp.
+- **71 ledger jujur:** tidak satu pun titik faktor
+  probabilitas terukur berdenominator (kecuali
+  L_ota=0); tiga opsi pembukuan, jarak ke 60% jurang
+  struktur, batas opsi terlonggar 1,98–5,20%.
+- **72 event 0,85:** 0,85 kini placeholder berdaftar
+  event, nilai tak teridentifikasi; plateau floor
+  bukan identifikasi. ΔU eksak 0,00pp, B 0,14025.
+- **73 DEVAPC/abort (E6):** interrupt DEVAPC tertutup
+  sebagai pengganggu loop; abort sinkron tanpa handler
+  DA1; sisa SEA menyempit. Pengaruh 0,85/p(QMU)/S_b
+  nol geser.
+- **74 carveout DRAM (E1):** tertutup sebagai
+  mekanisme penghuni (penghuni carveout belum dimuat
+  tahap DA1); koreksi timing DEVAPC init
+  pasca-handshake. Pengaruh 0,85 nol geser.
+- **75 EMI MPU:** pemicu SLVERR EMI-MPU-carveout
+  tertutup (bank region dinolkan preloader
+  pra-handshake, CTRL 0xFFFFFFFE); E4 pemicu lain
+  tetap terbuka. Nol geser.
+- **76 slave gap + platform:** jendela relevan
+  0x0–0x282C00, MMIO ≥0x10000000 tak tercapai stream
+  koheren; E5 bentuk langsung tertutup, E7/E8
+  menyempit. Platform76 nol material baru sejak
+  brutal66. ΔU eksak 0,00pp; U tetap
+  0,6176377227799%, target ≥60% belum tercapai.
+
+## BRUTAL PANEL71 + PUTARAN 77–78 — garpu-b terkunci/SRAM 0x110000/TTBR-TLB (30 Des 2026, sesudah 028c791a)
+
+Laporan: reports/2026-12-29/brutal71-panel.md +
+brutal71-panel71-manifest.md (manifest anggota
+ringkas) + brutal72-event-085.md +
+brutal73-devapc-abort.md + brutal74-dram-carveout.md +
+brutal75-emi-mpu.md + brutal76-gap-slave.md +
+brutal76-platform.md + brutal77-sram-110000.md +
+brutal78-ttbr-tlb.md + brutal18-78-manifest.md
+(pengganti inventaris 18–76). Raw panel71, harness,
+binary firmware dikecualikan dari repo. Unit brick
+anonim.
+**Free unbrick BELUM tercapai** — target kemungkinan
+free unbrick ≥60% belum tercapai. Garpu-b terkunci
+panel71: B = kontrol bersih wrap/eksekusi konteks
+DA1, opsi garpu-a ditolak diadopsi sekarang, S_DA
+0.09 pensiun sebagai kondisional diganti S_b tak
+teridentifikasi numerik offline. Angka berdiri dua
+lapis: **U kontinuitas 0.6176377227799%** (titik
+placeholder warisan, Δ0), laporan utama sensitivitas
+kondisional U(S_b), **sensitivitas S_b plafon
+5.2048781706700%** pada S_b=1 — bukan posterior,
+bukan klaim Δ. Gap: brutal50 bedah efuse dan
+brutal60 investigator gagal file kebijakan;
+brutal64, 67–70, 72–78 tanpa panel; Qwen web +
+DeepSeek web panel71 belum ada jawaban (file error
+di manifest, suara tidak dikarang).
+
+- **71 panel garpu — Δ0 semua titik:** sebelas suara
+  sah, enam kunci garpu-b, lima opsi titik
+  kontinuitas murni, opsi garpu-a nol suara sah;
+  11/11 Δ0 dan tidak ada jalan material ke 60%.
+  Jarak target ≥60% belum tercapai di bentuk laporan
+  mana pun (titik kontinuitas maupun plafon S_b=1).
+- **77 SRAM 0x110000 (E7):** tertutup untuk penghuni
+  hidup tahap DA1 — heap DA1 berakhir persis di
+  0x110000, stack di cache-share, penghuni nyata
+  warisan preloader (ram_console/plat-dbg/log-store/
+  mrdump) tanpa konsumen dispatcher DA1. Pengaruh
+  0.85/p(QMU)/S_b nol geser; ΔU eksak 0.00pp.
+- **78 TTBR/TLB/MMU (E15/E9):** E15 tertutup sebagai
+  event mandiri rezim B (tabel identitas hanya
+  tertimpa chunk sesudah titik fetch kontrol,
+  konsekuensi cabang E14, menghargainya terpisah
+  dobel); E9 menyusut tertutup kondisional, sisa
+  silikon nonstandar kelas E18. Pengaruh
+  0.85/p(QMU)/S_b nol geser; ΔU eksak 0.00pp.
+- **Angka akhir sesudah 78:** U kontinuitas
+  0.6176377227799%, sensitivitas S_b plafon
+  5.2048781706700%, target ≥60% belum tercapai.
+
+## BRUTAL PUTARAN 79–82 — koherensi/sisa event/E3-E4-E11/paket donor+platform (30 Des 2026, sesudah 028c791a)
+
+Laporan: reports/2026-12-29/brutal79-koherensi-stream.md +
+brutal80-sisa-event.md + brutal81-e3-e4-e11.md +
+brutal82-paket-donor.md + brutal82-platform.md +
+brutal18-82-manifest.md (pengganti inventaris 18–78).
+Raw panel79, harness, binary firmware dikecualikan dari
+repo. Unit brick anonim.
+**Free unbrick BELUM tercapai** — target kemungkinan
+free unbrick ≥60% belum tercapai. Angka berdiri dua
+lapis: **U kontinuitas 0.6176377227799%** (titik
+placeholder warisan panel71, Δ0), laporan utama
+sensitivitas kondisional U(S_b), **sensitivitas S_b
+plafon 5.2048781706700%** pada S_b=1 — bukan posterior,
+bukan klaim Δ. Gap: brutal50 bedah efuse dan brutal60
+investigator gagal file kebijakan; brutal64, 67–70,
+72–82 tanpa panel (panel79 raw ada, laporan panel79
+belum ada).
+
+- **79 koherensi/stream (E12–E14):** rezim B, E12/E13
+  tertutup sebagai event mandiri (anak kegagalan-diversi
+  yang sama dengan E14, pola E15); E14 tetap terbuka,
+  diversi harus sebelum DMA chunk 49968 menimpa closure
+  recv. ΔU eksak 0.00pp.
+- **80 sisa event 0,85:** residu terdefinisi, tujuh
+  kelas terbuka E2/E3/E4/E8/E11/E14/E18; massa
+  kegagalan tidak terbukti kecil, nilai 0,85 tetap tak
+  teridentifikasi. ΔU eksak 0.00pp.
+- **81 E3/E4/E11:** ketiganya menyempit nyata, tidak
+  satu pun tertutup penuh, massa tanpa denominator.
+  ΔU eksak 0.00pp.
+- **82 paket donor + platform:** tangga ambang donor
+  g → sesi/QMU → 0,85-event → S_b → Q dengan
+  diskriminator per gerbang; donor membuktikan
+  mekanisme/kelas, bukan massa. Platform82 nol material
+  baru sejak brutal76. ΔU eksak 0.00pp.
+- **Angka akhir sesudah 82:** U kontinuitas
+  0.6176377227799%, Δ0, sensitivitas S_b plafon
+  5.2048781706700%, target ≥60% belum tercapai.
+
+## BRUTAL PUTARAN 83–86 — audit kelengkapan/korpus era g/DTS-TRM/servis-closure (30 Des 2026, sesudah 028c791a)
+
+Laporan: reports/2026-12-29/brutal83-audit-lengkap.md +
+brutal84-korpus-era-g.md + brutal85-dts-trm.md +
+brutal86-servis-closure.md + brutal18-86-manifest.md
+(pengganti inventaris 18–82). Harness, binary firmware
+dikecualikan dari repo. Unit brick anonim.
+**Free unbrick BELUM tercapai** — target kemungkinan
+free unbrick ≥60% belum tercapai. Angka berdiri dua
+lapis: **U kontinuitas 0.6176377227799%** (titik
+placeholder warisan panel71, Δ0), laporan utama
+sensitivitas kondisional U(S_b), **sensitivitas S_b
+plafon 5.2048781706700%** pada S_b=1 — bukan posterior,
+bukan klaim Δ. Gap: brutal50 bedah efuse dan brutal60
+investigator gagal file kebijakan; brutal64, 67–70,
+72–86 tanpa panel (panel79 raw ada, laporan panel79
+belum ada).
+
+- **83 audit kelengkapan 18–82:** riset offline mentok
+  untuk pertanyaan mengikat U ≥60%, belum mentok untuk
+  kebersihan ledger; sudut belum disentuh kelas
+  penyempitan/denominator/pembuktian, tak satu pun bisa
+  menggerakkan produk pengali yang mengikat. ΔU eksak
+  0.00pp.
+- **84 korpus era g:** korpus publik bertanggal
+  terbangun (25 build/5 model, signer K2 stabil 3/3
+  terverifikasi Okt-2024–Feb-2025, nol sampel isi
+  pasca-19-Feb-2025), kelas bukti g tidak berubah —
+  tanggal build sistem tidak menentukan preloader,
+  frekuensi listing bukan distribusi populasi unit.
+  ΔU eksak 0.00pp.
+- **85 DTS/TRM (E8/E11/E18):** E8/E11 menyempit, E18
+  terkupas sebagian, tak satu pun tertutup; default
+  DEVAPC tahap DA terbukti tidak terpublikasi (izin
+  dipegang TrustZone/ATF), sync/async external abort
+  tetap IMPLEMENTATION DEFINED. ΔU eksak 0.00pp.
+- **86 servis + closure:** kanal resmi ada, nol
+  full-flash gratis terdokumentasi untuk unit brick di
+  luar syarat garansi (kelayakan = fakta unit nol
+  data), L tetap; penyebut closure terhitung 4/5
+  binary, LK paling bersih 360/2.255 = 15,96%,
+  recovery persen tidak terdefinisi. ΔU eksak 0.00pp.
+- **Angka akhir sesudah 86:** U kontinuitas
+  0.6176377227799%, Δ0, sensitivitas S_b plafon
+  5.2048781706700%, target ≥60% belum tercapai.
+
+## BRUTAL PUTARAN 87–89 — sertifikat formal/parser diferensial/sintesis mentok (30 Des 2026, sesudah 028c791a)
+
+Laporan: reports/2026-12-29/brutal87-formal-model.md +
+brutal88-parser-diferensial.md +
+brutal89-sintesis-mentok.md + brutal18-89-manifest.md
+(pengganti inventaris 18–86). Harness, binary firmware
+dikecualikan dari repo. Unit brick anonim.
+**Free unbrick BELUM tercapai** — target kemungkinan
+free unbrick ≥60% belum tercapai. Angka berdiri dua
+lapis: **U kontinuitas 0.6176377227799%** (titik
+placeholder warisan panel71, Δ0), laporan utama
+sensitivitas kondisional U(S_b), **sensitivitas S_b
+plafon 5.2048781706700%** pada S_b=1 — bukan posterior,
+bukan klaim Δ. Jarak ke 60%: 59.3823622772201pp di
+titik kontinuitas, 54.79512182933pp di plafon. Gap:
+brutal50 bedah efuse dan brutal60 investigator gagal
+file kebijakan; brutal64, 67–70, 72–89 tanpa panel
+(panel79 raw ada, laporan panel79 belum ada).
+
+- **87 model formal + fuzz antar-generasi:** sertifikat
+  bersyarat premis transkripsi — handler pasca-SLA tak
+  tercapai pra-auth dalam model (BFS exhaustif +
+  invarian induktif), registry DA1 tanpa storage kedua
+  generasi; fuzz diferensial parser antar-generasi
+  persis divergensi ledger, nol baru. ΔU eksak 0.00pp.
+- **88 parser diferensial antar-implementasi:**
+  cert/seccfg/GPT — cert beda persis kelas OID.12 DA2,
+  seccfg persis kelas brutal38, GPT kernel↔preloader
+  beda struktural terkarakterisasi tapi taint storage
+  internal terpercaya. Sudut brutal83 §1.5 tertutup.
+  ΔU eksak 0.00pp.
+- **89 sintesis mentok:** semua sudut offline brutal83
+  §1.1–1.7 tertutup/dikerjakan di brutal84–88, §1.8 di
+  luar cakupan sah; riset offline mentok penuh, sisa
+  yang menentukan massa hanya fakta lapangan (keadaan
+  unit, tiga fakta sesi berbayar, kelayakan garansi,
+  satu sampel isi pasca-era) dan fakta donor (reaksi
+  QMU/S_b, penutup E8/E11, massa E18/E2/E14, w_i).
+  Diskriminator termurah: tiga fakta sesi berbayar
+  yang sudah terjadi, biaya nol. ΔU eksak 0.00pp.
+- **Angka akhir sesudah 89:** U kontinuitas
+  0.6176377227799%, Δ0, sensitivitas S_b plafon
+  5.2048781706700%, jarak ke 60% 59.3823622772201pp /
+  54.79512182933pp di plafon, target ≥60% belum
+  tercapai.
+
+## BRUTAL PANEL79 + PUTARAN 90-PLATFORM — event 0,85/platform publik (30 Des 2026, sesudah 028c791a)
+
+Laporan: reports/2026-12-29/brutal79-panel.md +
+brutal79-panel79-manifest.md (manifest anggota
+ringkas; transkrip mentah panel79 dikecualikan) +
+brutal90-platform.md + brutal18-90-manifest.md
+(pengganti inventaris 18–89). Harness, binary firmware
+dikecualikan dari repo. Unit brick anonim.
+**Free unbrick BELUM tercapai** — target kemungkinan
+free unbrick ≥60% belum tercapai. Angka berdiri dua
+lapis: **U kontinuitas 0.6176377227799%** (titik
+placeholder warisan panel71, Δ0), laporan utama
+sensitivitas kondisional U(S_b), **sensitivitas S_b
+plafon 5.2048781706700%** pada S_b=1 — bukan posterior,
+bukan klaim Δ. Jarak ke 60%: 59.3823622772201pp di
+titik kontinuitas, 54.79512182933pp di plafon. Gap:
+brutal50 bedah efuse dan brutal60 investigator gagal
+file kebijakan; brutal64, 67–70, 72–78, 80–89 tanpa
+panel; putaran 90 platform saja di staging ini
+(laporan panel90 belum masuk staging ini).
+
+- **79 panel event 0,85:** penutupan 73–79 sah hanya
+  parsial/mekanisme dan penghapus dobel, bukan
+  penutupan probabilistik; 0,85 tetap placeholder
+  berdaftar event, nilai tak teridentifikasi
+  (11/11 suara berhasil). ΔU eksak 0.00pp.
+- **90 platform publik:** nol material baru sejak
+  brutal82 — nol commit TXWIN baru, nol mt6833 di
+  Zenofex, bulletin Jan 2027 tetap 404, nol
+  PoC/patch-diff CVE-2026-68669 pihak lain, nol log
+  pid_0003 MT6833 Transsion, nol DA/auth bocor
+  terverifikasi. ΔU eksak 0.00pp.
+- **Angka akhir sesudah 90:** U kontinuitas
+  0.6176377227799%, Δ0, sensitivitas S_b plafon
+  5.2048781706700%, jarak ke 60% 59.3823622772201pp /
+  54.79512182933pp di plafon, target ≥60% belum
+  tercapai.
+
+## BRUTAL90-PANEL FINAL — mentok offline gerbang ≥60% (30 Des 2026, sesudah 028c791a)
+
+Laporan: reports/2026-12-29/brutal90-panel.md +
+brutal90-panel90-manifest.md (manifest anggota
+ringkas; transkrip mentah panel90 dikecualikan) +
+brutal90-platform.md + brutal18-90-manifest.md final
+(pengganti inventaris 18–89). Harness, binary firmware
+dikecualikan dari repo. Unit brick anonim.
+**Free unbrick BELUM tercapai** — target kemungkinan
+free unbrick ≥60% belum tercapai. Riset offline
+**mentok untuk gerbang ≥60%** di bawah model terkunci
+(11/11 suara berhasil panel90, sudut terlewat
+pengubah keputusan nol); bukan mentok absolut dan
+bukan ledger bersih — "mentok penuh" brutal89 hanya
+sah untuk daftar sudut brutal83 yang selesai
+dikerjakan. Angka berdiri dua lapis: **U kontinuitas
+0.6176377227799%** (titik placeholder warisan panel71,
+Δ0), laporan utama sensitivitas kondisional U(S_b),
+**sensitivitas S_b plafon 5.2048781706700%** pada
+S_b=1 — bukan posterior, bukan klaim Δ. Jarak ke 60%:
+59.3823622772201pp di titik kontinuitas,
+54.79512182933pp di plafon. Sisa penentu massa hanya
+fakta lapangan dan fakta donor. Gap: brutal50 bedah
+efuse dan brutal60 investigator gagal file kebijakan;
+brutal64, 67–70, 72–78, 80–89 tanpa panel.
+
+- **90 panel mentok offline:** mentok U≥60% sah;
+  mentok ledger belum bersih (closure 4/5, numerator
+  recovery tak terdefinisi, placeholder tanpa
+  denominator massa); mentok absolut tidak terbukti.
+  Kandidat data field S_b/massa-event terkurung
+  plafon 5.2048781706700%. ΔU eksak 0.00pp.
+- **Angka akhir final sesudah 90:** U kontinuitas
+  0.6176377227799%, Δ0, sensitivitas S_b plafon
+  5.2048781706700%, jarak ke 60% 59.3823622772201pp /
+  54.79512182933pp di plafon, mentok offline untuk
+  gerbang ≥60%, target ≥60% belum tercapai.

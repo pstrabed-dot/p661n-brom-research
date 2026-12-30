@@ -1,0 +1,12 @@
+# Manifest anggota panel65 (brutal64 penentu60 + brutal65 jembatan S_DA + brutal63-platform, 30 Des 2026)
+- DeepSeek 9Router hms/deepseek-v4.1-flash-free cap14k reasoning high: R1 200 3303ch 11386tok estimated (dissent S_DA 0,09->0,04, U 0,3655915443244%, salah atribusi SLA ke p(sesi)); R2 200 1505ch 9127tok terima C1-C6, cabut titik 0,04, vonis Δ0 0,09+bendera cenderung turun.
+- Gemini gemini-3-flash-preview thinking high cap8k: R1+R3 429 quota, meta error, 0ch.
+- Groq openai/gpt-oss-120b cap2,5k: R1+R3 429 TPD, meta error, 0ch.
+- Groq qwen/qwen3.8-27b cap900: R1 200 3230ch 3283tok Δ0 S_DA 0,09 (kontradiksi internal S_DA efektif ~0, terpotong cap); R2 429 TPD.
+- OpenRouter Ultra->Lightning free cap6k: R1+R3 429 free-models-per-day (r*-openrouter-ultra.err + lightning meta), 0ch.
+- OmniRoute AI Horde aihorde/koboldcpp/Llama-3.2-3B-Instruct cap2000: 200 934ch sampah bobot nol 2629tok.
+- NVIDIA OmniRoute katalog teruji 5 model bergiliran, cap katalog (ultra/laguna2000, nano4000, supervl/lightning8000): Ultra550 200 kosong cap2000 reasoning2000 4621tok; SuperVL120 200 2287ch 9351tok Δ0 titik+justifikasi lama gugur; laguna-xs-2.1 R1 200 2650ch 3742tok tak koheren (S_DA turun tapi U baseline, klaim B|DA1=0) GUGUR, R2 200 1610ch 1997tok tak koheren lagi (S_DA=0,04 sekaligus Δ0, B=0) GUGUR; nano-omni 200 2125ch 5852tok Δ0 (gap aritmetika salah); lightning30 200 3399ch 10177tok dissent B|DA1/B/E/U->0 GUGUR (hapus suku A+L+R, satuan pp salah). Kosong/sampah = file bukti, suara tak dikarang.
+- OpenHands Agent Canvas max3 (model DeepSeek sama, bukan independen): finished 2995ch, prompt23197+completion7491=30688tok, Δ0 titik+ganti justifikasi+bendera basis-swap, server dimatikan port8000 mati terverifikasi.
+- MiniMax Code mcode exec max3 (harness DeepSeek sama): exit0 2721ch, S_DA arah turun wajib titik tak sah dikarang, buku Δ0+bendera turun, token tak terbaca.
+- Qwen web (Berpikir) + DeepSeek web (Pikir Mendalam): file error, prompt siap parent browser cloud, suara tak dikarang.
+Token DeepSeek tercatat panel65: R1 11386 + R2 9127 + OpenHands 30688 = 51201. Kumulatif: baseline tugas 8414797 + panel63 tercatat 50613 (brutal63-panel.md, sesudah baseline tugas diberikan) = 8465410; +51201 = 8516611 + tak tercatat (MiniMax panel63+65/lama). Lainnya: Groq-qwen R1 3283; Gemini/Groq-gptoss/OpenRouter 0 (429); Horde 2629; NVIDIA Ultra 4621, SuperVL 9351, laguna 3742+1997, nano 5852, lightning 10177.
