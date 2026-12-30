@@ -2909,15 +2909,16 @@ env penuh; angka berdiri
 
 ## BRUTAL PUTARAN 48 — DA2 init pra-SLA (30 Des 2026)
 
-Laporan: reports/2026-12-29/brutal48-da2-init.md.
-Putaran ini baru da2-init di repo: brutal48-platform.md
-+ brutal48-panel.md + manifest48 belum ada saat
-staging diperluas (gap tercatat, tidak dikarang,
-tidak ditunggu). Unit brick anonim; binary firmware
+Laporan: reports/2026-12-29/brutal48-{da2-init,panel,
+platform}.md + brutal48-panel48-manifest.md.
+Koreksi gap48: platform48 + panel48 + manifest48
+yang belum ada saat staging pertama kini masuk repo,
+gap putaran 48 tertutup (transkrip mentah panel
+dikecualikan). Unit brick anonim; binary firmware
 tidak masuk repo (hash + metadata saja).
 **Free unbrick BELUM tercapai** — DA2 init bukan
-read-only dan bukan jalur host baru; angka panel47
-berdiri (K 14,07% / U 0,62% / p(sesi) 0,94, Δ0,
+read-only dan bukan jalur host baru; angka berdiri
+(K 14,07% / U 0,62% / p(sesi) 0,94, Δ0,
 tidak digeser putaran ini).
 
 - **DA2 init — kernel mini + storage-init ulang +
@@ -2938,9 +2939,55 @@ tidak digeser putaran ini).
   default level 2/channel UART sebelum boot-arg host
   disalin, sebagian di luar saklar host), alloc/
   channel assert praktis mati.
+- **Panel — Δ0 persis** (brutal48-panel.md,
+  brutal48-panel48-manifest.md): K 14,07% Δ0,
+  U 0,62% Δ0, p(sesi) 0,94 Δ0.
+- **Platform publik — nol** (brutal48-platform.md):
+  sisir live 30 Des ±12:50–12:53 WIB, nol material
+  baru penggerak vonis sejak cutoff brutal47.
 - **Lapangan tidak berubah:** bukti sesi berbayar gagal
   (tahap gagal + identitas DA + capture) nomor satu;
   LK fastboot menjawab/tidak (urutan baca brutal39);
   donor segenerasi diskriminator QMU; preloader X6711
   V833 untuk bit K2 keluarga. Jangan stream ke unit
   brick. Free unbrick BELUM tercapai.
+
+## BRUTAL PUTARAN 49 — DA-version anti-rollback efuse/panel/platform (30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal49-{da-version,panel,
+platform}.md + brutal49-panel49-manifest.md
+(transkrip mentah panel dikecualikan dari repo).
+Unit brick anonim; binary firmware tidak masuk repo
+(hash + metadata saja).
+**Free unbrick BELUM tercapai** — DA-version hanya
+label gerbang sesi, bukan jalur host baru; angka
+berdiri (K 14,07% / U 0,62% / p(sesi) 0,94, Δ0).
+
+- **DA-version — anti-rollback efuse murni**
+  (brutal49-da-version.md): gerbang keras DA2
+  `0x48E48` hanya membaca satu word efuse MMIO
+  `0x11C1082C` (index 7); lolos persis popcount
+  ≤ da_ver tertanam — pasangan 2024 ≤4 bit,
+  pasangan 2023 ≤2 bit, ≥5 bit keduanya mati,
+  bypass kode mati di kedua generasi, taint
+  host/storage/proinfo/ROM nol ke verdict.
+  HACC poll MMIO tak berbatas bisa hang sebelum
+  DA-version tercapai (tambahan peta hang).
+- **Panel — Δ0 persis** (brutal49-panel.md,
+  brutal49-panel49-manifest.md): yang berubah
+  hanya label gerbang + label pilihan pasangan DA
+  bersyarat; K 14,07% Δ0, U 0,62% Δ0,
+  p(sesi) 0,94 Δ0.
+- **Platform publik — nol** (brutal49-platform.md):
+  sisir live 30 Des ±13:02–13:04 WIB, nol material
+  baru penggerak vonis sejak cutoff brutal48.
+- **Brutal50 — gap:** investigator gagal file
+  kebijakan, belum ada laporan putaran 50
+  (gap tercatat, tidak dikarang, tidak ditunggu).
+- **Lapangan tidak berubah:** bukti sesi berbayar
+  gagal (tahap gagal + identitas DA + capture)
+  nomor satu; LK fastboot menjawab/tidak (urutan
+  baca brutal39); donor segenerasi diskriminator
+  QMU; preloader X6711 V833 untuk bit K2 keluarga.
+  Jangan stream ke unit brick.
+  Free unbrick BELUM tercapai.
