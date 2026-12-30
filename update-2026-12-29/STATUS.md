@@ -1270,3 +1270,1037 @@ angka panel17 (panel menilai brutal16).
   Aktivasi USB host recovery (tran_otg_enable/boot
   mode) tetap pertanyaan perangkat terbuka. Jangan
   stream ke unit brick.
+
+## BRUTAL PUTARAN 18 — bcb-bootctrl/avb-lk/init-fsmgr/panel/platform (29 Des 2026)
+
+Laporan: reports/2026-12-29/brutal18-{bcb-bootctrl,avb-lk,
+init-fsmgr,panel,platform}.md. Transkrip mentah panel/agent
+dikecualikan dari repo. Pemilik unit brick dianonimkan di
+semua laporan; binary firmware tidak masuk repo (hash +
+metadata saja). **Free unbrick BELUM tercapai** — tidak ada
+cara unbrick gratis baru yang terbukti putaran ini; tiga
+sudut brutal16 tertutup sebagai peta (§4.2 BCB/bootctrl,
+§4.3+§4.8 AVB/ARB LK, §4.5 init/fs_mgr/sepolicy), platform
+nol material baru, panel atas brutal17 tidak menggeser
+titik. Laporan bcb-bootctrl/avb-lk/init-fsmgr/platform
+putaran ini belum masuk angka panel18 (panel menilai
+brutal17).
+
+- **BCB/bootctrl misc — magic `0x42414342`, CRC32 bukan
+  MAC, tiga parser tiga aturan** (brutal18-bcb-bootctrl.md):
+  magic bootctrl terkoreksi dari transposisi nibble
+  brutal11 (`ABCB`/`0x42414243`) jadi `0x42414342` ("BCAB"
+  little-endian, byte dump `42 43 41 42` di misc+0x804);
+  integritasnya CRC-32 standar (polinom terbalik
+  `0xedb88320`, atas 28 byte, cocok dump acuan
+  `0x45f153cd`), bukan MAC — siapa pun yang menulis misc
+  bisa menghitungnya. LK hanya memeriksa magic (CRC salah
+  tetap diterima), boot HAL hanya memeriksa CRC (magic
+  salah tapi CRC cocok diterima; CRC salah → struct ditimpa
+  default ditulis balik), preloader memeriksa keduanya.
+  BCB sendiri tanpa magic/CRC/versi di semua parser —
+  keamanannya murni gerbang siapa bisa menulis misc.
+  Taint host dari locked hanya dua perintah LK berargumen
+  tetap (`set_active:_a/_b`, `reboot-fastboot`) dan boot HAL
+  sesudah recovery/fastbootd tercapai; nol jalur host
+  menulis field BCB/bootctrl bebas pra-LK/pra-recovery.
+  Cacat parser yang ada kelas storage-taint DoS/overread
+  (`stage` di-`strlen` tak terbatas di recovery, `command`
+  di-`strcmp` tak terbatas di LK, penulis BCB LK menulis
+  0x800 byte sebagian tak terinisialisasi), bukan kontrol.
+  Retensi BCB brutal14 §6.4 sebagian tertutup: penulisan
+  ulang awal `main` recovery mempertahankan `stage`+
+  `reserved`+argumen sisa termasuk `--reason=`. Nilai
+  utamanya diagnosis state unit dari dump misc kelak.
+- **AVB di LK — libavb upstream utuh, taint storage**
+  (brutal18-avb-lk.md): `avb_slot_verify` 0x60768 →
+  `avb_vbmeta_image_verify` 0x61928 (magic, versi, safe-add
+  semua offset/size, algoritma ≤5, hash+RSA) → iterator
+  descriptor 0x5d11c (align, `num_bytes_following` ≤ sisa,
+  safe-add) → validator per-tag (hash/hashtree/chain/footer)
+  yang menuntut `num_bytes_following` persis jumlah
+  field-nya (safe-add u64). Kunci publik vbmeta dipercaya
+  hanya bila SHA-256-nya sama hash OEM tertanam
+  (`avb_hal_verify_public_key` 0x5c030, RSA-2048 persis)
+  atau device unlocked. Anti-rollback dari OTP group 2
+  (`avb_hal_read_rollback_index` 0x5bf38, argumen location
+  diabaikan — semua location indeks yang sama) + gerbang
+  Tran terpisah `proinfo+0x220200` (magic `0x0d7a5525`).
+  Hashtree tidak diverifikasi LK sendiri, hanya
+  diterjemahkan jadi cmdline dm-verity kernel. Keanehan
+  mati-oleh-gerbang: `validate_public_key_for_partition`
+  0x5c1cc hanya menerima nama `"recovery"`; sampel vbmeta
+  lokal ber-flags 2 provenance tak terverifikasi, tidak
+  diklaim. Nol celah parser yang bisa diumpan host locked;
+  penutupan peta gerbang jalur sah, nol kenaikan unbrick.
+- **Init/fs_mgr/sepolicy recovery — rc tes pabrik ada,
+  gerbangnya mati** (brutal18-init-fsmgr.md): init, fs_mgr,
+  sepolicy, property service makan input ramdisk bertanda
+  tangan/cmdline LK/DT/state partisi — nol permukaan host
+  baru sebelum gerbang recovery brutal10/13. Temuan
+  terpenting: `init.memtester.rc`/`init.flashtest.rc` hidup
+  di ramdisk (`start adbd` + service tes + `mount_all`
+  tranfs) dan LK bisa memilihnya via
+  `androidboot.init_rc=` (boot mode 90; mode 91 flashtest
+  plus `androidboot.selinux=permissive`), tetapi pemicunya
+  flag string struct `dram_info` partisi (`recrety`→90,
+  `recemmc`→91) yang ditulis alur tes LK sendiri — tanpa
+  tulis partisi jalur mati oleh gerbang storage yang sama.
+  `ro.vendor.tran_disable_selinux=851` mati di ramdisk
+  (nol konsumen binary di 689 entri, pola nomor urut prop
+  vendor); SELinux recovery enforcing dipaksa init sesudah
+  load policy kecuali cmdline mode 91. First-stage mount
+  dilewati total di recovery; mount per kebutuhan
+  `EnsurePathMounted` atas `recovery.fstab` yang hash-nya
+  identik `first_stage_ramdisk/fstab.mt6833`. Peluang
+  unbrick gratis tidak berubah.
+- **Platform publik — nol material baru** (brutal18-
+  platform.md): sisir live 29 Des ±21:05–21:20 WIB sejak
+  cutoff brutal14 (±19:04 WIB) tidak menemukan material
+  yang menggerakkan vonis; permukaan "baru terindeks"
+  semuanya material lama ledger, klaim vendor tanpa log,
+  atau agregator karangan yang gugur. Satu koreksi
+  kelengkapan, bukan vonis: TFM v4.3.0 (22 Des, chip
+  MT6858/MT6899/MT6989) terlewat di brutal14 yang mencatat
+  TFM V4.0.0 — tetap nol MT6833 baru, nol log. Nol log BROM
+  0x0003 MT6833 Transsion, nol TXWIN/EP0-overflow baru, nol
+  PoC/patch-diff CVE-2026-68669 (klaim PoC agregator =
+  repo riset sendiri / tanpa repo-log yang bisa dibuka),
+  nol PL-exploit MT6833 Transsion berlog, nol DA/auth bocor
+  baru, nol dump BootROM MT6833 (katalog Zenofex 48 image,
+  grep nol mt6833). OTA P661N tetap nol full OTA, 10
+  incremental, terakhir 250723V660. Batas cakupan: primer
+  telegramindex + HalabTech gagal fetch dan tidak diulang
+  sesi ini (isi dari crawl + primer brutal9–14).
+- **Panel R1+R2+R3 atas brutal17 — titik tetap**
+  (brutal18-panel.md): O1/O2 tertutup sebagai peta (satu
+  vtable picachu init-time; WDT 10 detik gugur sebagai
+  gerbang wrap DA1/TXWIN), diff slot nol dampak, mismatch
+  nama DA2 mengeraskan pasca-SLA — nilainya keyakinan +
+  daftar gerbang menyempit, bukan massa peluang.
+  Koordinator: kontrol K 5,85% [2,8–10,1 joint], unbrick
+  gratis U 0,44% [0,1–1,7 joint envelope longgar; jangan
+  kutip presisi], persis panel17. Sisa gerbang hidup:
+  TXWIN gerbang HW akumulasi paket donor; wrap DA1 gerbang
+  decode DRAM/DMA/chunk/isi dinamis donor; ekor recovery
+  UVC host > .map > exFAT > HID > GPT gugur (union, bukan
+  jumlah); permukaan kondisional pasca-SLA. Urutan
+  penentu: (1) bukti tahap+identitas DA Phoenix, (2) donor
+  segenerasi/uji DA2023, (3) satu boot LK baca
+  murni/observasi recovery, (4) decode DRAM/DMA/chunk wrap
+  donor, (5) uji host donor gerbang UVC/HID, (6) state
+  cmdline/sboot/lock/PMT unit, (7) verifikasi ekor slot
+  donor/BROM, (8) bedah offline bahan baru system/vendor
+  sah + log UART. DeepSeek max konsisten terkuat; Gemini
+  angka benar label cacat; Groq+Lightning 429 nol suara.
+  Token DeepSeek panel18 tercatat 50.206; kumulatif
+  684.103.
+- **Lapangan tidak berubah:** bukti Phoenix gagal (error
+  persis + tahap gagal + identitas DA + capture ada/tidak +
+  keadaan HP) langkah pertama; lalu satu boot terencana
+  cek LK hanya 6 command baca murni (hindari combo
+  VolUp+VolDown yang mengalihkan pin USB ke UART); uji
+  TXWIN/DA1 hanya donor sesudahnya. Jangan stream ke unit
+  brick. Free unbrick BELUM tercapai.
+
+## BRUTAL PUTARAN 19 — seclib-asn1/da1-da2-sisa/recovery-vendor/lateral/panel/platform (29 Des 2026)
+
+Laporan: reports/2026-12-29/brutal19-{seclib-asn1,
+da1-da2-sisa,recovery-vendor,lateral,panel,platform}.md.
+Transkrip mentah panel (`panel19-raw/`) dikecualikan dari
+repo. Pemilik unit brick dianonimkan di semua laporan;
+binary firmware tidak masuk repo (hash + metadata saja).
+**Free unbrick BELUM tercapai** — tidak ada cara unbrick
+gratis baru yang terbukti putaran ini; empat sudut bedah
+tertutup sebagai peta, satu ekor tak-terkuantifikasi baru
+(H_hwinit) terdaftar, platform nol material baru, panel
+atas brutal19 tidak menggeser titik.
+
+- **Seclib ASN.1/DER + RSA internal — nol host-taint
+  pra-auth** (brutal19-seclib-asn1.md): pengecualian
+  brutal11 §8 / brutal16 §11 tertutup. Satu-satunya
+  permukaan seclib yang bisa diumpan host sebelum auth
+  adalah sig DA preloader (tanpa ASN.1, PSS ketat) dan
+  ciphertext SLA DA2 (OAEP, sudah bersih). Parser ASN.1
+  yang cacat hanya terjangkau dari storage (cert-chain
+  preloader saat boot) atau host pasca-SLA (image/ext-sig
+  DA2 sesudah otorisasi server berbayar) — bukan pintu
+  free-unbrick unit locked preloader `0x2000` + DA2 SLA
+  internal. Cacat nyata kelas sama di kedua binary
+  (codebase seclib yang sama): desinkronisasi TBS ↔
+  ekstraksi OID kelas CVE-2025-20730 berlaku juga di DA2
+  (brutal16 belum menandainya eksplisit), panjang DER
+  tanpa batas, offset payload GFH `[hdr+0x34]` tanpa cek
+  ≤ total. Semuanya taint storage/pasca-SLA, nol titik.
+- **DA1 pra-registry + isi handler DA2 pasca-SLA — ekor
+  H_hwinit, set_rsc_info pasca-SLA**
+  (brutal19-da1-da2-sisa.md): main DA1 `0x201700`
+  menjalankan sync, environment setting, dan
+  `cmd_set_hw_init_parameter` sebelum registrasi perintah
+  `0x20A018` dan dispatcher `0x2031FC` — permukaan
+  pra-SLA DA1 bukan hanya 21 handler terdaftar. Tahap
+  environment/hw_init terbukti host-recv pra-registry,
+  tetapi primitif kontrol + konsumen driver belum
+  terbukti (isi: konfigurasi sah host — log, project,
+  skip_erase_boot2, ufs_provision, dram bug-fix addr —
+  plus dua tepi kelas DoS `len_byte=0` dan heap
+  exhaustion); masuk sebagai ekor H_hwinit
+  tak-terkuantifikasi sejajar ΔE_rec, nol titik, jangan
+  dijumlah ke B|DA1. "228 fungsi luar closure" sebagian
+  besar driver varian + library bersama, library download
+  DA1 mati keterjangkauan. Kandidat kontrol pra-SLA lama
+  (boot_to wrap `0x20233C`) tetap satu-satunya, penilaian
+  brutal8/9 tidak berubah. Pasca-SLA, `set_rsc_info`
+  `0x6A34` melemahkan policy img_auth secara nyata:
+  menulis 256 byte ke offset pilihan host di partisi
+  bernama mana pun yang ditemukan pir, tanpa cek policy
+  `0x11BEC`, hanya cek `offset < size` bukan
+  `offset+0x100 <= size`, dapat diulang per potongan —
+  bukan bypass SLA, tetap butuh sesi SLA, nol titik U,
+  nilai persistence saja bila SLA sudah dibayar. Dynamic
+  partition map + sparse parser terikat bounds;
+  OTP/eFuse/cert/UFS-config pasca-SLA kemampuan sah sesi
+  SLA; tidak ada penulis global sensitif (lock, policy
+  table, latch SLA) di band handler.
+- **Recovery sisa + modul vendor/DTB — nol rantai**
+  (brutal19-recovery-vendor.md): tidak ada rantai baru ke
+  tulis partisi tanpa signature. Semua parser sisa yang
+  dibedah berada pasca whole-file signature paket, taint
+  state persisten dari OTA sah sebelumnya, atau taint
+  host/SD sempit dengan cek rentang terbukti di instruksi.
+  Crash/leak parser bukan rantai — hasil maksimal terbukti
+  crash proses recovery/minadbd, reboot, atau baca-oracle
+  terbatas. Modul vendor 0/197 signed tetapi loader hanya
+  ramdisk bertanda tangan — nol jalur muat host. Peta
+  tertutup, nol titik.
+- **Lateral — nol baru** (brutal19-lateral.md): sudut tak
+  terpikirkan (SCP/TEE/eSIM/RTC/OAEP-oracle dan inventaris
+  lateral lama brutal4/7/8/9/16) mati gerbang/target;
+  grep anti-daur-ulang atas seluruh ledger brutal sebelum
+  klaim baru; klaim vendor tanpa log unit gugur eksplisit.
+  Nol rantai free end-to-end baru, nol titik.
+- **Platform publik — nol material baru**
+  (brutal19-platform.md): sisir live 29 Des ±22:18–22:25
+  WIB sejak cutoff brutal18 (±21:20 WIB) tidak menemukan
+  material yang menggerakkan vonis. Nol log BROM 0x0003
+  MT6833 Transsion, nol TXWIN/EP0-overflow baru, nol
+  PoC/patch-diff CVE-2026-68669, nol DA/auth bocor baru,
+  nol dump BootROM MT6833. Batas cakupan: sebagian batch
+  fetch primer (HalabTech, telegramindex) kedaluwarsa/
+  gagal dan tidak diulang sesi ini — celah cakupan, bukan
+  bukti isi.
+- **Panel R1+R2+R3 atas brutal19 — titik tetap**
+  (brutal19-panel.md): empat sudut nol titik, satu ekor
+  baru H_hwinit di luar titik/rumus/rentang sejajar
+  ΔE_rec. Koordinator: kontrol K 5,85% [2,8–10,1 joint],
+  unbrick gratis U 0,44% [0,1–1,7 joint envelope longgar;
+  komponen tertulis maks 1,525%, selisih envelope bukan
+  penampung ekor; jangan kutip presisi], persis panel18.
+  Sisa gerbang hidup persis panel18 + H_hwinit: TXWIN
+  gerbang HW akumulasi paket donor; wrap DA1 gerbang
+  decode DRAM/DMA/chunk/isi dinamis donor; hw_init
+  gerbang primitif+konsumen driver; ekor recovery ΔE_rec
+  urut UVC host > .map > exFAT > HID > GPT gugur (union,
+  bukan jumlah); permukaan kondisional pasca-SLA termasuk
+  set_rsc_info tanpa policy dan desync ASN.1 (semua
+  pasca-SLA/storage, nol U). Urutan penentu: (1) bukti
+  tahap+identitas DA sesi berbayar gagal + capture EMSG
+  ada/tidak, (2) donor segenerasi/uji DA2023, (3) satu
+  boot LK baca murni/observasi recovery, (4) decode
+  DRAM/DMA/chunk wrap donor, (5) tuntas konsumen
+  hw_init/environment offline, (6) uji host donor TXWIN +
+  UVC/HID, (7) state cmdline/sboot/lock/PMT unit,
+  (8) bedah offline bahan baru + log UART. Suara panel
+  tipis (DeepSeek penuh; Groq/Gemini/OpenRouter 429 nol
+  suara — nol suara bukan dukungan/penolakan); 7 rantai
+  spekulatif model lemah semua gugur taint/aritmetika
+  sesudah verifikasi balik ke laporan. Token DeepSeek
+  panel19 tercatat 98.188 + R3 kosong; kumulatif 782.291
+  + R3.
+- **Lapangan tidak berubah:** bukti sesi berbayar gagal
+  (error persis + tahap gagal + identitas DA + capture
+  ada/tidak + keadaan HP) langkah pertama; lalu satu boot
+  terencana cek LK hanya command baca murni (hindari combo
+  VolUp+VolDown yang mengalihkan pin USB ke UART); uji
+  TXWIN/DA1 hanya donor sesudahnya. Jangan stream ke unit
+  brick. Free unbrick BELUM tercapai.
+
+## BRUTAL PUTARAN 20 — hwinit-konsumen/seclib-isi/txwin-endgame/lk-sisa/panel/platform (29 Des 2026)
+
+Laporan: reports/2026-12-29/brutal20-{hwinit-konsumen,
+seclib-isi,txwin-endgame,lk-sisa,panel,platform}.md.
+Transkrip mentah panel (`panel20-raw/`) dikecualikan dari
+repo. Pemilik unit brick dianonimkan di semua laporan;
+binary firmware tidak masuk repo (hash + metadata saja).
+**Free unbrick BELUM tercapai** — tidak ada cara unbrick
+gratis baru yang terbukti putaran ini; ekor H_hwinit
+melemah, endgame TXWIN terpetakan ke target seccfg/flag
+DA, LK dan platform nol, panel atas brutal20 tidak
+menggeser titik.
+
+- **Konsumen hw_init/environment DA1 — sah/mati, H
+  melemah** (brutal20-hwinit-konsumen.md): tidak ditemukan
+  primitif host pra-registry baru. Field yang terbukti
+  konsumennya adalah konfigurasi sah (log_level,
+  log_channel, system_os, skip_erase_boot2, project type);
+  ufs_provision, project struct selain `+0x14`, charger
+  param, dan dram bug-fix addr tampak mati (tidak ada
+  pembaca langsung DA1/DA2). Bukti ini melemahkan ekor
+  H_hwinit brutal19, tetapi belum menolakkannya mutlak:
+  celah struct-escape/ops (blx, DRAMC/PMIC) belum
+  tertutup. Nol titik.
+- **Isi seclib — HW, e=65537** (brutal20-seclib-isi.md):
+  tidak ada kompresor SHA-256 SW dan tidak ada bignum RSA
+  SW di jalur seclib preloader/DA2-PSS; keduanya wrapper
+  ke engine kripto HW yang sama. Eksponen RSA tetap
+  65537 (`0x10001`) di kedua binary; modulus HW tanpa
+  validasi SW tidak terjangkau host pra-auth (taint
+  storage/pasca-SLA). Pengecualian brutal19 §10 tertutup,
+  vonis pra-auth/pasca-SLA tidak berubah. Nol titik.
+- **TXWIN endgame — picachu mati, seccfg+flag DA rantai
+  teoritis kode bersyarat HW**
+  (brutal20-txwin-endgame.md): vtable picachu `0x2768A4`
+  mati sebagai target endgame — konsumen dispatch hanya
+  di jalur boot sesudah handshake gagal/timeout, dan
+  setter menimpa balik pointer itu sebelum dispatch
+  pertama. Rantai teoritis ada di level kode untuk dua
+  gerbang verifikasi: pointer struct seccfg `0x2769D0`
+  (paket 8, dibaca dispatcher DA-verify dan boot
+  img-auth sesudah jendela EP0) dan flag DA-verified
+  (di luar paket 6–8, dibaca gerbang jump DA). Tidak ada
+  target yang secara kode membuka SLA, dan tidak ada
+  flag yang membuka storage. Semua bersyarat gerbang HW
+  yang sama: akumulasi bulk pra-handshake dan tulis EP0
+  belum uji perangkat. Nol titik baru.
+- **LK sisa — nol** (brutal20-lk-sisa.md): tidak ada
+  host-taint pra-auth baru di luar ledger. Parser
+  fastboot dalam berbatas keras; env para/FDT/logo/
+  SSPM/MCUPM storage-taint atau tidak ada loader-nya di
+  LK — storage-taint bukan tuas dari locked. Nol titik.
+- **Platform publik — nol** (brutal20-platform.md):
+  sisir live 29 Des ±23:06–23:15 WIB sejak cutoff
+  brutal19 (±22:25 WIB) tidak menemukan material yang
+  menggerakkan vonis. Nol log BROM 0x0003 MT6833
+  Transsion, nol TXWIN/EP0-overflow baru, nol
+  PoC/patch-diff CVE-2026-68669, nol DA/auth bocor baru,
+  nol dump BootROM MT6833. Nol titik.
+- **Panel R1+R2+R3 atas brutal20 — titik tetap**
+  (brutal20-panel.md): koordinator kontrol K 5,85%
+  [2,8–10,1 joint], unbrick gratis U 0,44% [0,1–1,7
+  joint envelope longgar], persis panel19; H_hwinit
+  melemah, belum nol, tetap di luar titik/rumus/rentang.
+  Sisa gerbang hidup persis panel19 dengan target
+  endgame TXWIN seccfg/flag DA (bukan picachu, bukan
+  SLA/storage). Suara panel tipis (DeepSeek penuh,
+  GPT-OSS R1 diagnostik, tiga lainnya nol suara — nol
+  suara bukan dukungan/penolakan).
+- **Lapangan tidak berubah:** bukti sesi berbayar gagal
+  (error persis + tahap gagal + identitas DA + capture
+  ada/tidak + keadaan HP) langkah pertama; lalu donor
+  segenerasi/uji DA2023; satu boot LK baca murni; decode
+  DRAM/DMA/chunk wrap donor; uji host donor TXWIN +
+  UVC/HID. Jangan stream ke unit brick. Free unbrick
+  BELUM tercapai.
+
+## BRUTAL PUTARAN 21 — da-generasi/kernel-modul/panel/platform/preloader-dispatcher/txwin-verifikasi (29–30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal21-{da-generasi,
+kernel-modul,panel,platform,preloader-dispatcher,
+txwin-verifikasi}.md. Transkrip mentah panel
+(`panel21-raw/`) dikecualikan dari repo. Pemilik unit
+brick dianonimkan di semua laporan; binary firmware
+tidak masuk repo (hash + metadata saja).
+**Free unbrick BELUM tercapai** — tidak ada cara unbrick
+gratis baru yang terbukti putaran ini; signer DA
+2023=2024 terputus offline, endgame TXWIN menyempit ke
+satu pointer + satu flag, satu primitif OOB-read baru
+kelas info-leak/DoS, kernel nol, panel praktis tidak
+menggeser titik.
+
+- **Signer DA2023 = DA2024, K2, g_eff 0,561**
+  (brutal21-da-generasi.md): koreksi brutal11/12 —
+  generasi signer terputus offline dan jawabannya SAMA.
+  Kunci publik verifikasi D7 compiled-in di preloader
+  acuan (modulus 256 B K2 di VA `0x2684E8`); DA1+DA2
+  pasangan Dec-2023 dan Nov-2024 keempatnya lolos
+  RSA-PSS di bawah K2 yang sama. Skenario rotasi signer
+  2023–2024 mati; pasangan 2023 bukan kandidat kedua —
+  D7 menerima 2023 iff menerima 2024. Satu bit tersisa:
+  K2 unit brick sama dengan K2 acuan atau tidak.
+  Panel21: g2024 = g_eff = 0,561.
+- **TXWIN — satu pointer + satu flag**
+  (brutal21-txwin-verifikasi.md): rantai brutal20
+  terkonfirmasi di level kode, endgame menyempit ke
+  satu pointer seccfg `0x2769D0` (dua field) + satu
+  flag byte DA-verified `0x272158`. D4 keluar dari
+  daftar target keputusan. DA unsigned diterima bila
+  field `+0=0` (tinggi di level kode); tercapainya via
+  TXWIN belum terbukti — penentu tetap gerbang HW donor
+  dan bukti lapangan.
+- **GET_DESCRIPTOR OOB leak — primitif baru pra-auth**
+  (brutal21-preloader-dispatcher.md): `GET_DESCRIPTOR`
+  tipe string tidak mengecek indeks string; idx ≥6
+  (tabel sah 0–5) membaca .data/GOT sesudah tabel
+  sebagai pointer sumber — OOB read/crash pra-handshake,
+  kelas info-leak/DoS (≤255 B per request). Bukan tulis,
+  bukan auth/SLA/storage, tidak membuka DA. Dispatcher
+  24 cmd terkonfirmasi lengkap, tidak ada cmd tersembunyi.
+- **Kernel/modul — nol** (brutal21-kernel-modul.md):
+  inventaris 189 modul `modules.load.recovery` tuntas;
+  tidak ada modul filesystem/HID/usb-storage/UVC
+  (parser kelas itu built-in GKI), 0/189 bertanda tangan,
+  CFI aktif. CVE publik yang cocok ke modulnya sendiri
+  hampir nol yang hidup. Nol titik.
+- **Platform publik — nol** (brutal21-platform.md):
+  sisir live 29 Des ±23:47–23:55 WIB sejak cutoff
+  brutal20 tidak menemukan material yang menggerakkan
+  vonis. Nol titik.
+- **Panel R1+R2+R3 atas brutal21 — titik praktis tetap**
+  (brutal21-panel.md): koordinator kontrol K 5,93%
+  [2,8–10,1 joint] (naik +0,08pp artefak koreksi
+  aritmetika jangkar), unbrick gratis U 0,44%
+  [0,1–1,7 joint envelope longgar], persis panel20.
+- **Lapangan tidak berubah:** bukti sesi berbayar gagal
+  (error persis + tahap gagal + identitas DA + capture
+  ada/tidak + keadaan HP) langkah pertama; lalu donor
+  segenerasi; satu boot LK baca murni; uji host donor
+  TXWIN. Jangan stream ke unit brick. Free unbrick
+  BELUM tercapai.
+
+## BRUTAL PUTARAN 22 — k1k2-oracle/kernel-usb/ep0-leak/agent-team/panel/platform (30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal22-{k1k2-oracle,
+kernel-usb,ep0-leak,agent-team,panel,platform}.md.
+Transkrip mentah panel/agent (`panel22-raw/`,
+`brutal22-raw/`, `brutal22-work/`) dikecualikan dari
+repo. Pemilik unit brick dianonimkan di semua laporan;
+binary firmware tidak masuk repo (hash + metadata saja).
+**Free unbrick BELUM tercapai** — tidak ada cara unbrick
+gratis baru yang terbukti putaran ini; label kunci DA2
+terkoreksi, kernel USB mati dua lapis, leak EP0 bukan
+oracle K2, second opinion agent mengonfirmasi rantai
+TXWIN, panel tidak menggeser titik.
+
+- **K1/K2 oracle — koreksi label brutal21**
+  (brutal22-k1k2-oracle.md): K2 hanya hidup di preloader
+  P661N; K1 adalah kunci root image Transsion lintas
+  chip. Modulus SLA/EMSG DA2 2023 = 2024 byte-identik;
+  yang berotasi 2023→2024 adalah modulus OEM cert1-root
+  (2023 M23, 2024 = K1), bukan kunci SLA. Satu bit
+  tersisa tetap: K2 unit brick sama dengan K2 acuan
+  atau tidak.
+- **Kernel USB — mati** (brutal22-kernel-usb.md): lead
+  composite wIndex mati di Image 5.10.209 (FunctionFS
+  tanpa `get_alt`, `ffs_func_set_alt` memask `&0xff`);
+  USB-audio CVE kelas OOB-read gerbang host, bukan
+  tulis. Nol titik.
+- **EP0 leak — bukan oracle K2/seccfg/flag**
+  (brutal22-ep0-leak.md): dari 250 kata idx 6–255 hanya
+  20 menunjuk image/SRAM, nol menunjuk BSS; K2, seccfg,
+  dan flag DA tidak terbaca lewat jalur ini. Nilai
+  maksimal fingerprint layout/kode bersyarat. Nol titik.
+- **Second opinion agent team — rantai TXWIN utuh**
+  (brutal22-agent-team.md): dua agent lokal independen
+  mengonfirmasi rantai kode brutal20/21 (DMA RX tanpa
+  clamp, penulis tunggal seccfg, flag tanpa clear, nol
+  reset/barrier), nol target/konsumen baru; korupsi
+  perantara antar-paket + caller IRQ jadi pertanyaan
+  terbuka berikutnya. Peluang relatif TETAP.
+- **Platform publik — nol** (brutal22-platform.md):
+  sisir live 30 Des ±01:21–01:30 WIB sejak cutoff
+  brutal21 tidak menemukan material yang menggerakkan
+  vonis. Nol titik.
+- **Panel R1+R2+R3 atas brutal22 — titik tetap**
+  (brutal22-panel.md): koordinator kontrol K 5,93%
+  [2,8–10,1 joint], unbrick gratis U 0,44%
+  [0,1–1,7 envelope longgar], persis panel21.
+
+## BRUTAL PUTARAN 23 — txwin-perantara/rs4-mt6768/panel/platform (30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal23-{txwin-perantara,
+rs4-mt6768,panel,platform}.md. Transkrip mentah panel
+(`panel23-raw/`) dikecualikan dari repo. Pemilik unit
+brick dianonimkan; binary
+firmware tidak masuk repo (hash + metadata saja).
+**Free unbrick BELUM tercapai** — peluang TXWIN TURUN:
+akumulasi antar-paket tidak bertahan di kode acuan;
+blob signer RS4 tetap kandidat belum terverifikasi.
+
+- **TXWIN perantara — akumulasi tidak bertahan,
+  peluang TURUN** (brutal23-txwin-perantara.md):
+  korupsi perantara bukan kendala nilai mustahil, tapi
+  di semua fase bulk OUT terbaca konsumen tty/poll-count
+  menyalin isi URB RX lalu menolkan offset RX sesudah
+  tiap paket; satu-satunya loop poll-tanpa-konsumen
+  (enumerasi pra-configured) tidak bisa menemukan
+  endpoint bulk. Rantai kode TXWIN→seccfg/flag tetap,
+  gerbang menyempit ke mekanisme handler-tanpa-konsumen
+  yang tidak ada di kode terbaca; sisa risiko perilaku
+  HW (count/FIFO/IRQ) belum uji perangkat. Keyakinan
+  sedang-tinggi.
+- **RS4/MT6768 — kandidat tetap, peta wrap generik**
+  (brutal23-rs4-mt6768.md): blob RS4 `fce5968b…` tetap
+  belum terverifikasi signer DA (nol DA MT6789 lokal
+  untuk uji PSS penentu); label sah "kandidat modulus
+  signer-DA RS4". Peta wrap DA1 MT6768 sekelas MT6833
+  (chunk penentu #49971/#49972 sama), relevansi ke
+  P661N nol sebagai jalur, tidak menggeser g.
+- **Platform publik — nol** (brutal23-platform.md):
+  sisir live 30 Des ±01:33–01:40 WIB sejak cutoff
+  brutal22 tidak menemukan material yang menggerakkan
+  vonis. Nol titik.
+- **Panel R1+R2+R3 atas brutal23 — A/K/U turun**
+  (brutal23-panel.md): A 1,8% → 0,05% [0,01–0,30],
+  koordinator kontrol K 5,93% → 4,26% [1,81–7,58
+  joint], unbrick gratis U 0,44% → 0,30% [mekanis
+  0,109–0,689; envelope longgar 0,1–1,5]; g, B|DA1,
+  L, R tidak bergerak. Sebab tunggal: akumulasi TXWIN
+  antar-paket runtuh di kode acuan; sisa A hanya
+  mekanisme HW di luar kode terbaca, didominasi count
+  paket oversized host-custom belum uji perangkat.
+- **Lapangan tidak berubah:** bukti sesi berbayar gagal
+  (error persis + tahap gagal + identitas DA + capture
+  ada/tidak + keadaan HP) langkah pertama; lalu donor
+  segenerasi. Jangan stream ke unit brick. Free
+  unbrick BELUM tercapai.
+
+## BRUTAL PUTARAN 24 — wrap-gerbang/otg-host/panel/platform (30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal24-{wrap-gerbang,
+otg-host,panel,platform}.md. Transkrip mentah panel
+(`panel24-raw/`) dikecualikan dari repo.
+Pemilik unit brick dianonimkan; binary firmware tidak
+masuk repo (hash + metadata saja). **Free unbrick
+BELUM tercapai** — gerbang wrap DA1 menyusut dari
+empat menjadi satu perilaku HW donor-only; peta
+aktivasi host recovery tuntas bersyarat, peluang
+unbrick tidak digeser putaran ini.
+
+- **DA1 wrap — empat gerbang jadi satu**
+  (brutal24-wrap-gerbang.md): decode DRAM tertutup
+  bersyarat varian (semua varian P661N RAM ≥4 GiB);
+  I-cache tertutup dua arah (closure recv maks
+  1 line/set bila nyala; `ctrl_ram_test` mematikan
+  I+D-cache sehingga fetch sesudah timpa membaca byte
+  segar — membalik vonis brutal9 yang menutup jalur
+  fetch); chunk penyeberang `0xFFFFFFFF` menyatu ke
+  gerbang DMA gap. Satu-satunya gerbang HW tersisa:
+  perilaku QMU USB menulis ke BootROM/gap
+  tak-terpetakan (±32 chunk paparan) — selesai
+  done+actual atau hang tanpa done; hanya donor yang
+  bisa memutuskan. Keyakinan kontrol bersih naik ke
+  penilaian ±15–30% (dari ±5–10% brutal9; penilaian,
+  bukan ukur), probabilitas unbrick gratis keseluruhan
+  tidak digeser tanpa donor.
+- **Recovery OTG host — peta aktivasi tuntas
+  bersyarat** (brutal24-otg-host.md): satu-satunya
+  penulis `tran_otg_enable=1` tanpa userspace adalah
+  `tran_otg_probe`, syarat lengkap node DTBO
+  `tran,otg_fun` bind + device `tran,chg_fun`
+  ditemukan + kata boot-mode `atag,boot[2] != 0`;
+  prop/init/module-param/menu-state negatif tuntas;
+  konsumen gerbang hanya `extcon-mtk-usb.ko` dan
+  `tcpc_class.ko`. Nilai boot-mode recovery=2 dugaan
+  kuat bersyarat (enum MTK), penulis `atag,boot` di LK
+  belum ter-xref dan bukti perangkat nol — bukan
+  terbukti menyala, peluang unbrick tidak berubah.
+- **Platform publik — nol** (brutal24-platform.md):
+  sisir live 30 Des ±01:49–01:50 WIB sejak cutoff
+  brutal23 tidak menemukan material yang menggerakkan
+  vonis. Nol titik.
+- **Panel R1+R2+R3 atas brutal24 — B|DA1/K/U naik**
+  (brutal24-panel.md): B|DA1 7,5% [5–10] → 20%
+  [10–30]; koordinator kontrol K 4,26% → 11,26%
+  [3,61–22,13 joint]; unbrick gratis U 0,30% → 0,53%
+  [mekanis 0,167–1,160; envelope longgar 0,1–1,9];
+  A, g, L, R tidak bergerak, OTG Δ0 numerik. Sebab
+  tunggal: gerbang wrap DA1 menyusut empat menjadi
+  satu perilaku QMU. Penentu berikutnya: bukti sesi
+  berbayar gagal (bit g+R), lalu uji donor segenerasi
+  QMU gap/ROM done-vs-hang + sesi ram_test.
+- **Lapangan tidak berubah:** bukti sesi berbayar
+  gagal (error persis + tahap gagal + identitas DA +
+  capture ada/tidak + keadaan HP) langkah pertama;
+  lalu donor segenerasi. Jangan stream ke unit brick.
+  Free unbrick BELUM tercapai.
+
+## BRUTAL PUTARAN 25 — qmu-decerr/atag-boot/panel/platform (30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal25-{qmu-decerr,
+atag-boot,panel,platform}.md. Transkrip mentah panel
+(`panel25-raw/`) dikecualikan dari repo.
+Pemilik unit brick dianonimkan; binary firmware tidak
+masuk repo (hash + metadata saja). **Free unbrick
+BELUM tercapai** — cabang hang-bus QMU praktis gugur
+dan discard+done jadi cabang paling mungkin, tetapi
+stop-tanpa-done tetap hidup; rantai boot-mode
+recovery→OTG enable tertutup sampai instruksi di
+acuan. Keduanya belum bukti perangkat. Panel menaikkan
+B|DA1/K/U moderat; platform nol material baru.
+
+- **QMU DECERR — hang bus gugur, discard condong,
+  stop tetap hidup** (brutal25-qmu-decerr.md):
+  interconnect kelas ini menjawab alamat tak-terdecode
+  dengan DECERR (default slave) dan ROM slave terpetakan
+  menolak/mengabaikan tulis, jadi "tidak ada yang
+  menjawab bus" cabang paling tidak mungkin. Persoalan
+  bergeser: QMU mengabaikan BRESP error lalu
+  menyelesaikan GPD, atau berhenti seperti error RX yang
+  dikenalnya. Taksonomi error QMU driver resmi hanya
+  checksum/length/ZLP, nol bit bus-error — bukti publik
+  condong abaikan/discard, filosofi stop-bukan-skip
+  menjaga cabang stop senyap. Penilaian (bukan ukur):
+  done+actual penuh/discard ±55–75%, QMU
+  stop/exception tanpa done ±20–40%, done parsial <5%,
+  interconnect tanpa respons <5%. Gerbang tidak
+  tertutup; penentu tetap donor.
+- **Atag boot — rantai recovery→OTG tertutup di
+  acuan** (brutal25-atag-boot.md): `atag,boot` ditulis
+  LK sebagai `{3, 0x41000802, g_boot_mode, storage_type}`
+  ke `/chosen`; recovery partisi (BCB `boot-recovery`,
+  tombol, meta-info `PLPL` mode 2) memberi
+  `g_boot_mode=2` tiga jalur instruksi, memenuhi syarat
+  `tran_otg_probe` menulis `tran_otg_enable=1` asal node
+  DTBO bind + `tran,chg_fun` ada. Overlay DTBO acuan
+  terverifikasi tuntas (59 fragment, nol label fixup
+  hilang, node `tran_battery`/`tran_otg` ada; DTBO a/b
+  overlay identik, beda hanya metadata AVB). Nuansa:
+  `fastboot boot` image recovery menimpa mode 0, host
+  OTG mati di skenario itu. Belum terbukti: kesamaan
+  LK/DTBO/BCB unit brick, probe runtime, konflik
+  gadget vs host. Peluang unbrick tidak dinaikkan.
+- **Platform publik — nol** (brutal25-platform.md):
+  sisir live 30 Des ±02:21–02:23 WIB sejak cutoff
+  brutal24 tidak menemukan material yang menggerakkan
+  vonis. Nol titik.
+- **Panel R1+R2+R3 atas brutal25 — B|DA1/K/U naik
+  moderat** (brutal25-panel.md): B|DA1 20% [10–30] →
+  27% [14–38]; K 11,26% → 15,19% [5,05–27,96 joint];
+  U 0,53% → 0,65% [mekanis 0,214–1,349; envelope
+  longgar 0,1–2,0]; L 0,13% [0,02–0,40] Δ0. Sebab
+  tunggal: p(QMU lolos) 0,30 [0,15–0,45] → 0,40
+  [0,22–0,58], kredit parsial atas taksonomi error
+  `mtu3_qmu` yang dibaca utuh, bukan adopsi cabang
+  discard+done 55–75% secara penuh. A, g, R, S/Q Δ0;
+  OTG Δ0 numerik. Penentu berikutnya tetap donor
+  segenerasi + bukti sesi berbayar gagal.
+- **Lapangan tidak berubah:** bukti sesi berbayar
+  gagal (error persis + tahap gagal + identitas DA +
+  capture ada/tidak + keadaan HP) langkah pertama;
+  lalu donor segenerasi. Jangan stream ke unit brick.
+  Free unbrick BELUM tercapai.
+
+## BRUTAL PUTARAN 26 — da2-sisa/emsg-replay/panel/platform (30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal26-{da2-sisa,
+emsg-replay,panel,platform}.md. Transkrip mentah
+panel (`panel26-raw/`) dikecualikan dari repo.
+Pemilik unit brick dianonimkan; binary firmware tidak
+masuk repo (hash + metadata saja). **Free unbrick
+BELUM tercapai** — permukaan DA2 kini tuntas sampai
+isi handler sisa dan tidak ada pelemah policy kedua;
+syarat replay EMSG terenumerasi tuntas menurut kode,
+tetapi bahannya (capture seunit) belum diketahui ada.
+Keduanya belum bukti perangkat, peluang tidak
+digeser putaran ini.
+
+- **DA2 sisa — registry tuntas, nol handler
+  tersembunyi** (brutal26-da2-sisa.md): registrasi
+  hanya dari dua registry; pra-SLA persis 7 entri
+  (4 devctrl hidup 0x40013/0x2000B/0x2000C/0x40016,
+  nol baca/tulis partisi/register pra-SLA);
+  pasca-SLA efektif 12 major + 28 devctrl. Isi sisa
+  yang di brutal14 hanya nama/kelas kini dibedah.
+  Nol penulis global sensitif dari handler mana pun;
+  pelemah policy di dalam sesi tetap `set_rsc_info`
+  brutal19, tidak ada yang kedua sekelas. Handler
+  baca/tulis register dan `set_update_fw` lebih mati
+  dari catatan brutal14 (allowlist kosong; validator
+  stub selalu gagal).
+- **EMSG replay — syarat kode tuntas, bahan belum
+  ada** (brutal26-emsg-replay.md): EMSG sah untuk
+  HRID[0:8] unit itu, tertangkap utuh byte+panjangnya,
+  di sesi DA2 yang belum ter-latch sesudah `0x40013`
+  di sesi yang sama, pada DA2 bermodulus SLA yang
+  sama — perlu dan (menurut kode) cukup. Random sesi,
+  waktu, expiry, counter, model, dan versi DA
+  eksplisit bukan syarat; satu percobaan SLA per sesi
+  (gagal melatch, ulang sesi dari awal, bukan lockout
+  permanen). Belum diketahui ada capture EMSG unit
+  target, format sesi berbayar persis belum teramati,
+  replay belum diuji di perangkat — R tidak digeser.
+  Paket bukti capture minimum + matriks keputusan
+  offline dirinci di laporan.
+- **Platform publik — nol** (brutal26-platform.md):
+  sisir live 30 Des ±02:53–02:55 WIB sejak cutoff
+  brutal25 tidak menemukan material yang menggerakkan
+  vonis. Nol titik.
+- **Panel R1+R2+R3 atas brutal26 — Δsemua 0 persis**
+  (brutal26-panel.md): K 15,19% [5,05–27,96 joint]
+  Δ0, U 0,65% [mekanis 0,214–1,349; envelope longgar
+  0,1–2,0] Δ0, R 0,03% [0–0,15] Δ0; A/g/B|DA1/B/E/L
+  Δ0. Brutal26 menutup permukaan DA2 dan menajamkan
+  syarat EMSG, bukan menggeser probabilitas; gerbang
+  dominan tetap g×QMU dan bahan capture seunit.
+- **Lapangan tidak berubah:** bukti sesi berbayar
+  gagal (error persis + tahap gagal + identitas DA +
+  capture ada/tidak + keadaan HP) langkah pertama;
+  lalu donor segenerasi. Jangan stream ke unit brick.
+  Free unbrick BELUM tercapai.
+
+## BRUTAL PUTARAN 27 — da1-dispatcher/lk-dump/panel/platform (30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal27-{da1-dispatcher,
+lk-dump,panel,platform}.md. Pemilik unit brick
+dianonimkan; binary firmware tidak masuk repo (hash +
+metadata saja). **Free unbrick BELUM tercapai** —
+dispatcher/devctrl DA1 tuntas offline dengan satu jebakan
+latch error yang mengikat urutan sesi, dan oracle baca LK
+locked terpetakan persis termasuk lubangnya. Keduanya
+belum bukti perangkat; panel hanya menggeser p(sesi).
+
+- **DA1 dispatcher — tuntas, latch error jebakan sesi**
+  (brutal27-da1-dispatcher.md): registry tunggal 22 entri
+  (7 major + 15 devctrl termasuk 2 sentinel), nol
+  registrasi kondisional/handler tersembunyi. Handler
+  yang return status `0xCxxxxxxx` (selain kode tak dikenal
+  `0xC0010003/4`) melatch sesi permanen — sesudah itu
+  `boot_to`/`ram_test`/`init_dram` ditolak `0xC0010001`
+  sebelum handler jalan, nol penulis pembersih latch di
+  binary. Jadi ram_test gagal range (`0xC004000B`) atau
+  pattern (`0xC004000A`) meracuni sesi, bukan bisa diulang
+  di sesi sama; percobaan pertama harus lolos. Syarat
+  range bisa dihindari total: `dram_size` masih 0 sebelum
+  `cmd_init_dram` sukses dan start=size=0 lolos validasi
+  terhadap dram_size berapa pun termasuk 0, pattern
+  nol-byte tidak menyentuh DRAM, return 0 — `init_dram`
+  bukan syarat ram_test/boot_to dan melewatinya
+  menghilangkan satu sumber error pelatch. Cache-off+MMU
+  ram_test pertama permanen dalam sesi (cache-on nol
+  caller). Usulan masukan panel (penilaian laporan, bukan
+  adopsi): p(sesi) 0,90 → 0,95 [0,85–0,99]. Sisa penentu
+  jalur B kembali ke QMU gap/ROM dan g signer, bukan
+  dispatcher.
+- **LK `oem dump` — seccfg utuh bisa, misc/GPT tidak**
+  (brutal27-lk-dump.md): allowlist 27 pointer/25 unik
+  terdecode ulang cocok brutal11; 24 teresolusi ke entri
+  partisi LK (termasuk `preloader` → entri sintetik slot
+  aktif), 1 entri mati nama `vendor_bootmd1img` (tidak ada
+  di GPT sehat maupun sintetik). Nol bypass allowlist dari
+  bentuk argumen (strcmp persis, pemisah tepat 1 char,
+  suffix `_a/_b` ditolak, slot nonaktif hanya lewat
+  `set_active`+reboot yang menulis misc). `misc` (BCB +
+  bootctrl) dan GPT mentah tidak bisa di-dump; `seccfg`
+  justru bisa utuh. Alternatif baca di luar dump hanya
+  oracle sempit: `getvar` (nama/ukuran/tipe + snapshot
+  slot bootctrl + secure/unlocked), `oem lks` (1 bit state
+  seccfg), `flashing get_unlock_ability`, `oem
+  dump_pllk_log` + dump `expdb` (log parsial tak
+  terjamin), `oem get_socid`. Nol alternatif baca mentah
+  misc/GPT di 31 command locked; sisa inferensi layout
+  stok + oracle sempit itu.
+- **Platform publik — nol** (brutal27-platform.md):
+  sisir live 30 Des ±03:25–03:27 WIB sejak cutoff
+  brutal26 tidak menemukan material yang menggerakkan
+  vonis. Nol log BROM 0x0003 MT6833 Transsion, nol PoC
+  CVE-2026-68669 bernama repo selain repo riset sendiri.
+- **Panel R1+R2+R3 atas brutal27 — p(sesi) naik**
+  (brutal27-panel.md): p(sesi) 0,90 → 0,93 [0,85–0,99]
+  (adopsi sebagian usul bedah 0,95), B|DA1 27% → 28%
+  [14–39], K 15,19% → 15,75% [5,05–28,68 joint],
+  U 0,65% → 0,67%. A/g/QMU/kontrol/build/L/R Δ0;
+  gerbang dominan tetap g signer DA1 + QMU + capture R.
+- **Lapangan tidak berubah:** bukti sesi berbayar gagal
+  (error persis + tahap gagal + identitas DA + capture
+  ada/tidak + keadaan HP) langkah pertama; lalu donor
+  segenerasi. Jangan stream ke unit brick. Free unbrick
+  BELUM tercapai.
+
+## BRUTAL PUTARAN 28 — recovery-state/preloader-build/panel/platform (30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal28-{recovery-state,
+preloader-build,panel,platform}.md. Pemilik unit brick
+dianonimkan; binary firmware tidak masuk repo (hash +
+metadata saja). **Free unbrick BELUM tercapai** — tidak
+ada rantai baru dari recovery/sideload maupun build
+preloader lain lokal; panel Δ0 semua, platform nol
+material baru.
+
+- **Recovery menu/state + sideload — tertutup, satu
+  koreksi** (brutal28-recovery-state.md): tidak ada
+  rantai baru ke tulis partisi bebas/bypass signature.
+  Koreksi brutal24: menu recovery diam tidak selalu
+  `sys.usb.config=none` — bila `ro.debuggable` benar
+  atau verifiedbootstate `orange`, gadget `adb` terikat,
+  konflik peran FunctionFS vs OTG host pada musb-hdrc
+  belum teruji perangkat. Command minadbd 8/9 hanya
+  terdaftar pada rescue (`rescue-wipe`/`rescue-getprop`),
+  bukan sideload biasa; CNXN tanpa AUTH tapi dispatcher
+  tetap allowlist, bukan shell bebas. Socket recovery
+  lokal 1 byte `f`/`r` bukan permukaan host USB.
+- **Preloader build lain lokal — tuntas, nol jalur baru**
+  (brutal28-preloader-build.md): lokal tidak ada build
+  preloader Transsion MT6833 lain selain acuan 20250106
+  (slot A/B byte-identik di region TXWIN/dispatcher/K2).
+  Samsung A146P 2026: TXWIN tanpa clamp cap 0x400 baru
+  (patch CVE-2026-68669 belum terlihat), dispatcher
+  justru dipangkas keras tinggal 8 cmd. K2 tetap
+  eksklusif acuan P661N, nol di semua build lain sesi
+  ini. Bit-K2 hanya bisa dijawab bahan Transsion
+  pasca-20250106 atau uji perangkat.
+- **Platform publik — nol** (brutal28-platform.md):
+  sisir live 30 Des ±04:20–04:32 WIB, nol material baru
+  penggerak vonis sejak cutoff brutal27.
+- **Panel R1+R2+R3 — Δ0 semua** (brutal28-panel.md):
+  K 15,75% [5,05–28,68 joint] Δ0, U 0,67% [mekanis
+  0,214–1,372; envelope 0,1–2,0] Δ0, A/g/p(sesi)/B|DA1/
+  B/E/L/R Δ0.
+- **Lapangan tidak berubah:** bukti sesi berbayar gagal
+  (error persis + tahap gagal + identitas DA + capture
+  ada/tidak + keadaan HP) langkah pertama; lalu donor
+  segenerasi. Jangan stream ke unit brick. Free unbrick
+  BELUM tercapai.
+
+## BRUTAL PUTARAN 29 — DA generasi diff/Samsung dispatcher/panel/platform (30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal29-{da-generasi-diff,
+samsung-dispatcher,panel,platform}.md. Pemilik unit brick
+dianonimkan; binary firmware tidak masuk repo (hash +
+metadata saja). **Free unbrick BELUM tercapai** — pasangan
+DA 2023 tidak memberi keunggulan pra-SLA atas 2024, dan
+pemangkasan dispatcher Samsung tidak menutup TXWIN.
+
+- **DA 2023 vs 2024 — 2024 hardening, bukan gerbang baru**
+  (brutal29-da-generasi-diff.md): latch dispatcher identik
+  semantik di keempat binary, tidak bisa dibersihkan
+  (brutal27 berlaku persis); wrap `boot_to`/recv identik
+  (len host tanpa clamp, tujuan `0x40000000`, chunk DMA
+  `0xFC00`, hash DA2 tertanam memaku pasangan segenerasi,
+  silang 2023↔2024 gagal hash terukur). Kelebihan 2023
+  semua pasca-SLA (4 devctrl efektif ekstra) di balik
+  gerbang yang sama; satu-satunya beda wrap-kelas
+  pra-SLA (validasi ram_test `S+Z` 64-bit) mensyaratkan
+  init_dram sukses + pattern destruktif, bukan primitif
+  kontrol. Pasangan utama tetap 2024.
+- **Samsung A146P dispatcher — 24→8 cmd, TXWIN tetap**
+  (brutal29-samsung-dispatcher.md): pemangkasan
+  terkonfirmasi independen (8 cmd unik
+  `80/D5/D7/D8/E7/FC/FD/FE`); 16 cmd hilang termasuk
+  seluruh permukaan baca/tulis memori/PMIC/storage
+  pra-auth selain gerbang DA. Yang tidak berubah justru
+  penentu: gerbang `D7→D5`, jalur RX/EP0 TXWIN, cacat
+  indeks string GET_DESCRIPTOR — bukan bukti patch
+  CVE-2026-68669, tidak menutup lead TXWIN.
+- **Platform publik — nol** (brutal29-platform.md):
+  sisir live 30 Des ±04:51–04:53 WIB, nol material baru
+  penggerak vonis sejak cutoff brutal28.
+- **Panel R1+R2+R3 — Δ0 semua** (brutal29-panel.md):
+  K 15,75% [5,05–28,68 joint] Δ0, U 0,67% [mekanis
+  0,214–1,372; envelope 0,1–2,0] Δ0, A/g/p(sesi)/B|DA1/
+  B/E/L/R Δ0.
+- **Lapangan tidak berubah:** bukti sesi berbayar gagal
+  langkah pertama; lalu donor segenerasi. Jangan stream
+  ke unit brick. Free unbrick BELUM tercapai.
+
+## BRUTAL PUTARAN 30 — adbd recovery/panel/platform (30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal30-{adbd-recovery,
+panel,platform}.md. Unit brick anonim; binary firmware
+tidak masuk repo (hash + metadata saja). **Free unbrick
+BELUM tercapai** — tidak ada rantai adbd→tulis partisi
+untuk unit locked hijau.
+
+- **adbd recovery — tertutup berlapis**
+  (brutal30-adbd-recovery.md): gadget ADB tidak terikat
+  di cabang hijau; auth tetap wajib semua cabang acuan
+  (`ro.adb.secure=1`); orange ≠ root (drop uid 2000,
+  domain adbd/shell; root ditolak non-debuggable).
+  Temuan sempit: pola cacat CVE-2026-0073
+  (`EVP_PKEY_cmp` bukan-nol dianggap cocok) ada di
+  binary acuan, tapi mati dua gerbang sebelum tercapai
+  (gadget tak terikat + daftar kunci dikenal tak
+  terbaca). jdwp mati compiled-out; service
+  remount/backup/disable-verity mati exec (binary absen
+  ramdisk); loan/PayJoy bukan gerbang adbd.
+- **Platform publik — nol** (brutal30-platform.md):
+  sisir live 30 Des ±05:02–05:04 WIB; sudut
+  CVE-2026-0073 dicatat, tidak menggerakkan vonis.
+- **Panel R1+R2+R3 — Δ0 semua** (brutal30-panel.md):
+  K 15,75% Δ0, U 0,67% Δ0, A/g/p(sesi)/B|DA1/B/E/L/R
+  Δ0; ekor recovery menyempit kualitatif tanpa massa.
+- **Lapangan tidak berubah:** bukti sesi berbayar gagal
+  langkah pertama; lalu donor segenerasi. Jangan stream
+  ke unit brick. Free unbrick BELUM tercapai.
+
+## BRUTAL PUTARAN 31 — transport DA1/panel/platform (30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal31-{da1-transport,
+panel,platform}.md. Unit brick anonim; binary firmware
+tidak masuk repo (hash + metadata saja). **Free unbrick
+BELUM tercapai** — transport DA1 deterministik tanpa
+toleransi kesalahan; p(sesi) naik tipis, K/U Δ0.
+
+- **Transport/sesi DA1 pra-registry — tanpa toleransi**
+  (brutal31-da1-transport.md): tidak ada timeout, retry,
+  sequence, resync, atau drain; satu-satunya pemulihan
+  WDT 10 detik yang hidup selama pra-registry (host
+  lambat >±10 detik dari jump D5 = reset ke preloader).
+  Framing 12 B: magic salah/payload melebihi kapasitas
+  → error `0xC0010005/6`, payload tidak didrain, satu
+  desync meracuni aliran. Short-read diterima diam-diam
+  tapi priming hanya mereproduksi nilai pilihan host
+  sendiri — bukan primitif, hanya jebakan. Sisa p(sesi)
+  tinggal init platform/storage keadaan unit + QMU.
+- **Platform publik — nol** (brutal31-platform.md):
+  sisir live 30 Des ±05:27–05:28 WIB, nol material baru.
+- **Panel R1+R2+R3 — p(sesi) naik, K/U Δ0**
+  (brutal31-panel.md): p(sesi) 0,93 [0,85–0,99] → 0,94
+  [0,88–0,98]; B|DA1 28% [14–39] Δ0 (floor menyerap
+  produk), K 15,75% [5,05–28,68 joint] Δ0, U 0,67%
+  [mekanis 0,214–1,372; envelope 0,1–2,0] Δ0.
+- **Lapangan tidak berubah:** bukti sesi berbayar gagal
+  langkah pertama; lalu donor segenerasi. Jangan stream
+  ke unit brick. Free unbrick BELUM tercapai.
+
+## BRUTAL PUTARAN 32 — SELinux avtab/panel/platform (30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal32-{selinux-avtab,
+panel,platform}.md + brutal32-panel32-manifest.md
+(ringkasan/manifest teranonimkan anggota panel32;
+transkrip mentah panel32-raw dikecualikan dari repo).
+Unit brick anonim; binary firmware tidak masuk repo
+(hash + metadata saja). **Free unbrick BELUM tercapai**
+— avtab menutup inferensi terakhir rantai brutal30,
+bukan membuka jalur.
+
+- **avtab SELinux — shell nol akses block terbukti**
+  (brutal32-selinux-avtab.md): parse avtab biner
+  langsung (dua parser independen cocok 55.521/55.521
+  entri): shell uid 2000 tidak bisa
+  open/read/write/ioctl/append/map node block partisi
+  mana pun; satu-satunya allow ke target block hanya
+  `getattr`. Nol jalan memutar di policy: capability
+  shell kosong, nol transisi shell→su/root/recovery/
+  fastbootd, permissive_map kosong, bools/conditional
+  nol. Pembanding: recovery memang punya tulis semua
+  node dev_type, fastbootd subset per-partisi; bahkan
+  domain su tidak punya allow blk_file di avtab ini.
+- **Platform publik — nol** (brutal32-platform.md):
+  sisir live 30 Des ±06:11–06:15 WIB, nol material baru
+  penggerak vonis sejak cutoff brutal31.
+- **Panel R1+R2+R3 + anggota tambahan — Δ0**
+  (brutal32-panel.md, brutal32-panel32-manifest.md):
+  K 15,75% [5,05–28,68 joint] Δ0, U 0,67% [mekanis
+  0,214–1,372; envelope 0,1–2,0] Δ0, p(sesi) 0,94
+  [0,88–0,98] Δ0. Suara tambahan Δ0; satu dissent
+  gugur premis; kegagalan anggota tercatat di manifest
+  teranonimkan, transkrip mentah dikecualikan.
+- **Lapangan tidak berubah:** bukti sesi berbayar gagal
+  (error persis + tahap gagal + identitas DA + capture
+  ada/tidak + keadaan HP) langkah pertama; lalu donor
+  segenerasi. Jangan stream ke unit brick. Free unbrick
+  BELUM tercapai.
+
+## BRUTAL PUTARAN 33 — bahan baru signer/SLA/panel/platform (30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal33-{bahan-baru,panel,
+platform}.md + brutal33-panel33-manifest.md (ringkasan/
+manifest teranonimkan anggota panel33; transkrip mentah
+panel33-raw dikecualikan dari repo). Unit brick anonim;
+binary firmware tidak masuk repo (hash + metadata saja).
+**Free unbrick BELUM tercapai** — oracle RS4 tertutup,
+rotasi signer/SLA tetangga terbukti tidak terjadi, angka
+panel Δ0 semua.
+
+- **Bahan baru — oracle RS4 TERTUTUP, SLA tidak berotasi**
+  (brutal33-bahan-baru.md): DA MT6789 Transsion build
+  2025-06-13 (X6880, paket RU V1530 250613) diambil via
+  range-request publik kecil; DA1+DA2 lolos PSS persis
+  blob `fce5968b…` (slot sesudah-K1 preloader RS4 2024 +
+  X6880 20250613, byte-identik), gagal K1/K2 — jadi
+  `fce5968b…` = modulus signer DA MT6789 Transsion stabil
+  2024→2025, bukan K2. Modulus SLA DA2 MT6789 Jun-2025
+  byte-identik modulus SLA DA2 MT6833 2023/2024
+  (`4f1ef5b4…23937`); OEM cert root DA2 MT6789 = K1.
+  DA/preloader MT6833 pasca-20250106: dua kandidat belum
+  di tangan saat itu — X6711 `250219V833` (Drive publik,
+  kuota intermiten; dilanjut brutal34) dan LI9
+  `250805V933` (placeholder/members). Firmware P661N
+  pasca-V660: nol. Arah bukti mendukung, bukan
+  membuktikan, K2 unit brick = K2 acuan; g tidak digeser
+  laporan ini sendiri.
+- **Platform publik — nol** (brutal33-platform.md):
+  sisir live 30 Des ±06:49–06:51 WIB, nol material baru
+  penggerak vonis sejak cutoff brutal32; X6711/LI9/V660
+  listing tidak berubah saat itu.
+- **Panel R1+R2+R3 + anggota tambahan — Δ0 semua**
+  (brutal33-panel.md, brutal33-panel33-manifest.md):
+  g 0,561 Δ0, p(sesi) 0,94 [0,88–0,98] Δ0, K 15,75%
+  [5,05–28,68 joint] Δ0, U 0,67% [mekanis 0,214–1,372;
+  envelope 0,1–2,0] Δ0. Suara tambahan Δ0/gugur premis;
+  Qwen web + DeepSeek web belum ada jawaban (menunggu
+  browser utama), tidak dikarang; kegagalan anggota
+  tercatat di manifest teranonimkan, transkrip mentah
+  dikecualikan.
+- **Lapangan tidak berubah:** bukti sesi berbayar gagal
+  (error persis + tahap gagal + identitas DA + capture
+  ada/tidak + keadaan HP) langkah pertama; lalu donor
+  segenerasi. Jangan stream ke unit brick. Free unbrick
+  BELUM tercapai.
+
+## BRUTAL PUTARAN 34 — IPC avtab residual/X6711/panel/platform (30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal34-{ipc-x6711,panel,
+platform}.md + brutal34-panel34-manifest.md (ringkasan/
+manifest teranonimkan anggota panel34; transkrip mentah
+panel34-raw dikecualikan dari repo). Unit brick anonim;
+binary firmware tidak masuk repo (hash + metadata saja).
+**Free unbrick BELUM tercapai** — residual IPC shell
+tertutup, X6711 terkonfirmasi MT6833 tanpa DA, angka
+panel Δ0 semua.
+
+- **IPC residual — shell tertutup, adbd hanya 2-char**
+  (brutal34-ipc-x6711.md): socket nyata ramdisk recovery
+  hanya 4 (recovery/adbd/snapuserd/property_service);
+  shell uid2000 ditolak SELinux ke recovery socket
+  (nol write/connectto), binder/service_manager find
+  tanpa lawan hidup (servicemanager/hwservicemanager/
+  vold absen), vold/fastbootd/snapuserd/update_engine
+  tak terjangkau shell; property service satu-satunya
+  IPC shell hidup penuh, daftar set-prop terbatas tanpa
+  pembuka gadget/auth/root/partisi. Satu-satunya allow
+  nyata ke layanan recovery hidup milik domain adbd:
+  protokol 2-char recovery socket (`r`/`f` → aksi menu),
+  di belakang gerbang gadget+auth brutal30 yang sudah
+  mati untuk unit locked — bukan tulis partisi/wipe/
+  sideload.
+- **X6711 V833 — MT6833 terkonfirmasi, nol DA di paket**
+  (brutal34-ipc-x6711.md): kuota Drive pulih sebagian,
+  central directory + berkas kecil tertarik via
+  range-request publik; chip MT6833 fakta isi paket
+  (scatter/efuse CRC cocok), keraguan varian lain gugur
+  untuk paket ini. 46 entri lengkap: nol download_agent,
+  nol MTK_AllInOne_DA, nol *.auth — DA eksternal disebut
+  efuse tapi tidak disertakan, jadi paket ini tidak
+  memberi DA MT6833 pasca-2025; nilai tinggal preloader
+  (uji K2 keluarga) + scatter, isi preloader/scatter
+  belum terverifikasi sesi itu (kuota intermiten lagi).
+  Modulus sbc-pub-key efuse = K1, konsisten.
+- **Platform publik — nol** (brutal34-platform.md):
+  sisir live 30 Des ±07:35–07:37 WIB, nol material baru
+  penggerak vonis sejak cutoff brutal33; klaim blog UMT
+  v4.2 bertanggal 30 Des gugur tanpa log/MT6833.
+- **Panel R1+R2+R3 + anggota tambahan — Δ0 semua**
+  (brutal34-panel.md, brutal34-panel34-manifest.md):
+  g 0,561 Δ0, p(sesi) 0,94 [0,88–0,98] Δ0, K 15,75%
+  [5,05–28,68 joint] Δ0, U 0,67% [mekanis 0,214–1,372;
+  envelope 0,1–2,0] Δ0. Suara tambahan Δ0/dissent ε
+  gugur; Qwen web + DeepSeek web belum ada jawaban
+  (menunggu browser utama), tidak dikarang; kegagalan
+  anggota tercatat di manifest teranonimkan, transkrip
+  mentah dikecualikan.
+- **Lapangan tidak berubah:** bukti sesi berbayar gagal
+  (error persis + tahap gagal + identitas DA + capture
+  ada/tidak + keadaan HP) langkah pertama; lalu donor
+  segenerasi. Jangan stream ke unit brick. Free unbrick
+  BELUM tercapai.
