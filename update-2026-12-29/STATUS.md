@@ -2991,3 +2991,161 @@ berdiri (K 14,07% / U 0,62% / p(sesi) 0,94, Δ0).
   QMU; preloader X6711 V833 untuk bit K2 keluarga.
   Jangan stream ke unit brick.
   Free unbrick BELUM tercapai.
+
+## BRUTAL PUTARAN 50 — platform publik (30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal50-platform.md.
+Koreksi gap50 di putaran 49: laporan platform50
+kini masuk repo; investigator efuse brutal50 tetap
+gagal file kebijakan (gap bedah 50 tercatat, bukan
+vonis). Unit brick anonim; binary firmware tidak
+masuk repo. **Free unbrick BELUM tercapai** —
+platform publik nol material baru penggerak vonis
+sejak brutal49 (sisir live 30 Des ±13:16–13:17 WIB);
+angka berdiri (K 14,07% / U 0,62% / p(sesi) 0,94, Δ0).
+
+## BRUTAL PUTARAN 51 — daun HACC DA2/panel/platform (30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal51-{hacc,panel,
+platform}.md + brutal51-panel51-manifest.md
+(salinan manifest anggota dari panel51-raw;
+transkrip mentah panel51-raw dikecualikan).
+Unit brick anonim; binary firmware tidak masuk
+repo (hash + metadata saja). **Free unbrick BELUM
+tercapai** — HACC gerbang hang terpisah
+hang-atau-sukses; panel51 Δ0 persis, angka berdiri
+(K 14,07% / U 0,62% / p(sesi) 0,94, Δ0).
+
+- **HACC — tiga poll MMIO tak berbatas, digerbang
+  ROM-info** (brutal51-hacc.md): koreksi brutal49 —
+  HACC `0x491C8` hanya dipanggil bila ROM-info
+  `0x1778` return 0; ROM gagal → HACC dilewati,
+  lanjut custom. Di jalur init HACC tidak bisa
+  return error: hang atau sukses. Keterjangkauan
+  poll digerbang storage (partisi `preloader`
+  terbaca, marker ROM-info + customer `MMM`
+  ketemu). Identik 2023/2024 di gerbang ini.
+- **Panel — Δ0 persis** (brutal51-panel.md,
+  brutal51-panel51-manifest.md): K 14,07% Δ0,
+  U 0,62% Δ0, p(sesi) 0,94 Δ0; kegagalan anggota
+  (429/kosong/web belum jawab) di manifest, suara
+  tidak dikarang.
+- **Platform publik — nol** (brutal51-platform.md):
+  sisir live 30 Des ±13:19–13:20 WIB, nol material
+  baru penggerak vonis sejak cutoff brutal50.
+- **Lapangan tidak berubah:** bukti sesi berbayar
+  gagal (tahap gagal + identitas DA + capture)
+  nomor satu; LK fastboot menjawab/tidak (urutan
+  baca brutal39); donor segenerasi diskriminator
+  QMU; preloader X6711 V833 untuk bit K2 keluarga.
+  Jangan stream ke unit brick.
+  Free unbrick BELUM tercapai.
+
+## BRUTAL PUTARAN 52–59 — rominfo/emulasi/fuzz/DA varian/FW/log/BootROM/paket (30 Des 2026)
+
+Laporan: reports/2026-12-29/brutal52-rominfo.md,
+brutal53-emulasi-ep0.md, brutal54-fuzz-dispatcher.md,
+brutal55-da-varian.md, brutal56-fw-mt6833.md,
+brutal57-log-teknisi.md, brutal58-bootrom-hunt.md,
+brutal59-paket-lapangan.md + nvidia-katalog-teruji.md
++ brutal18-59-manifest.md (pengganti inventaris
+18–49; berkas manifest lama tetap di repo).
+Raw panel/katalog, binary bahan, dan harness
+emulasi/fuzz dikecualikan dari repo. Unit brick
+anonim. **Free unbrick BELUM tercapai** — target
+kemungkinan free unbrick ≥60% belum tercapai;
+angka berdiri (K 14,07% / U 0,62% / p(sesi) 0,94,
+Δ0, tidak digeser putaran 52–59). **Brutal60 —
+gap:** investigator gagal file kebijakan, belum
+ada laporan putaran 60 (gap tercatat, tidak
+dikarang, tidak ditunggu).
+
+- **ROM-info — gerbang HACC asimetris urutan-jendela**
+  (brutal52-rominfo.md): return 0 persis bila
+  partisi `preloader` + tipe sah, baca jendela
+  sampai titik sukses berhasil (maks 54×`0x3000`),
+  marker `AND_ROMINFO_v` ketemu di jendela k, dan
+  customer `MMM\x01` tipe-8 ketemu di jendela ≤k;
+  customer hanya sesudah marker = `0xC0020002`
+  seketika; baca gagal/marker absen = `0xC0020001`.
+  ROM nonzero menghilangkan hang HACC brutal51,
+  tidak menyentuh DA-version brutal49; taint =
+  isi partisi+storage, host nol langsung;
+  2023/2024 identik.
+- **Emulasi EP0/TXWIN — eksekusi fungsi, bukan
+  rantai** (brutal53-emulasi-ep0.md): Unicorn
+  level-fungsi feasible dan jalan; fungsi RX
+  `0x244288` dieksekusi apa adanya — alamat DMA
+  bulk = `data+offset` tanpa clamp `0x400`, salin
+  CPU EP0 menulis penuh di `data+0x400` bila offset
+  di-preset segitu. Yang terbukti hanya aritmetika
+  alamat fungsi terisolasi; akumulasi antar-paket
+  tetap tertutup konsumen tty/poll-count + reset
+  SETUP (brutal23), vonis rantai tidak berubah.
+- **Fuzz dispatcher — nol primitif baru**
+  (brutal54-fuzz-dispatcher.md): satu-satunya
+  kandidat crash OOB terverifikasi tetap indeks
+  string EP0 tanpa cek (brutal21); sisanya
+  hang/latch/DoS ledger. Emulasi biner handler
+  tidak feasible di VM sesi itu tanpa install baru;
+  harness model terbatas + verifikasi anchor
+  disassembly yang dijalankan. Vonis
+  unbrick/SLA/auth/storage tidak berubah.
+- **DA varian — nol DA vendor lain gratis-terambil**
+  (brutal55-da-varian.md): paket LI9 V1478
+  ter-range-extract central-directory-nya dan
+  terbukti tidak memuat DA; preloader LI9 memuat
+  K1+K2 byte-identik acuan P661N (signer Transsion
+  stabil sekurang-kurangnya Des-2023 → Okt-2024
+  lintas model). Hanya pasangan Transsion 2023/2024
+  yang lolos PSS K2 + memuat modulus SLA +
+  getter da_ver; DA vendor lain lokal gagal semua.
+- **Firmware MT6833 — nol sampel baru, nol
+  pasca-patch** (brutal56-fw-mt6833.md): tidak ada
+  preloader MT6833 baru berhasil di-range-extract,
+  tidak ada build pasca-patch CVE-2026-68669 /
+  ALPS11059162 publik di Transsion/Samsung/Oppo;
+  build terbaru tiap vendor semuanya sebelum
+  7 Des 2026.
+- **Log teknisi — nol log Phoenix/AMT P661N publik**
+  (brutal57-log-teknisi.md): nol log PID_0003
+  BROM sukses/gagal bererror SLA/DA terbaca; log
+  P661N terverifikasi primer hanya Hovatek
+  (error DA/SLA preloader) + UnlockTool
+  (PRELOADER 0E8D:2000 → META 0E8D:2007, FRP,
+  bukan BROM/flash). AMT Transsion MTK Auth
+  Offline per mirror (bukan situs resmi) — jangan
+  beli kredit AMT untuk jalur ini sekarang.
+  MT6833 tidak seragam antar OEM, vonis chip
+  brand lain tidak bisa dipinjam.
+- **BootROM MT6833 — nol jujur**
+  (brutal58-bootrom-hunt.md): dump mask ROM
+  MT6833 persis tidak ditemukan publik sesi itu
+  (katalog arsip + mirror + fork + search
+  GitHub/XDA/web); yang ada hanya payload
+  Kamakiri2, log brand lain parkir BROM,
+  DA/preloader dump, repo rescue Samsung.
+- **Paket lapangan — siap di atas kertas, belum
+  eksekusi** (brutal59-paket-lapangan.md):
+  capture+form+skrip read-only teruji offline,
+  cek LK satu boot read-only terdefinisi, kriteria
+  berhenti QMU/DA1/TXWIN eksplisit per gerbang.
+  Penghalang lapangan = tiga fakta sesi berbayar
+  pertama (capture? error persis? keadaan HP
+  sesudahnya?) — tanpa itu langkah berbayar
+  berikutnya buta. Nol klaim lapangan baru.
+- **Katalog NVIDIA teruji nyata**
+  (nvidia-katalog-teruji.md): 28 model dites chat,
+  5/28 jalan (14 chat/reasoning → 5 jalan, 9 gagal
+  timeout/end-of-life; 14 non-chat → 0 jalan chat
+  sesuai kategori). Rotasi panel berikutnya hanya
+  5 yang terbukti jalan; raw per model
+  dikecualikan dari repo.
+- **Lapangan tidak berubah:** bukti sesi berbayar
+  gagal (capture + error persis + keadaan HP)
+  nomor satu; LK fastboot menjawab/tidak (urutan
+  baca brutal39); donor segenerasi diskriminator
+  QMU; preloader X6711 V833 untuk bit K2 keluarga.
+  Jangan stream ke unit brick.
+  Free unbrick BELUM tercapai; target ≥60% belum
+  tercapai (K 14,07% / U 0,62%).
